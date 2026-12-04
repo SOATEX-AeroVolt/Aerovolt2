@@ -4,13 +4,40 @@ Unified local web application combining the **AeroVolt XGBoost Quantile Solar No
 
 ## Quick Start
 
+### Windows
+
+Double-click `run.bat`, or run in **Command Prompt**:
+
+```cmd
+run.bat
+```
+
+Or in **PowerShell**:
+
+```powershell
+.\run.ps1
+```
+
+Then open **http://127.0.0.1:8000** in your browser.
+
+#### Manual Start (Windows)
+
+```powershell
+py -3 -m venv .venv-win
+.venv-win\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m uvicorn app:app --host 127.0.0.1 --port 8000
+```
+
+### Linux / macOS
+
 ```bash
 ./run.sh
 ```
 
 Then open **http://127.0.0.1:8000** in your browser.
 
-### Manual Start (with `.venv`)
+#### Manual Start (Linux / macOS with `.venv`)
 
 ```bash
 source .venv/bin/activate
