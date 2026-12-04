@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Surya Shield | Smart Grid Intelligence</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+<style>
+:root{--bg:#0b1220;--panel:#121e30;--panel2:#17263b;--line:#26374e;--text:#edf4fc;--muted:#91a4bb;--yellow:#f4c84b;--green:#48d597;--blue:#66b8ff;--red:#ff7777;--orange:#ffb454}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,select{font:inherit}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.sidebar{background:#0e1929;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.logo{width:42px;height:42px;border-radius:13px;background:var(--yellow);display:grid;place-items:center;color:#101827;font-size:23px;font-weight:900}.brand strong{display:block;font-size:17px;letter-spacing:1.3px}.brand small{color:var(--muted);font-size:11px}
+.nav-label{color:#71869f;text-transform:uppercase;font-size:10px;letter-spacing:1.5px;padding:0 10px;margin-bottom:8px}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#a8b8ca;text-align:left;padding:12px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:#1b3049;color:white}.nav button.active{box-shadow:inset 3px 0 var(--yellow)}.nav .ico{width:20px;text-align:center;font-size:17px}.side-foot{margin-top:auto;border:1px solid var(--line);background:#132238;border-radius:12px;padding:14px}.side-foot small{color:var(--muted)}.online{display:flex;align-items:center;gap:7px;color:var(--green);font-size:12px;margin-top:8px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%}
+main{padding:28px 32px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:25px}.eyebrow{color:var(--yellow);font-size:11px;letter-spacing:1.6px;text-transform:uppercase}.topbar h1{font-size:26px;margin:3px 0 0}.top-actions{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:var(--muted);font-size:12px}.pill.demo{color:var(--yellow);border-color:#69592c;background:#2a2518}.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#284362;color:#dceeff;font-weight:700}
+.page{display:none}.page.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 13px;gap:12px}.section-head h2{font-size:16px;margin:0}.section-head p{color:var(--muted);font-size:12px;margin:3px 0 0}.select{background:#14243a;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:9px 12px}
+.grid{display:grid;gap:14px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:1.55fr 1fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.metric-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#23364d;font-size:16px}.metric-value{font-size:26px;font-weight:750;letter-spacing:-.7px;margin:13px 0 2px}.metric-foot{font-size:11px;color:var(--muted)}.up{color:var(--green)}.warn{color:var(--orange)}.bad{color:var(--red)}
+.chart-wrap{height:245px;position:relative;margin-top:12px}.chart-wrap canvas{width:100%;height:100%;display:block}.legend{display:flex;gap:16px;color:var(--muted);font-size:11px;margin-top:10px}.legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px}
+.status{padding:4px 8px;border-radius:30px;font-size:10px;font-weight:700}.status.good{color:var(--green);background:#15382f}.status.warn{color:var(--orange);background:#3a2d1a}.status.bad{color:var(--red);background:#3b2228}
+.table{width:100%;border-collapse:collapse;font-size:12px}.table th{text-align:left;color:var(--muted);font-weight:500;padding:11px 8px;border-bottom:1px solid var(--line)}.table td{padding:13px 8px;border-bottom:1px solid #203047}.table tr:last-child td{border:0}.bar{height:7px;background:#293a50;border-radius:10px;overflow:hidden;min-width:75px}.bar i{display:block;height:100%;border-radius:10px;background:var(--green)}.bar i.high{background:var(--orange)}
+.alert{display:flex;gap:12px;padding:13px;border-radius:11px;background:#302719;border:1px solid #574522;margin-top:10px}.alert .symbol{font-size:18px}.alert strong{font-size:12px}.alert p{margin:3px 0 0;color:#c3b18c;font-size:11px}
+.progress{height:9px;background:#293a50;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green);border-radius:20px}.event{display:grid;grid-template-columns:18px 1fr;gap:11px;padding:10px 0}.event-mark{width:10px;height:10px;border-radius:50%;background:var(--green);margin:5px auto;box-shadow:0 0 0 4px #1b3a35}.event strong{font-size:12px}.event small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.weather{display:flex;align-items:center;justify-content:space-between}.weather .temp{font-size:29px;font-weight:700}.weather small{color:var(--muted)}
+#solarMap{height:390px;width:100%;border-radius:11px;overflow:hidden;background:#17263b}
+.map-legend{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;flex-wrap:wrap;margin-top:12px}
+.gradient{height:9px;width:150px;border-radius:20px;background:linear-gradient(90deg,#2b83ba,#abdda4,#ffffbf,#fdae61,#d7191c)}
+.map-note{font-size:11px;color:var(--muted);margin-top:10px}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#14243a;color:#edf4fc}
+.leaflet-popup-content{font:12px/1.5 system-ui}
+.leaflet-control-attribution{font-size:9px}
+.footer{color:#71849b;font-size:10px;text-align:right;margin-top:22px}.empty-note{color:var(--muted);font-size:12px;padding:12px 0}
+@media(max-width:1050px){.metrics{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.app{grid-template-columns:1fr}.sidebar{padding:12px;gap:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:4px}.nav-label,.side-foot{display:none}.nav{grid-template-columns:repeat(4,1fr);gap:4px}.nav button{padding:9px 5px;justify-content:center;flex-direction:column;gap:3px;font-size:10px;text-align:center}.nav .ico{font-size:16px}main{padding:20px 14px}.topbar{align-items:flex-start}.topbar h1{font-size:22px}.top-actions .pill:first-child{display:none}.metrics{gap:9px}.card{padding:13px}.metric-value{font-size:22px}.three{grid-template-columns:1fr}.table{font-size:10px}.table th,.table td{padding:10px 5px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">☀</div><div><strong>SURYA SHIELD</strong><small>Smart Grid Intelligence</small></div></div>
+  <div><div class="nav-label">Workspace</div><nav class="nav">
+    <button class="active" data-page="overview"><span class="ico">▦</span>Overview</button>
+    <button data-page="solar"><span class="ico">☀</span>Solar Forecast</button>
+    <button data-page="grid"><span class="ico">⌁</span>Grid Monitoring</button>
+    <button data-page="recovery"><span class="ico">↻</span>Recovery Monitoring</button>
+  </nav></div>
+  <div class="side-foot"><small>Network status</small><div class="online"><i class="dot"></i> Demo system online</div><small style="display:block;margin-top:9px">Bhubaneswar distribution network</small></div>
+</aside>
+<main>
+  <header class="topbar"><div><div class="eyebrow">Renewable energy · Grid resilience</div><h1 id="pageTitle">Network overview</h1></div><div class="top-actions"><span class="pill">◷ <span id="clock">--:--</span></span><span class="pill demo">● DEMO DATA</span><div class="avatar">SS</div></div></header>
+
+  <section class="page active" id="overview">
+    <div class="grid metrics">
+      <article class="card"><div class="metric-top">Solar generation <span class="metric-icon">☀</span></div><div class="metric-value">2.84 <small style="font-size:13px;color:var(--muted)">MW</small></div><div class="metric-foot"><span class="up">↑ 8.4%</span> vs previous interval</div></article>
+      <article class="card"><div class="metric-top">Grid demand <span class="metric-icon">⌁</span></div><div class="metric-value">4.60 <small style="font-size:13px;color:var(--muted)">MW</small></div><div class="metric-foot">Across monitored feeders</div></article>
+      <article class="card"><div class="metric-top">Voltage <span class="metric-icon">ϟ</span></div><div class="metric-value">230 <small style="font-size:13px;color:var(--muted)">V</small></div><div class="metric-foot"><span class="up">Normal</span> · illustrative reading</div></article>
+      <article class="card"><div class="metric-top">Recovery progress <span class="metric-icon">↻</span></div><div class="metric-value">75<small style="font-size:13px;color:var(--muted)">%</small></div><div class="metric-foot">Feeder 02 · demo event</div></article>
+    </div>
+    <div class="section-head"><div><h2>Network performance</h2><p>Solar generation against forecast · illustrative data</p></div><select class="select" id="overviewRange"><option>Today</option><option>Last 7 days</option></select></div>
+    <div class="grid two">
+      <article class="card"><div class="metric-top"><strong style="color:var(--text)">Solar generation profile</strong><span class="status good">Forecast active</span></div><div class="chart-wrap"><canvas id="overviewChart"></canvas></div><div class="legend"><span style="--c:#f4c84b">Generation</span><span style="--c:#66b8ff">Forecast</span></div></article>
+      <article class="card"><div class="metric-top"><strong style="color:var(--text)">Weather conditions</strong><span class="status good">Favourable</span></div><div class="weather" style="padding:22px 0"><div><div class="temp">31°C</div><small>Partly cloudy</small></div><div style="font-size:42px">🌤️</div></div><div class="grid three" style="gap:8px"><div><small style="color:var(--muted)">Irradiance</small><strong style="display:block">720 W/m²</strong></div><div><small style="color:var(--muted)">Humidity</small><strong style="display:block">64%</strong></div><div><small style="color:var(--muted)">Wind</small><strong style="display:block">12 km/h</strong></div></div></article>
+    </div>
+    <div class="section-head"><div><h2>Operational alerts</h2><p>Items requiring operator attention</p></div></div>
+    <div class="grid two"><div class="card"><div class="alert"><span class="symbol">⚠️</span><div><strong>Feeder 03 · High loading</strong><p>Illustrative loading is 88%. Review feeder conditions and available operating headroom.</p></div></div><div class="alert" style="background:#172d2a;border-color:#285447"><span class="symbol">✓</span><div><strong>Solar forecast available</strong><p>Next-hour generation prediction is available in demo mode.</p></div></div></div>
+    <article class="card"><div class="metric-top"><strong style="color:var(--text)">Recovery activity</strong><span class="status warn">1 in progress</span></div><p style="font-size:12px;margin:17px 0 7px">Feeder 02 restoration</p><div class="progress"><i style="width:75%"></i></div><div class="metric-foot" style="margin-top:8px">75% complete · Verification pending</div></article></div>
+  </section>
+
+  <section class="page" id="solar">
+    <div class="grid metrics">
+      <article class="card"><div class="metric-top">Current generation <span class="metric-icon">☀</span></div><div class="metric-value">2.84 MW</div><div class="metric-foot up">Illustrative current value</div></article>
+      <article class="card"><div class="metric-top">Next-hour forecast <span class="metric-icon">↗</span></div><div class="metric-value">3.20 MW</div><div class="metric-foot">Forecast demonstration</div></article>
+      <article class="card"><div class="metric-top">Peak forecast <span class="metric-icon">⌁</span></div><div class="metric-value">3.35 MW</div><div class="metric-foot">Expected near 13:00</div></article>
+      <article class="card"><div class="metric-top">Weather <span class="metric-icon">☁</span></div><div class="metric-value">31°C</div><div class="metric-foot">Partly cloudy · sample</div></article>
+    </div>
+    <div class="section-head"><div><h2>Solar generation forecast</h2><p>Hourly generation profile · MW</p></div><select class="select"><option>Next 24 hours</option><option>Next 7 days</option></select></div>
+    <article class="card"><div class="chart-wrap" style="height:310px"><canvas id="solarChart"></canvas></div><div class="legend"><span style="--c:#f4c84b">Expected generation</span><span style="--c:#66b8ff">Model forecast</span></div></article>
+    <div class="section-head"><div><h2>Bhubaneswar solar forecast heatmap</h2><p>Area-wise estimated rooftop solar potential · 15-minute forecast intervals</p></div><select class="select" id="forecastStep"><option value="0">Now</option><option value="1" selected>+15 minutes</option><option value="2">+30 minutes</option><option value="3">+45 minutes</option><option value="4">+60 minutes</option></select></div>
+    <article class="card">
+      <div class="metric-top"><strong style="color:var(--text)">Bhubaneswar region map</strong><span class="status good" id="mapTimeLabel">15-minute forecast</span></div>
+      <div id="solarMap" aria-label="Map of Bhubaneswar showing estimated solar forecast intensity by area"></div>
+      <div class="map-legend"><span>Lower estimated generation</span><span class="gradient"></span><span>Higher estimated generation</span></div>
+      <p class="map-note">Map tiles require an internet connection. Heatmap points and forecast values are illustrative demo data for selected Bhubaneswar areas, not measurements from rooftop sensors or an operational forecasting model. Map © OpenStreetMap contributors.</p>
+    </article>
+    <div class="section-head"><div><h2>15-minute area forecast</h2><p>Illustrative estimated rooftop solar output by area (kW)</p></div></div>
+    <article class="card"><table class="table"><thead><tr><th>Area</th><th>Estimated output</th><th>Change vs now</th><th>Potential</th></tr></thead><tbody id="areaForecastRows"></tbody></table></article>
+    <div class="section-head"><div><h2>Forecast inputs</h2><p>Inputs intended for the connected prediction model</p></div></div>
+    <div class="grid three"><article class="card"><div class="metric-top">Solar irradiance</div><div class="metric-value">720 <small style="font-size:12px">W/m²</small></div><div class="metric-foot">Weather input · sample</div></article><article class="card"><div class="metric-top">Ambient temperature</div><div class="metric-value">31°C</div><div class="metric-foot">Weather input · sample</div></article><article class="card"><div class="metric-top">Cloud cover</div><div class="metric-value">28%</div><div class="metric-foot">Weather input · sample</div></article></div>
+  </section>
+
+  <section class="page" id="grid">
+    <div class="grid metrics">
+      <article class="card"><div class="metric-top">Voltage <span class="metric-icon">ϟ</span></div><div class="metric-value">230 V</div><div class="metric-foot up">Normal · sample</div></article>
+      <article class="card"><div class="metric-top">Frequency <span class="metric-icon">〰</span></div><div class="metric-value">50.0 Hz</div><div class="metric-foot up">Normal · sample</div></article>
+      <article class="card"><div class="metric-top">Grid demand <span class="metric-icon">⌁</span></div><div class="metric-value">4.60 MW</div><div class="metric-foot">Sample network demand</div></article>
+      <article class="card"><div class="metric-top">Solar export <span class="metric-icon">⇧</span></div><div class="metric-value">0.85 MW</div><div class="metric-foot">Sample power export</div></article>
+    </div>
+    <div class="section-head"><div><h2>Feeder monitoring</h2><p>Loading and status by distribution feeder</p></div><select class="select" id="feederFilter"><option value="all">All feeders</option><option value="Central">Central</option><option value="North">North</option><option value="South">South</option></select></div>
+    <article class="card"><table class="table"><thead><tr><th>Feeder</th><th>Voltage</th><th>Loading</th><th>Power flow</th><th>Status</th></tr></thead><tbody id="feederRows"><tr data-area="Central"><td>Feeder 01 · Central</td><td>230 V</td><td><div class="bar"><i style="width:72%"></i></div><small>72%</small></td><td>Import</td><td><span class="status good">Normal</span></td></tr><tr data-area="North"><td>Feeder 02 · North</td><td>228 V</td><td><div class="bar"><i style="width:54%"></i></div><small>54%</small></td><td>Bidirectional</td><td><span class="status good">Normal</span></td></tr><tr data-area="South"><td>Feeder 03 · South</td><td>226 V</td><td><div class="bar"><i style="width:88%"><i class="high"></i></i></div><small>88%</small></td><td>Export</td><td><span class="status warn">Review</span></td></tr></tbody></table></article>
+    <div class="section-head"><div><h2>Grid operator insight</h2><p>Decision support based on the sample readings</p></div></div>
+    <article class="card"><div class="alert"><span class="symbol">⚠️</span><div><strong>Review high feeder loading</strong><p>Feeder 03 is shown at 88% loading in this prototype. Confirm with validated measurements before taking operational action.</p></div></div></article>
+  </section>
+
+  <section class="page" id="recovery">
+    <div class="grid metrics">
+      <article class="card"><div class="metric-top">Open events <span class="metric-icon">!</span></div><div class="metric-value">01</div><div class="metric-foot">Illustrative incident register</div></article>
+      <article class="card"><div class="metric-top">Restored feeders <span class="metric-icon">✓</span></div><div class="metric-value">01</div><div class="metric-foot">Sample event count</div></article>
+      <article class="card"><div class="metric-top">Restoration progress <span class="metric-icon">↻</span></div><div class="metric-value">75%</div><div class="metric-foot">Feeder 02 · sample</div></article>
+      <article class="card"><div class="metric-top">Affected area <span class="metric-icon">⌖</span></div><div class="metric-value">North</div><div class="metric-foot">Example location label</div></article>
+    </div>
+    <div class="section-head"><div><h2>Active recovery case</h2><p>Track restoration from fault report to verification</p></div><span class="status warn">In progress</span></div>
+    <div class="grid two">
+      <article class="card"><div class="metric-top"><strong style="color:var(--text)">Feeder 02 · North zone</strong><span class="status warn">75% complete</span></div><div style="font-size:31px;font-weight:750;margin:17px 0 8px">75%</div><div class="progress"><i style="width:75%"></i></div><p class="metric-foot" style="margin-top:10px">Restoration progress shown is simulated for the prototype.</p><div class="section-head"><h2>Recovery milestones</h2></div><div class="event"><div class="event-mark"></div><div><strong>Fault reported</strong><small>Disturbance logged · 09:10</small></div></div><div class="event"><div class="event-mark"></div><div><strong>Initial assessment completed</strong><small>Affected feeder identified · 09:18</small></div></div><div class="event"><div class="event-mark"></div><div><strong>Restoration in progress</strong><small>Progress update · 09:35</small></div></div><div class="event"><div class="event-mark" style="background:#64748b;box-shadow:0 0 0 4px #27384d"></div><div><strong>Supply verification pending</strong><small>Awaiting confirmed normal operating status</small></div></div></article>
+      <article class="card"><div class="metric-top"><strong style="color:var(--text)">Recovery checklist</strong><span class="status warn">1 pending</span></div><div style="display:grid;gap:16px;margin-top:20px"><label><input type="checkbox" checked disabled> Fault registered</label><label><input type="checkbox" checked disabled> Affected feeder identified</label><label><input type="checkbox" checked disabled> Restoration work started</label><label><input type="checkbox" disabled> Supply restored and verified</label></div><div class="alert" style="margin-top:24px"><span class="symbol">ℹ️</span><div><strong>Safety and verification</strong><p>Only authorised utility personnel should confirm restoration and return equipment to service under approved procedures.</p></div></div></article>
+    </div>
+  </section>
+  <div class="footer">SURYA SHIELD · HACKATHON PROTOTYPE · DEMONSTRATION DATA ONLY</div>
+</main>
+</div>
+<script>
+const titles={overview:"Network overview",solar:"Solar forecasting",grid:"Grid monitoring",recovery:"Recovery monitoring"};
+document.querySelectorAll(".nav button").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));btn.classList.add("active");document.getElementById(btn.dataset.page).classList.add("active");document.getElementById("pageTitle").textContent=titles[btn.dataset.page];setTimeout(()=>{drawAll();if(btn.dataset.page==="solar"){initSolarMap();if(solarMap)solarMap.invalidateSize();}},100)}));
+function updateClock(){document.getElementById("clock").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}updateClock();setInterval(updateClock,30000);
+document.getElementById("feederFilter").addEventListener("change",e=>{document.querySelectorAll("#feederRows tr").forEach(row=>row.style.display=e.target.value==="all"||row.dataset.area===e.target.value?"":"none")});
+function drawChart(id,labels,a,b){const c=document.getElementById(id);if(!c)return;const rect=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=rect.width*dpr;c.height=rect.height*dpr;const ctx=c.getContext("2d");ctx.scale(dpr,dpr);const w=rect.width,h=rect.height,p={l:38,r:12,t:16,b:27},cw=w-p.l-p.r,ch=h-p.t-p.b;ctx.clearRect(0,0,w,h);ctx.font="10px system-ui";ctx.fillStyle="#8498b0";ctx.strokeStyle="#2a3a50";ctx.lineWidth=1;for(let i=0;i<=4;i++){let y=p.t+ch*i/4;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke();ctx.fillText((4-i).toFixed(0),5,y+3)}labels.forEach((x,i)=>{let xx=p.l+cw*i/(labels.length-1);ctx.fillText(x,xx-12,h-7)});function line(vals,color){ctx.beginPath();vals.forEach((v,i)=>{let x=p.l+cw*i/(vals.length-1),y=p.t+ch*(1-v/4);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.stroke();vals.forEach((v,i)=>{let x=p.l+cw*i/(vals.length-1),y=p.t+ch*(1-v/4);ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()})}line(a,"#f4c84b");line(b,"#66b8ff")}
+const solarAreas=[
+ {name:"Patia",lat:20.354,lon:85.826,base:0.78,kw:410},
+ {name:"Chandrasekharpur",lat:20.327,lon:85.812,base:0.73,kw:365},
+ {name:"Jayadev Vihar",lat:20.301,lon:85.817,base:0.69,kw:330},
+ {name:"Saheed Nagar",lat:20.296,lon:85.843,base:0.66,kw:305},
+ {name:"Nayapalli",lat:20.288,lon:85.810,base:0.71,kw:345},
+ {name:"Khandagiri",lat:20.258,lon:85.778,base:0.82,kw:430},
+ {name:"Old Town",lat:20.238,lon:85.839,base:0.62,kw:280},
+ {name:"Rasulgarh",lat:20.299,lon:85.866,base:0.68,kw:320},
+ {name:"Mancheswar",lat:20.333,lon:85.866,base:0.76,kw:390},
+ {name:"Airport area",lat:20.251,lon:85.818,base:0.74,kw:355},
+ {name:"Tamando",lat:20.232,lon:85.765,base:0.80,kw:415},
+ {name:"Baramunda",lat:20.269,lon:85.806,base:0.72,kw:350}
+];
+let solarMap=null,heatLayer=null,areaMarkers=[];
+function forecastValue(area,step){const daylight=[0.91,0.94,0.97,1.00,0.98][step];return Math.round(area.kw*daylight*(0.96+((area.base*100)%7)/100));}
+function heatColor(v){return v>=400?"#d7191c":v>=360?"#fdae61":v>=320?"#ffffbf":v>=290?"#abdda4":"#2b83ba";}
+function updateSolarMap(){
+ const step=Number(document.getElementById("forecastStep")?.value||1);
+ const label=step===0?"Current estimate":`+${step*15}-minute forecast`;
+ const labelEl=document.getElementById("mapTimeLabel");if(labelEl)labelEl.textContent=label;
+ const points=solarAreas.map(a=>{const v=forecastValue(a,step);return [a.lat,a.lon,Math.min(1,v/450)]});
+ if(heatLayer){heatLayer.setLatLngs(points);heatLayer.redraw();}
+ areaMarkers.forEach((m,i)=>{const a=solarAreas[i],v=forecastValue(a,step);m.setStyle({fillColor:heatColor(v)});m.setPopupContent(`<strong>${a.name}</strong><br>Estimated solar output: ${v} kW<br>Forecast: ${label}`);});
+ const tbody=document.getElementById("areaForecastRows");
+ if(tbody)tbody.innerHTML=solarAreas.slice(0,6).map(a=>{const v=forecastValue(a,step),now=forecastValue(a,0),delta=v-now;return `<tr><td>${a.name}</td><td>${v} kW</td><td style="color:${delta>=0?'var(--green)':'var(--orange)'}">${delta>=0?'+':''}${delta} kW</td><td><span class="status ${v>=360?'good':v>=310?'warn':'bad'}">${v>=360?'High':v>=310?'Moderate':'Lower'}</span></td></tr>`}).join("");
+}
+function initSolarMap(){
+ const el=document.getElementById("solarMap");if(!el||solarMap||!window.L)return;
+ solarMap=L.map("solarMap").setView([20.2961,85.8245],12);
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(solarMap);
+ const points=solarAreas.map(a=>[a.lat,a.lon,Math.min(1,forecastValue(a,1)/450)]);
+ if(L.heatLayer){heatLayer=L.heatLayer(points,{radius:38,blur:27,maxZoom:15,minOpacity:.32,gradient:{0.2:"#2b83ba",0.4:"#abdda4",0.6:"#ffffbf",0.8:"#fdae61",1:"#d7191c"}}).addTo(solarMap);}
+ solarAreas.forEach(a=>{const v=forecastValue(a,1);const marker=L.circleMarker([a.lat,a.lon],{radius:7,weight:1,color:"#0b1220",fillColor:heatColor(v),fillOpacity:.9}).addTo(solarMap);marker.bindPopup(`<strong>${a.name}</strong><br>Estimated solar output: ${v} kW<br>Forecast: +15-minute forecast`);areaMarkers.push(marker);});
+ setTimeout(()=>solarMap.invalidateSize(),100);
+ updateSolarMap();
+}
+document.getElementById("forecastStep")?.addEventListener("change",updateSolarMap);
+function drawAll(){drawChart("overviewChart",["06","08","10","12","14","16","18","20"],[.3,1.1,2.2,3.1,2.8,1.8,.4,.1],[.3,1,2,3,3.2,2,.5,.1]);drawChart("solarChart",["06","08","10","12","14","16","18","20"],[.3,1.1,2.2,3.1,2.8,1.8,.4,.1],[.3,1,2,3,3.2,2,.5,.1])}
+window.addEventListener("resize",drawAll);window.addEventListener("load",()=>{drawAll();if(document.getElementById("solar").classList.contains("active"))initSolarMap()});
+</script>
+</body>
+</html>
