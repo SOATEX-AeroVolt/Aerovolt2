@@ -340,11 +340,11 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
           <div>
             <div class="flex items-center gap-2">
-              <h3 class="text-base font-bold text-slate-900">15-Minute Cloud Movement &amp; GHI Nowcast</h3>
+              <h3 class="text-base font-bold text-slate-900">30-Minute Solar, Cloud &amp; GHI Nowcast</h3>
               <span id="rampBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Stable Sky</span>
             </div>
             <p class="text-xs text-slate-500 mt-1">
-              2-minute interval upwind advection forecast comparing overhead cloud cover (%), upwind cloud front (4–8 km), and Global Horizontal Irradiance (W/m²).
+              5-minute interval Hybrid LSTM-GRU (CQR) forecast (+5m to +30m) comparing overhead cloud cover (%), upwind cloud front (4–8 km), and Global Horizontal Irradiance (W/m²).
             </p>
           </div>
           <!-- Clean metric pills -->
@@ -393,7 +393,7 @@
                 <strong id="compassOverhead" class="text-slate-900 text-sm font-bold">--%</strong>
               </div>
               <div>
-                <span class="text-slate-400 block">Incoming (+14m)</span>
+                <span class="text-slate-400 block">Incoming (+30m)</span>
                 <strong id="compassIncoming" class="text-slate-900 text-sm font-bold">--%</strong>
               </div>
             </div>
@@ -528,7 +528,7 @@
         lat: 20.3268,
         lon: 85.8189,
         txMva: 5.0,
-        rOhmKm: 0.45,
+        rOhmKm: 0.50,
         installedPvKw: 2800,
         baseLoadKw: 1650,
         desc: "Dense residential rooftop clusters across Damana, Sailashree Vihar & Niladri Vihar.",
@@ -551,7 +551,7 @@
         lat: 20.3533,
         lon: 85.8189,
         txMva: 5.0,
-        rOhmKm: 0.40,
+        rOhmKm: 0.44,
         installedPvKw: 2400,
         baseLoadKw: 1800,
         desc: "IT campuses, EV chargers, and mixed apartment rooftop arrays along Nandankanan Rd.",
@@ -574,7 +574,7 @@
         lat: 20.2906,
         lon: 85.8456,
         txMva: 6.3,
-        rOhmKm: 0.36,
+        rOhmKm: 0.38,
         installedPvKw: 1500,
         baseLoadKw: 2200,
         desc: "High daytime commercial HVAC loads with distributed rooftop solar across central Bhubaneswar.",
@@ -860,7 +860,7 @@
       // Capacity factor derived from live GHI & thermal efficiency (matches notebook calc_pv_kw)
       const cellTemp = tel.tempC + (tel.ghiWm2 / 800) * 25;
       const thermalEff = 1 - 0.004 * Math.max(0, cellTemp - 25);
-      const baseCf = Math.min(1, Math.max(0, (tel.ghiWm2 / 1000) * thermalEff * 0.95));
+      const baseCf = Math.min(1, Math.max(0, (tel.ghiWm2 / 1000) * thermalEff * 0.92));
 
       // Demand multiplier per substation type
       const demandScale = sub.id === "Saheed_Nagar" ? 1.38 : (sub.id === "Patia" ? 1.05 : 0.84);
@@ -921,10 +921,10 @@
     }
 
     // -----------------------------------------------------------------------
-    // 6. 15-MINUTE CLOUD MOVEMENT & GHI NOWCAST GENERATOR (2-MIN STEPS)
+    // 6. 30-MINUTE CLOUD MOVEMENT & GHI NOWCAST GENERATOR (5-MIN STEPS)
     // -----------------------------------------------------------------------
     function buildCloudNowcast(tel, totalSupplyNow) {
-      const leads = ["+0m", "+2m", "+4m", "+6m", "+8m", "+10m", "+12m", "+14m"];
+      const leads = ["+5m", "+10m", "+15m", "+20m", "+25m", "+30m"];
       const clouds = [];
       const ghis = [];
       const solars = [];
@@ -1000,13 +1000,13 @@
       const kt = Number(w.kt ?? 0.65);
       const clearSkyGhi = kt > 0.05 ? Math.round(w.ghi_wm2 / kt) : 820;
       return {
-        source: backendData.source || "XGBoost + pandapower",
+        source: backendData.source || "LSTM-GRU 30m + 10-Bus AC Flow",
         timeLabel: `${backendData.timestamp_ist} IST`,
         tempC: Number(w.temp_c ?? 27.0),
         cloudPct,
         upwindCloudPct: Number(w.upwind_cloud_pct ?? cloudPct),
         rainProbPct: Number(w.rain_prob_pct ?? 5),
-        weatherText: cloudPct > 65 ? "Overcast / Cloud Front" : (cloudPct > 30 ? "Partly Cloudy" : "Clear Sky"),
+        weatherText: w.weather_label || (cloudPct > 65 ? "Overcast / Cloud Front" : (cloudPct > 30 ? "Partly Cloudy" : "Clear Sky")),
         windSpeedKmh: windSpeed,
         windDirDeg: windDir,
         ghiWm2: Number(w.ghi_wm2 ?? 0),
@@ -1095,7 +1095,9 @@
         : +(totalDemandKw - totalProducedKw).toFixed(1);
       const absSubKw = Math.abs(netSubKw);
       const pf = backendData && backendData.grid ? backendData.grid.power_factor : 0.98;
-      const feederAmps11kV = +((absSubKw * 1000) / (Math.sqrt(3) * 11000 * Math.max(pf, 0.1))).toFixed(2);
+      const feederAmps11kV = backendData && backendData.grid && backendData.grid.feeder_i_a != null
+        ? Number(backendData.grid.feeder_i_a)
+        : +((absSubKw * 1000) / (Math.sqrt(3) * 11000 * Math.max(pf, 0.1))).toFixed(2);
       const peakVolt = backendData && backendData.grid && Array.isArray(backendData.grid.vm_ctrl_pu)
         ? Math.max(...backendData.grid.vm_ctrl_pu.slice(1))
         : Math.max(...currentHouses.map(h => h.vPu));
@@ -1238,7 +1240,11 @@
           : (hs === "YELLOW" ? "text-amber-600 text-sm font-bold" : "text-emerald-600 text-sm font-bold");
 
         if (Array.isArray(backendGrid.operator_prompts) && backendGrid.operator_prompts.length) {
-          const telemetrySummary = `<b>pandapower AC Flow:</b> OLTC <b>Tap ${backendGrid.oltc_tap >= 0 ? "+" : ""}${backendGrid.oltc_tap}</b> • BESS <b>${backendGrid.bess_dispatch_kw} kW</b> • Inverter Volt-VAR <b>${backendGrid.inverter_q_kvar} kVAR</b> • EV/HVAC Shift <b>${backendGrid.ev_hvac_shift_kw} kW</b> • PF <b>${backendGrid.power_factor}</b>.`;
+          const extraFlow = backendGrid.trafo_load_pct != null
+            ? ` • Trafo <b>${backendGrid.trafo_load_pct}%</b> • Loss <b>${backendGrid.line_loss_kw} kW</b>`
+            : "";
+          const solverName = backendGrid.solver === "pandapower" ? "pandapower 10-Bus AC" : "10-Bus AC Flow";
+          const telemetrySummary = `<b>${solverName}:</b> OLTC <b>Tap ${backendGrid.oltc_tap >= 0 ? "+" : ""}${backendGrid.oltc_tap}</b> • BESS <b>${backendGrid.bess_dispatch_kw} kW</b> • IEEE 1547 Volt-VAR <b>${backendGrid.inverter_q_kvar} kVAR</b> • EV/HVAC Shift <b>${backendGrid.ev_hvac_shift_kw} kW</b> • PF <b>${backendGrid.power_factor}</b>${extraFlow}.`;
           steps = [
             ...backendGrid.operator_prompts.map(p => `<b>Grid Control Directive:</b> ${p}`),
             telemetrySummary
