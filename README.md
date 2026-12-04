@@ -1,6 +1,6 @@
 # AeroVolt — Bhubaneswar 33/11 kV Grid Operator Dashboard
 
-Unified local web application combining the **AeroVolt Multi-Task Hybrid LSTM-GRU (30-Min, 5-Min Intervals, CQR Quantiles) + 10-Bus Staged AC Power Flow Engine** (`app.py`, `forecasting_v2.py`, `grid_control_v2.py`) with the **Substation Grid Operator Dashboard** (`aerovolt_substation_grid_operator_dashboard.html`).
+Unified local web application combining the **AeroVolt Multi-Task Hybrid LSTM-GRU (30-Min, 5-Min Intervals, CQR Quantiles) + 10-Bus pandapower AC Power Flow Engine** (`app.py`, `forecasting_v2.py`, `grid_control_v2.py`) with the **Substation Grid Operator Dashboard** (`aerovolt_substation_grid_operator_dashboard.html`).
 
 ## Quick Start
 

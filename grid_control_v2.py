@@ -21,7 +21,6 @@ BUS_NAMES = [
     "Niladri", "Jaydev", "Nayapalli", "Saheed Ngr", "Vani Vihar",
 ]
 
-# 9 downstream 11 kV load/PV buses (indices 1..9 of the 10 LV buses)
 LOAD_W = np.array([0.09, 0.12, 0.13, 0.11, 0.11, 0.12, 0.12, 0.10, 0.10])
 PV_W = np.array([0.05, 0.15, 0.16, 0.13, 0.14, 0.12, 0.13, 0.06, 0.06])
 
@@ -95,7 +94,7 @@ def _solve_radial_ac_flow(
     """Fast DistFlow AC radial power flow for 33/11 kV 10-bus LV feeder."""
     cfg = CLUSTER_FEEDERS[cluster_name]
     v_base_kv = 11.0
-    z_base_ohm = (v_base_kv ** 2) / 10.0  # 10 MVA base
+    z_base_ohm = (v_base_kv ** 2) / 10.0
     r_line_pu = (cfg["r_ohm_km"] * 1.1) / z_base_ohm
     x_line_pu = (0.35 * 1.1) / z_base_ohm
     x_tx_pu = 0.06 * (10.0 / cfg["tx_mva"])
@@ -116,7 +115,6 @@ def _solve_radial_ac_flow(
         p_bus_mw[i + 1] = p_l - p_pv
         q_bus_mvar[i + 1] = q_l - q_pv
 
-    # BESS at lv[6] (index 6): positive bess_kw = discharging
     p_bus_mw[6] -= bess_kw / 1000.0
 
     vm = np.full(10, v_lv0)
@@ -145,7 +143,6 @@ def _solve_radial_ac_flow(
     sub_s_kva = float(np.hypot(sub_p_kw, sub_q_kvar))
     pf = abs(sub_p_kw) / max(sub_s_kva, 1e-6)
 
-    # Line 0 current (Amps at 11 kV) & transformer loading %
     s_line0_kva = float(np.hypot(p_flow[1] * 1000.0, q_flow[1] * 1000.0))
     feeder_i_a = s_line0_kva / (np.sqrt(3.0) * v_base_kv * max(vm[0], 0.9))
     trafo_load_pct = (sub_s_kva / (cfg["tx_mva"] * 1000.0)) * 100.0
@@ -226,7 +223,6 @@ def simulate_and_mitigate(
         elif v_min_b < 0.98 or ramp_alert:
             droop = float(np.clip((0.98 - v_min_b) / 0.04, 0.35 if ramp_alert else 0.0, 1.0))
 
-        # Per-bus IEEE 1547-2018 kVA apparent power circle clamping
         s_bus = (cfg["installed_pv_kw"] * 1.12) * PV_W
         p_bus = target_pv_kw * PV_W
         q_max_bus = np.minimum(0.44 * s_bus, np.sqrt(np.maximum(0.0, s_bus ** 2 - p_bus ** 2)))
