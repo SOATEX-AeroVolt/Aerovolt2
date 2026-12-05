@@ -8,10 +8,10 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Font: Inter -->
+  <!-- Google Fonts: Space Grotesk (Major Telemetry/Display), Inter (UI), JetBrains Mono (Precision Data) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Leaflet Map & Heatmap Plugin -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -26,15 +26,13 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
           colors: {
-            scada: {
-              bg: '#0b1120',
-              panel: '#111827',
-              recessed: '#0d1526',
-              border: '#1e293b',
-              borderStrong: '#334155'
-            }
+            obsidian: '#000000'
           }
         }
       }
@@ -46,20 +44,23 @@
       color-scheme: dark;
     }
 
-    body {
+    html, body {
+      background-color: #000000;
+      color: #f8fafc;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #0b1120;
-      color: #f1f5f9;
       font-size: 14px;
       line-height: 1.5;
-      background-image:
-        linear-gradient(rgba(30, 41, 59, 0.22) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(30, 41, 59, 0.22) 1px, transparent 1px);
-      background-size: 40px 40px;
-      background-position: -1px -1px;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
     }
 
-    /* Enforce tabular lining figures on all operational readouts and tables */
+    /* Professional Display & Tabular Numeric Typography for Major Telemetry */
+    .font-data {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.025em;
+    }
+
     .tnum,
     table td,
     table th {
@@ -67,83 +68,270 @@
       font-feature-settings: "tnum" 1, "cv05" 1;
     }
 
-    /* Matte dark-slate SCADA panel primitives */
-    .scada-panel {
-      background-color: #111827;
-      border: 1px solid #1e293b;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    /* ======================================================================= */
+    /* LIQUID GLASS DESIGN SYSTEM (Pure Black Obsidian + Specular Refraction)  */
+    /* ======================================================================= */
+    .liquid-glass {
+      background: linear-gradient(
+        145deg,
+        rgba(22, 26, 33, 0.62) 0%,
+        rgba(8, 10, 14, 0.78) 55%,
+        rgba(14, 17, 23, 0.66) 100%
+      );
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow:
+        0 18px 48px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.04);
     }
 
-    .scada-well {
-      background-color: #0d1526;
-      border: 1px solid #1e293b;
+    .liquid-glass-strong {
+      background: linear-gradient(
+        160deg,
+        rgba(26, 30, 38, 0.72) 0%,
+        rgba(5, 7, 10, 0.86) 65%,
+        rgba(14, 17, 22, 0.76) 100%
+      );
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.82),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 0 24px rgba(255, 255, 255, 0.02);
     }
 
-    /* Custom subtle control-room scrollbars */
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: #0b1120; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    .liquid-glass-pill {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.10) 0%,
+        rgba(12, 14, 18, 0.72) 100%
+      );
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
 
-    /* Leaflet map container & dark-slate control overrides */
+    .liquid-well {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .liquid-card-hover {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.28s ease,
+                  background 0.25s ease;
+    }
+
+    .liquid-card-hover:hover {
+      transform: translateY(-2px) scale(1.008);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.85),
+        0 0 32px rgba(16, 185, 129, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.30);
+    }
+
+    /* Staggered Pop-Up Entrance for Vertical Substation Cards */
+    @keyframes popUpCard {
+      0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+        filter: blur(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    .sub-card-animate {
+      opacity: 0;
+      animation: popUpCard 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeUpSoft {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-reveal {
+      opacity: 0;
+      animation: fadeUpSoft 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Intro Cinematic Rooftop Solar Zoom-Out Overlay */
+    #introOverlay {
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.85s ease;
+    }
+
+    #introOverlay.intro-done {
+      opacity: 0;
+      transform: scale(0.92);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Ultra-clean Black Control-Room Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #000000; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); }
+
+    /* ======================================================================= */
+    /* LEAFLET FULL-BACKGROUND TACTICAL BLACK MAP & HUD OVERRIDES              */
+    /* ======================================================================= */
     #operatorMap {
-      height: 440px;
+      height: 360px;
       width: 100%;
-      border-radius: 0.75rem;
       z-index: 1;
-      background-color: #0d1526;
+      background-color: #000000;
+    }
+
+    @media (min-width: 640px) {
+      #operatorMap {
+        height: 420px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      #operatorMap {
+        height: 100%;
+        width: 100%;
+        border-radius: 0;
+      }
+    }
+
+    /* Tactical Pitch-Black Street Tiles (Preserves bright Heatmap & Markers) */
+    #operatorMap.dark-street-tiles .leaflet-tile-pane {
+      filter: invert(100%) hue-rotate(180deg) brightness(72%) contrast(118%) saturate(35%);
     }
 
     .leaflet-container {
       font-family: 'Inter', system-ui, sans-serif;
       font-size: 13px;
+      background: #000000 !important;
+    }
+
+    /* Position Leaflet Zoom & Layer Controls inside the open center zone on desktop HUD */
+    @media (min-width: 1024px) {
+      #operatorMap .leaflet-top.leaflet-left {
+        top: 94px;
+        left: 376px;
+      }
+      #operatorMap .leaflet-top.leaflet-right {
+        top: 94px;
+        right: 386px;
+      }
+      #operatorMap .leaflet-bottom.leaflet-right {
+        bottom: 164px;
+        right: 386px;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      #operatorMap .leaflet-top.leaflet-left {
+        left: 406px;
+      }
+      #operatorMap .leaflet-top.leaflet-right {
+        right: 416px;
+      }
+      #operatorMap .leaflet-bottom.leaflet-right {
+        bottom: 164px;
+        right: 416px;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      #operatorMap .leaflet-top.leaflet-left {
+        left: 396px;
+      }
+      #operatorMap .leaflet-top.leaflet-right {
+        right: 410px;
+      }
+      #operatorMap .leaflet-bottom.leaflet-right {
+        bottom: 164px;
+        right: 410px;
+      }
+    }
+
+    .leaflet-bar {
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      border-radius: 12px !important;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7) !important;
     }
 
     .leaflet-bar a,
     .leaflet-bar a:hover {
-      background-color: #111827 !important;
-      color: #e2e8f0 !important;
-      border-bottom: 1px solid #334155 !important;
+      background: rgba(12, 14, 18, 0.78) !important;
+      backdrop-filter: blur(16px);
+      color: #f8fafc !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
     }
 
     .leaflet-bar a:hover {
-      background-color: #1e293b !important;
+      background: rgba(255, 255, 255, 0.14) !important;
     }
 
     .leaflet-control-layers {
-      background: #111827 !important;
-      color: #e2e8f0 !important;
-      border: 1px solid #334155 !important;
-      border-radius: 0.5rem !important;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
-      font-size: 13px !important;
+      background: rgba(10, 12, 16, 0.78) !important;
+      backdrop-filter: blur(18px);
+      color: #f1f5f9 !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      border-radius: 12px !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72) !important;
+      font-size: 12px !important;
+      padding: 4px 6px !important;
     }
 
     .leaflet-control-attribution {
-      background: rgba(11, 17, 32, 0.85) !important;
-      color: #94a3b8 !important;
-      font-size: 12px !important;
+      background: rgba(0, 0, 0, 0.65) !important;
+      color: rgba(255, 255, 255, 0.45) !important;
+      font-size: 10px !important;
+      border-radius: 6px;
+      padding: 2px 6px !important;
     }
 
     .leaflet-control-attribution a {
-      color: #cbd5e1 !important;
+      color: rgba(255, 255, 255, 0.65) !important;
     }
 
     .leaflet-popup-content-wrapper,
     .leaflet-popup-tip {
-      background: #111827 !important;
-      color: #f1f5f9 !important;
-      border: 1px solid #334155;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+      background: rgba(10, 12, 16, 0.88) !important;
+      backdrop-filter: blur(20px);
+      color: #f8fafc !important;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8) !important;
+      border-radius: 14px !important;
     }
 
     .leaflet-tooltip {
-      background-color: #0f172a !important;
-      color: #f1f5f9 !important;
-      border: 1px solid #334155 !important;
-      border-radius: 0.5rem !important;
-      padding: 8px 10px !important;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55) !important;
+      background: rgba(6, 8, 12, 0.88) !important;
+      backdrop-filter: blur(18px);
+      color: #f8fafc !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      border-radius: 12px !important;
+      padding: 10px 12px !important;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.82) !important;
+    }
+
+    /* Edge Vignette on Desktop so Floating Glass Panels blend seamlessly over the Map */
+    .hud-vignette {
+      background:
+        radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.02) 22%, rgba(0, 0, 0, 0.62) 72%, rgba(0, 0, 0, 0.92) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0) 14%, rgba(0, 0, 0, 0) 76%, rgba(0, 0, 0, 0.96) 100%);
     }
 
     .heatmap-cell {
@@ -154,474 +342,927 @@
     .heatmap-cell:hover {
       transform: scale(1.1);
       z-index: 10;
-      outline: 2px solid #f8fafc;
-      border-radius: 4px;
+      outline: 2px solid #ffffff;
+      border-radius: 6px;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="bg-black text-white antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
 
   <!-- ===================================================================== -->
-  <!-- VIEW 1: SUBSTATION SELECTION LANDING SCREEN                           -->
+  <!-- INTRO CINEMATIC: ROOFTOP SOLAR PANEL VIDEO-STYLE ZOOM-OUT SEQUENCE    -->
   <!-- ===================================================================== -->
-  <main id="selectorView" class="min-h-screen flex flex-col justify-between px-4 sm:px-8 py-10 max-w-6xl mx-auto">
-    <div>
-      <!-- Top ADMS Console Header -->
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-12 border-b border-slate-800">
+  <div id="introOverlay" class="fixed inset-0 z-50 bg-black flex items-center justify-center overflow-hidden">
+    <!-- Procedural 60fps Architectural Rooftop Solar Panel Motion Canvas -->
+    <canvas id="solarRoofCanvas" class="w-full h-full block"></canvas>
+
+    <!-- Subtle Dark Vignette & Branding HUD During Zoom-Out -->
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/75 flex flex-col justify-between p-6 sm:p-10">
+      <div class="flex items-center justify-between">
+        <div class="inline-flex items-center gap-2.5 liquid-glass-pill px-4 py-2 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="font-data text-xs uppercase tracking-[0.22em] text-white/90">AeroVolt Telemetry Link</span>
+        </div>
+        <button type="button" onclick="skipIntro()" class="pointer-events-auto liquid-glass-pill px-4 py-2 rounded-full text-xs font-medium text-white/80 hover:text-white hover:border-white/30 transition cursor-pointer">
+          Skip Intro →
+        </button>
+      </div>
+
+      <div class="max-w-xl mx-auto text-center pb-6">
+        <p class="font-mono text-[11px] uppercase tracking-[0.3em] text-emerald-400/90 mb-2">
+          Bhubaneswar 33/11 kV Rooftop PV Network
+        </p>
+        <h2 class="font-data text-3xl sm:text-5xl font-bold tracking-tight text-white drop-shadow-[0_6px_30px_rgba(0,0,0,0.9)]">
+          AEROVOLT
+        </h2>
+        <div class="mt-4 w-48 h-1 mx-auto rounded-full bg-white/15 overflow-hidden">
+          <div id="introProgressBar" class="h-full bg-gradient-to-r from-emerald-400 via-sky-400 to-white rounded-full" style="width: 0%; transition: width 0.1s linear;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: SUBSTATION SELECTION LANDING SCREEN (PURE BLACK + VERTICAL)   -->
+  <!-- ===================================================================== -->
+  <main id="selectorView" class="relative min-h-screen bg-black flex flex-col justify-between px-4 sm:px-8 py-8 sm:py-10 overflow-hidden">
+    <!-- Subtle Atmospheric Glass Light Orbs on Pure Black -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden">
+      <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[620px] h-[320px] rounded-full bg-emerald-500/[0.06] blur-[130px]"></div>
+      <div class="absolute bottom-0 right-1/4 w-[420px] h-[260px] rounded-full bg-sky-500/[0.05] blur-[120px]"></div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-3xl mx-auto flex-1 flex flex-col justify-center">
+      <!-- Top Liquid Glass Header -->
+      <div id="landingHeader" class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-white/10">
         <div class="flex items-center gap-3.5">
-          <div class="w-11 h-11 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center">
+          <div class="w-11 h-11 rounded-2xl liquid-glass-pill text-emerald-400 flex items-center justify-center">
             <i data-lucide="zap" class="w-5 h-5"></i>
           </div>
           <div>
             <div class="flex items-center gap-2.5">
-              <span class="text-xl font-bold tracking-tight text-slate-50">AeroVolt</span>
-              <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-xs font-semibold uppercase tracking-wider text-slate-300">ADMS</span>
+              <span class="font-data text-xl font-bold tracking-tight text-white">AEROVOLT</span>
+              <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-mono uppercase tracking-widest text-white/80">ADMS</span>
             </div>
-            <span class="block text-[13px] text-slate-400 font-medium">Bhubaneswar 33/11 kV Distribution Grid</span>
+            <span class="block text-xs text-white/55 font-medium">Bhubaneswar 33/11 kV Distribution Grid</span>
           </div>
         </div>
-        <span class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg bg-[#111827] border border-slate-700/80 text-[13px] font-medium text-slate-200">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          Open-Meteo Live Ready
-        </span>
+
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="replayIntro()" title="Replay Rooftop Solar Intro" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full liquid-glass-pill text-xs font-medium text-white/70 hover:text-white transition cursor-pointer">
+            <i data-lucide="play" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Intro</span>
+          </button>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-glass-pill text-xs font-medium text-white/90">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Open-Meteo Ready
+          </span>
+        </div>
       </div>
 
-      <!-- Hero Heading -->
-      <div class="max-w-3xl mb-10">
-        <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400 mb-2.5">Grid Operator Console • TX-ELE-02</p>
-        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-50 leading-tight">
-          Select a Bhubaneswar 33/11 kV Substation
+      <!-- Concise Operator Title -->
+      <div id="landingHero" class="mb-7">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-emerald-400 mb-2">
+          Grid Operator Console • TX-ELE-02
+        </p>
+        <h1 class="font-data text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+          Select 33/11 kV Substation
         </h1>
-        <p class="mt-3.5 text-slate-300 text-sm sm:text-[15px] leading-relaxed">
-          Inspect live bidirectional 11 kV feeder flow, aggregate rooftop PV generation, bus voltage regulation (p.u.), and 15-minute upwind cloud-ramp nowcasts across metered prosumer clusters.
+        <p class="mt-2 text-white/60 text-sm leading-relaxed">
+          Choose a primary substation bus to launch the live bidirectional feeder HUD, rooftop PV heatmap, and 15-minute cloud advection nowcast.
         </p>
       </div>
 
-      <!-- Substation Cards Grid -->
-      <div id="substationCards" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- VERTICAL STACKED SUBSTATION CARDS (Pop-Up After Intro Zoom-Out) -->
+      <div id="substationCards" class="flex flex-col gap-4 w-full">
         <!-- Populated dynamically from SUBSTATIONS config -->
       </div>
     </div>
 
-    <footer class="mt-14 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-[13px] text-slate-400">
+    <footer class="relative z-10 max-w-3xl w-full mx-auto mt-10 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/45">
       <span>AeroVolt Rooftop PV Nowcasting &amp; 11 kV Feeder Dispatch</span>
-      <span>Bhubaneswar, Odisha • 15-Min Cloud Advection &amp; Net-Load Balancing</span>
+      <span class="font-mono">Bhubaneswar, Odisha • 15-Min Cloud Advection</span>
     </footer>
   </main>
 
   <!-- ===================================================================== -->
-  <!-- VIEW 2: SUBSTATION OPERATOR DASHBOARD                                 -->
+  <!-- VIEW 2: SPACEX-INSPIRED LIQUID GLASS OPERATOR HUD DASHBOARD           -->
   <!-- ===================================================================== -->
-  <div id="dashboardView" class="hidden min-h-screen flex flex-col">
+  <div id="dashboardView" class="hidden min-h-screen bg-black flex flex-col">
 
-    <!-- Sticky Control-Room Header -->
-    <header class="sticky top-0 z-30 bg-[#0b1120]/95 backdrop-blur-md border-b border-slate-800">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 min-h-[4.25rem] py-2 flex flex-wrap items-center justify-between gap-3">
-        <!-- Left: Back + Active Substation -->
-        <div class="flex items-center gap-3 min-w-0">
-          <button onclick="showSelector()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#111827] hover:bg-slate-800 border border-slate-700 text-slate-200 text-[13px] font-semibold transition cursor-pointer">
-            <i data-lucide="arrow-left" class="w-4 h-4 text-slate-400"></i>
-            <span class="hidden sm:inline">Substations</span>
-          </button>
-          <div class="h-7 w-px bg-slate-800 hidden sm:block"></div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2.5">
-              <h2 id="dashSubName" class="text-base sm:text-lg font-bold text-slate-50 truncate tracking-tight">33/11 kV Chandrasekharpur GSS</h2>
-              <span id="dashFeedBadge" class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Live API</span>
+    <!-- =================================================================== -->
+    <!-- STAGE 1: FULL-VIEWPORT HEATMAP BACKGROUND + LEFT/RIGHT/BOTTOM HUD   -->
+    <!-- =================================================================== -->
+    <section id="hudStage" class="relative w-full lg:h-screen lg:min-h-[820px] bg-black flex flex-col lg:block overflow-hidden">
+
+      <!-- =============================================================== -->
+      <!-- TOP FLOATING LIQUID GLASS BAR (Brand | 3 Scenarios | Sky HUD)   -->
+      <!-- =============================================================== -->
+      <header class="sticky lg:absolute top-0 inset-x-0 z-30 px-3 sm:px-5 pt-3 pb-2 pointer-events-none">
+        <div class="w-full max-w-[1920px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+
+          <!-- TOP-LEFT: Back + Substation Identity -->
+          <div class="pointer-events-auto flex items-center justify-between lg:justify-start gap-2.5 liquid-glass-pill rounded-2xl px-3 py-2 min-w-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button onclick="showSelector()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-white text-xs font-semibold transition cursor-pointer shrink-0">
+                <i data-lucide="arrow-left" class="w-4 h-4 text-white/80"></i>
+                <span class="hidden sm:inline">Substations</span>
+              </button>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <h2 id="dashSubName" class="font-data text-sm sm:text-base font-bold text-white truncate tracking-tight">33/11 kV Chandrasekharpur GSS</h2>
+                  <span id="dashFeedBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 shrink-0">Live API</span>
+                </div>
+                <p id="dashSubMeta" class="font-mono text-[11px] text-white/55 truncate tnum">9 Feeder Buses • 36 Houses • IST</p>
+              </div>
             </div>
-            <p id="dashSubMeta" class="text-[13px] text-slate-400 truncate tnum">9 Feeder Buses • 36 Metered Houses • IST</p>
-          </div>
-        </div>
 
-        <!-- Right: Scenario Switcher & Refresh -->
-        <div class="flex items-center gap-2.5">
-          <div class="inline-flex items-center p-1 rounded-lg bg-[#111827] border border-slate-800 text-[13px] font-medium">
-            <button id="btnModeLive" onclick="setScenario('live')" class="px-3 py-1.5 rounded-md transition cursor-pointer">Live Now</button>
-            <button id="btnModeSunny" onclick="setScenario('sunny')" class="px-3 py-1.5 rounded-md transition cursor-pointer">Noon Surplus</button>
-            <button id="btnModeCloud" onclick="setScenario('cloud')" class="px-3 py-1.5 rounded-md transition cursor-pointer">Cloud Shock</button>
+            <!-- Mobile-only Refresh Button -->
+            <button onclick="refreshActiveSubstation()" title="Refresh Live Weather" class="lg:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-white transition cursor-pointer shrink-0">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            </button>
           </div>
-          <button onclick="refreshActiveSubstation()" title="Refresh Live Weather" class="p-2.5 rounded-lg border border-slate-700 bg-[#111827] hover:bg-slate-800 text-slate-300 hover:text-slate-50 transition cursor-pointer">
-            <i data-lucide="refresh-cw" id="refreshIcon" class="w-4 h-4"></i>
-          </button>
+
+          <!-- TOP-CENTER: Three Scenario Options (Live Now | Noon Surplus | Cloud Shock) + Map/Matrix Switch -->
+          <div class="pointer-events-auto flex flex-wrap sm:flex-nowrap items-center justify-center gap-2">
+            <div class="w-full sm:w-auto grid grid-cols-3 sm:inline-flex items-center p-1 rounded-full liquid-glass-pill text-xs font-medium gap-1">
+              <button id="btnModeLive" onclick="setScenario('live')" class="px-3.5 py-2 rounded-full transition cursor-pointer text-center">Live Now</button>
+              <button id="btnModeSunny" onclick="setScenario('sunny')" class="px-3.5 py-2 rounded-full transition cursor-pointer text-center">Noon Surplus</button>
+              <button id="btnModeCloud" onclick="setScenario('cloud')" class="px-3.5 py-2 rounded-full transition cursor-pointer text-center">Cloud Shock</button>
+            </div>
+
+            <!-- View Toggle Pill (Geospatial Map vs Hourly Matrix) -->
+            <div class="inline-flex items-center p-1 rounded-full liquid-glass-pill text-xs font-semibold gap-1">
+              <button id="tabMapHeatmap" onclick="switchHeatmapTab('map')" class="px-3 py-2 rounded-full transition cursor-pointer">
+                Heatmap
+              </button>
+              <button id="tabMatrixHeatmap" onclick="switchHeatmapTab('matrix')" class="px-3 py-2 rounded-full transition cursor-pointer">
+                Matrix
+              </button>
+            </div>
+
+            <!-- Desktop Refresh Button -->
+            <button onclick="refreshActiveSubstation()" title="Refresh Live Weather" class="hidden lg:inline-flex items-center justify-center w-10 h-10 rounded-full liquid-glass-pill text-white/80 hover:text-white hover:border-white/30 transition cursor-pointer shrink-0">
+              <i data-lucide="refresh-cw" id="refreshIcon" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- TOP-RIGHT: SpaceX-Style Floating Live Sky & Irradiance Readouts -->
+          <div class="pointer-events-auto grid grid-cols-4 lg:flex items-center gap-2 sm:gap-3 liquid-glass-pill rounded-2xl px-3 sm:px-4 py-2">
+            <div class="min-w-0">
+              <span class="block text-[10px] font-mono uppercase tracking-wider text-white/50 truncate">Cloud</span>
+              <span id="valCloudPct" class="font-data text-base sm:text-lg font-bold text-white leading-tight block">--%</span>
+              <span id="subCloudNote" class="hidden xl:block text-[10px] font-mono text-white/45 truncate">Upwind: --%</span>
+            </div>
+            <div class="hidden lg:block h-7 w-px bg-white/10"></div>
+            <div class="min-w-0">
+              <span class="block text-[10px] font-mono uppercase tracking-wider text-white/50 truncate">Rain</span>
+              <span id="valRainPct" class="font-data text-base sm:text-lg font-bold text-sky-300 leading-tight block">--%</span>
+              <span id="subRainNote" class="hidden xl:block text-[10px] font-mono text-white/45 truncate">Clear Sky</span>
+            </div>
+            <div class="hidden lg:block h-7 w-px bg-white/10"></div>
+            <div class="min-w-0">
+              <span class="block text-[10px] font-mono uppercase tracking-wider text-white/50 truncate">GHI</span>
+              <div class="flex items-baseline gap-0.5">
+                <span id="valGhi" class="font-data text-base sm:text-lg font-bold text-amber-300 leading-tight">--</span>
+                <span class="text-[10px] font-mono text-white/50">W/m²</span>
+              </div>
+              <span id="subGhiNote" class="hidden xl:block text-[10px] font-mono text-white/45 truncate">kₜ: --</span>
+            </div>
+            <div class="hidden lg:block h-7 w-px bg-white/10"></div>
+            <div class="min-w-0">
+              <span class="block text-[10px] font-mono uppercase tracking-wider text-white/50 truncate">Temp</span>
+              <span id="valTemp" class="font-data text-base sm:text-lg font-bold text-white leading-tight block">--°C</span>
+              <span id="subWindNote" class="hidden xl:block text-[10px] font-mono text-white/45 truncate">Wind: --</span>
+            </div>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- =============================================================== -->
+      <!-- BACKGROUND GEOSPATIAL HEATMAP (Full Viewport on Desktop)        -->
+      <!-- =============================================================== -->
+      <div id="panelMapHeatmap" class="relative w-full px-3 sm:px-5 pt-2 lg:p-0 lg:absolute lg:inset-0 z-0">
+        <div class="relative w-full h-full rounded-2xl lg:rounded-none overflow-hidden border border-white/15 lg:border-0">
+          <div id="operatorMap" class="dark-street-tiles"></div>
+          <!-- Subtle Vignette on Desktop for Crisp Glass Contrast -->
+          <div class="hidden lg:block pointer-events-none absolute inset-0 hud-vignette z-[5]"></div>
         </div>
       </div>
-    </header>
 
-    <!-- Main Dashboard Container -->
-    <main class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6 flex-1">
-
-      <!-- ================================================================= -->
-      <!-- PRIMARY DECK (3-SECOND OPERATOR READ): POWER BLOCKS + DIRECTIVE   -->
-      <!-- ================================================================= -->
-      <section class="grid grid-cols-1 xl:grid-cols-12 gap-5">
-
-        <!-- Left Column (5 cols): Block 1 (Rooftop PV Sum) & Block 2 (33/11 kV Exchange & Voltage) -->
-        <div class="xl:col-span-5 flex flex-col gap-5">
-
-          <!-- BLOCK 2 ELEVATED FIRST FOR FEEDER FLOW & VOLTAGE PRIORITY? Keep Block 1 -> Block 2 logical order with high-contrast visual framing -->
-          <!-- BLOCK 1: Power Produced (Exact Sum of All Houses) -->
-          <div class="scada-panel rounded-xl p-5 sm:p-6 flex-1 flex flex-col justify-between border-l-4 border-l-emerald-500">
-            <div class="flex items-start justify-between gap-4">
-              <div class="min-w-0">
-                <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                  <i data-lucide="home" class="w-3.5 h-3.5"></i> Block 1 • Aggregate Rooftop PV
-                </span>
-                <h3 class="mt-1.5 text-[14px] font-medium text-slate-300">Total Power Produced (Sum of 36 Houses)</h3>
-                <div class="mt-2.5 flex items-baseline gap-2">
-                  <span id="block1ProducedKw" class="text-4xl font-bold tracking-tight text-slate-50 tnum">0.0</span>
-                  <span class="text-base font-semibold text-slate-400">kW</span>
-                </div>
-              </div>
-              <div class="w-11 h-11 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 flex items-center justify-center shrink-0">
-                <i data-lucide="sun-medium" class="w-5 h-5"></i>
-              </div>
+      <!-- ALTERNATE VIEW: HOURLY MATRIX HEATMAP (Liquid Glass Sheet) -->
+      <div id="panelMatrixHeatmap" class="hidden relative lg:absolute lg:inset-0 z-20 flex items-center justify-center p-3 sm:p-5 lg:pt-24 lg:pb-44 lg:px-[380px] xl:px-[410px] pointer-events-none">
+        <div class="pointer-events-auto w-full max-h-full overflow-hidden liquid-glass-strong rounded-3xl p-4 sm:p-5 flex flex-col">
+          <div class="flex items-center justify-between gap-3 pb-3 mb-3 border-b border-white/10">
+            <div>
+              <h3 class="font-data text-sm sm:text-base font-bold text-white">Hourly Production Matrix (06:00 – 18:00 IST)</h3>
+              <p class="text-xs text-white/55">Rooftop kW output intensity across metered prosumer houses</p>
             </div>
-
-            <div class="mt-5 pt-4 border-t border-slate-800 grid grid-cols-3 gap-3">
-              <div class="scada-well rounded-lg px-3 py-2.5">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Demand</span>
-                <strong id="block1DemandKw" class="mt-0.5 block text-slate-100 text-[15px] font-bold tnum">0.0 kW</strong>
-              </div>
-              <div class="scada-well rounded-lg px-3 py-2.5">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">PV Sum I</span>
-                <strong id="block1Amps" class="mt-0.5 block text-slate-100 text-[15px] font-bold tnum">0.0 A</strong>
-              </div>
-              <div class="scada-well rounded-lg px-3 py-2.5">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Surplus</span>
-                <strong id="block1SurplusCount" class="mt-0.5 block text-emerald-400 text-[15px] font-bold tnum">0 / 36</strong>
-              </div>
-            </div>
-          </div>
-
-          <!-- BLOCK 2: Bidirectional Power Exchange & Peak Bus Voltage -->
-          <div class="scada-panel rounded-xl p-5 sm:p-6 flex-1 flex flex-col justify-between border-l-4 border-l-sky-500">
-            <div class="flex items-start justify-between gap-4">
-              <div class="min-w-0">
-                <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-sky-400">
-                  <i data-lucide="utility-pole" class="w-3.5 h-3.5"></i> Block 2 • 33/11 kV Substation Bus
-                </span>
-                <h3 id="block2SubLabel" class="mt-1.5 text-[14px] font-medium text-slate-300">Net Power Exchange with Substation</h3>
-                <div class="mt-2.5 flex items-baseline gap-2">
-                  <span id="block2SubKw" class="text-4xl font-bold tracking-tight text-slate-50 tnum">0.0</span>
-                  <span class="text-base font-semibold text-slate-400">kW</span>
-                </div>
-              </div>
-              <div id="block2IconWrap" class="w-11 h-11 rounded-lg bg-sky-500/10 border border-sky-500/25 text-sky-400 flex items-center justify-center shrink-0">
-                <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
-              </div>
-            </div>
-
-            <div class="mt-5 pt-4 border-t border-slate-800 grid grid-cols-3 gap-3">
-              <div class="scada-well rounded-lg px-3 py-2.5">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">11 kV Feeder</span>
-                <strong id="block2Amps" class="mt-0.5 block text-slate-100 text-[15px] font-bold tnum">0.0 A</strong>
-              </div>
-              <div class="scada-well rounded-lg px-3 py-2.5 border-slate-700">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-300 block">Peak Bus V</span>
-                <strong id="block2Volt" class="mt-0.5 block text-amber-300 text-[16px] font-bold tnum">1.010 p.u.</strong>
-              </div>
-              <div class="scada-well rounded-lg px-3 py-2.5">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Feeder Health</span>
-                <strong id="block2Health" class="mt-0.5 block text-emerald-400 text-[15px] font-bold tracking-wide">GREEN</strong>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Right Column (7 cols): BIDIRECTIONAL FLOW DIRECTIVE & OPERATOR PROTOCOL -->
-        <div id="actionCard" class="xl:col-span-7 rounded-xl border border-emerald-500/40 border-l-4 border-l-emerald-500 bg-[#111827] p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200">
-          <!-- Top Bidirectional Status Row -->
-          <div class="flex flex-col sm:flex-row sm:items-center gap-5">
-            <!-- Directional Status Icon -->
-            <div id="actionBigIconBox" class="w-20 h-20 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center shrink-0">
-              <i id="actionBigIcon" data-lucide="arrow-up-circle" class="w-11 h-11"></i>
-            </div>
-
-            <!-- Primary Feeder Directive -->
-            <div class="flex-1 min-w-0">
-              <div class="flex flex-wrap items-center gap-2.5 mb-2">
-                <span id="actionPill" class="px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-emerald-600 text-slate-950">
-                  EXPORT → 33/11 kV
-                </span>
-                <span id="actionWindow" class="text-[13px] font-medium text-slate-400 tnum">Next 15-min dispatch window</span>
-              </div>
-              <h2 id="actionHeadline" class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-50 tnum leading-snug">
-                GIVE 0.0 kW BACK TO SUBSTATION
-              </h2>
-              <p id="actionSubtext" class="mt-2 text-[14px] text-slate-300 leading-relaxed">
-                Rooftop generation across the 36 metered houses exceeds neighbourhood demand. Reverse export current is flowing toward the 33/11 kV substation.
-              </p>
-            </div>
-          </div>
-
-          <!-- Operator Execution Steps Panel -->
-          <div class="mt-6 scada-well rounded-xl p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-slate-800">
-              <div class="flex items-center gap-2">
-                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-slate-400"></i>
-                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">How to Execute — Substation Operator Steps</h4>
-              </div>
-              <span id="actionProtocolTag" class="text-xs font-semibold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 rounded-md">Automated DER Ready</span>
-            </div>
-            <ol id="actionStepsList" class="space-y-3 text-[14px] text-slate-200 leading-relaxed">
-              <!-- Populated dynamically with exact kW / kVAR / OLTC tap commands -->
-            </ol>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- ================================================================= -->
-      <!-- SECTION 1: LIVE SKY & IRRADIANCE STRIP (Cloud %, Rain %, GHI)     -->
-      <!-- ================================================================= -->
-      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Cloud Cover % -->
-        <div class="scada-panel rounded-xl p-5 flex items-start justify-between gap-3">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Cloud Cover</p>
-            <div class="mt-2 flex items-baseline gap-1.5">
-              <span id="valCloudPct" class="text-3xl font-bold text-slate-50 tnum">--%</span>
-            </div>
-            <p id="subCloudNote" class="mt-2 text-[13px] text-slate-300 tnum">Upwind 4 km: --%</p>
-          </div>
-          <div class="w-10 h-10 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 flex items-center justify-center shrink-0">
-            <i data-lucide="cloud" class="w-5 h-5"></i>
-          </div>
-        </div>
-
-        <!-- Rain Chances % -->
-        <div class="scada-panel rounded-xl p-5 flex items-start justify-between gap-3">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Rain Chance</p>
-            <div class="mt-2 flex items-baseline gap-1.5">
-              <span id="valRainPct" class="text-3xl font-bold text-slate-50 tnum">--%</span>
-            </div>
-            <p id="subRainNote" class="mt-2 text-[13px] text-slate-300">Weather: Clear Sky</p>
-          </div>
-          <div class="w-10 h-10 rounded-lg bg-sky-500/10 border border-sky-500/25 text-sky-400 flex items-center justify-center shrink-0">
-            <i data-lucide="cloud-rain" class="w-5 h-5"></i>
-          </div>
-        </div>
-
-        <!-- Global Horizontal Irradiance (GHI) -->
-        <div class="scada-panel rounded-xl p-5 flex items-start justify-between gap-3">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Global Horizontal Irradiance</p>
-            <div class="mt-2 flex items-baseline gap-1.5">
-              <span id="valGhi" class="text-3xl font-bold text-amber-400 tnum">--</span>
-              <span class="text-sm font-semibold text-slate-400">W/m²</span>
-            </div>
-            <p id="subGhiNote" class="mt-2 text-[13px] text-slate-300 tnum">Clear-Sky Index kₜ: --</p>
-          </div>
-          <div class="w-10 h-10 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-400 flex items-center justify-center shrink-0">
-            <i data-lucide="sun" class="w-5 h-5"></i>
-          </div>
-        </div>
-
-        <!-- Wind & Thermal Context -->
-        <div class="scada-panel rounded-xl p-5 flex items-start justify-between gap-3">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Temp &amp; Cloud Drift</p>
-            <div class="mt-2 flex items-baseline gap-1.5">
-              <span id="valTemp" class="text-3xl font-bold text-slate-50 tnum">--°C</span>
-            </div>
-            <p id="subWindNote" class="mt-2 text-[13px] text-slate-300 tnum">Wind: -- km/h • --°</p>
-          </div>
-          <div class="w-10 h-10 rounded-lg bg-indigo-500/10 border border-indigo-500/25 text-indigo-400 flex items-center justify-center shrink-0">
-            <i data-lucide="wind" class="w-5 h-5"></i>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================= -->
-      <!-- SECTION 3: CLOUD MOVEMENT PREDICTIONS & GHI 15-MIN NOWCAST        -->
-      <!-- ================================================================= -->
-      <section class="scada-panel rounded-xl p-6">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-800">
-          <div>
-            <div class="flex flex-wrap items-center gap-3">
-              <h3 class="text-base font-bold text-slate-50 tracking-tight">30-Minute Solar, Cloud &amp; GHI Nowcast</h3>
-              <span id="rampBadge" class="px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 tnum">Stable Sky</span>
-            </div>
-            <p class="text-[13px] text-slate-400 mt-1.5">
-              5-minute interval Hybrid LSTM-GRU (CQR) forecast (+5m to +30m) comparing overhead cloud cover (%), upwind cloud front (4–8 km), and Global Horizontal Irradiance (W/m²).
-              2-minute interval upwind advection forecast comparing overhead cloud cover (%), upwind cloud front (4–8 km), and Global Horizontal Irradiance (W/m²).
-            </p>
-          </div>
-          <!-- Sensor Telemetry Readout Pills -->
-          <div class="flex flex-wrap items-center gap-2.5 text-[13px] tnum">
-            <span class="px-3.5 py-2 rounded-lg bg-[#0d1526] border border-slate-700/80 text-slate-300 font-medium">
-              Upwind Sensor: <b id="upwindCoordText" class="text-slate-100 font-semibold">20.33, 85.84</b>
-            </span>
-            <span class="px-3.5 py-2 rounded-lg bg-[#0d1526] border border-slate-700/80 text-slate-300 font-medium">
-              Cloud ETA: <b id="cloudEtaText" class="text-amber-300 font-semibold">~14 min</b>
-            </span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <!-- Upwind Cloud Movement Compass / Radar Card (4 cols) -->
-          <div class="lg:col-span-4 scada-well rounded-xl p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Cloud Drift Vector</span>
-              <span id="windVectorBadge" class="text-[13px] font-semibold text-sky-300 bg-sky-500/10 border border-sky-500/25 px-2.5 py-1 rounded-md tnum">5.4 km/h • 26° NNE</span>
-            </div>
-
-            <!-- Control-Room SVG Wind/Cloud Advection Compass -->
-            <div class="flex items-center justify-center my-2">
-              <svg viewBox="0 0 180 180" class="w-44 h-44">
-                <circle cx="90" cy="90" r="76" fill="#111827" stroke="#334155" stroke-width="1.5" />
-                <circle cx="90" cy="90" r="46" fill="none" stroke="#1e293b" stroke-dasharray="4 4" stroke-width="1.5" />
-                <line x1="90" y1="28" x2="90" y2="152" stroke="#1e293b" stroke-width="1" />
-                <line x1="28" y1="90" x2="152" y2="90" stroke="#1e293b" stroke-width="1" />
-                <text x="90" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8">N</text>
-                <text x="90" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8">S</text>
-                <text x="160" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8">E</text>
-                <text x="20" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8">W</text>
-                <!-- Rotating Arrow Group pointing FROM wind direction TOWARD substation -->
-                <g id="cloudCompassArrow" transform="rotate(26 90 90)">
-                  <!-- Upwind cloud marker -->
-                  <circle cx="90" cy="38" r="10" fill="#94a3b8" opacity="0.9" />
-                  <line x1="90" y1="50" x2="90" y2="81" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
-                  <polygon points="90,87 84,77 96,77" fill="#38bdf8" />
-                </g>
-                <!-- Substation Center Dot -->
-                <circle cx="90" cy="90" r="6" fill="#10b981" stroke="#0b1120" stroke-width="2" />
-              </svg>
-            </div>
-
-            <div class="mt-3 pt-3.5 border-t border-slate-800 grid grid-cols-2 gap-3">
-              <div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Overhead Now</span>
-                <strong id="compassOverhead" class="mt-0.5 block text-slate-100 text-lg font-bold tnum">--%</strong>
-              </div>
-              <div>
-<<<<<<<<< Temporary merge branch 1
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Incoming (+14m)</span>
-                <strong id="compassIncoming" class="mt-0.5 block text-amber-300 text-lg font-bold tnum">--%</strong>
-              </div>
-            </div>
-          </div>
-
-          <!-- Dual-Axis Chart: Cloud Cover (%) vs GHI (W/m²) (8 cols) -->
-          <div class="lg:col-span-8 scada-well rounded-xl p-4 sm:p-5 flex flex-col justify-center">
-            <div class="h-64 sm:h-72 w-full">
-              <canvas id="cloudGhiChart"></canvas>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================================================= -->
-      <!-- SECTION 4: GRID OPERATOR HOUSE PRODUCTION HEATMAP                 -->
-      <!-- ================================================================= -->
-      <section class="scada-panel rounded-xl p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-800">
-          <div>
-            <h3 class="text-base font-bold text-slate-50 tracking-tight">House Production Heatmap (Grid Operator View)</h3>
-            <p class="text-[13px] text-slate-400 mt-1">
-              Inspect spatial rooftop current density (Amperes / kW) across all 36 houses or switch to the hourly production matrix.
-            </p>
-          </div>
-          <!-- View Switcher -->
-          <div class="inline-flex items-center p-1 rounded-lg bg-[#0d1526] border border-slate-800 text-[13px] font-semibold self-start sm:self-auto">
-            <button id="tabMapHeatmap" onclick="switchHeatmapTab('map')" class="px-3.5 py-1.5 rounded-md bg-slate-800 text-slate-50 border border-slate-700 transition cursor-pointer">
-              Geospatial Map
-            </button>
-            <button id="tabMatrixHeatmap" onclick="switchHeatmapTab('matrix')" class="px-3.5 py-1.5 rounded-md text-slate-400 hover:text-slate-100 transition cursor-pointer">
-              Hourly Matrix
+            <button onclick="switchHeatmapTab('map')" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition cursor-pointer shrink-0">
+              Back to Map
             </button>
           </div>
-        </div>
-
-        <!-- Tab A: Leaflet Geospatial Heatmap -->
-        <div id="panelMapHeatmap">
-          <div id="operatorMap" class="border border-slate-700"></div>
-          <div class="mt-3.5 flex flex-wrap items-center justify-between gap-3 text-[13px] text-slate-300">
-            <div class="flex flex-wrap items-center gap-4">
-              <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-blue-500"></span> Low Output</span>
-              <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-lime-500"></span> Moderate</span>
-              <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-400"></span> High</span>
-              <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-500"></span> Peak Injection</span>
-            </div>
-            <span class="text-slate-400">Click or hover any house marker to inspect live kW, Amps, and phase voltage</span>
+          <div class="overflow-x-auto overflow-y-auto max-h-[380px] lg:max-h-[420px] pb-1">
+            <div id="matrixHeatmapContainer" class="min-w-[760px]"></div>
           </div>
-        </div>
-
-        <!-- Tab B: House × Hour Matrix Heatmap -->
-        <div id="panelMatrixHeatmap" class="hidden">
-          <div class="overflow-x-auto pb-2">
-            <div id="matrixHeatmapContainer" class="min-w-[820px]"></div>
-          </div>
-          <div class="mt-3.5 flex flex-wrap items-center justify-between gap-3 text-[13px] text-slate-400">
-            <span>Daylight window (06:00 – 18:00 IST) • Color intensity reflects solar output (kW) per house</span>
-            <div class="flex items-center gap-2 text-slate-300 tnum">
+          <div class="mt-3 pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-white/55">
+            <span>Color intensity reflects solar output (kW) per house</span>
+            <div class="flex items-center gap-2 text-white/80 font-mono">
               <span>0 kW</span>
-              <span class="w-24 h-2.5 rounded-full inline-block border border-slate-700" style="background: linear-gradient(90deg, #1e293b, #92400e, #d97706, #ea580c, #dc2626);"></span>
+              <span class="w-24 h-2 rounded-full inline-block border border-white/15" style="background: linear-gradient(90deg, #18181b, #78350f, #d97706, #ea580c, #ef4444);"></span>
               <span>Peak</span>
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
-      <!-- ================================================================= -->
-      <!-- SECTION 5: SUPPLY & DEMAND FOR EACH HOUSE                         -->
-      <!-- ================================================================= -->
-      <section class="scada-panel rounded-xl p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-800">
+      <!-- =============================================================== -->
+      <!-- FLOATING HUD PANELS LAYER: LEFT, RIGHT, AND BOTTOM DOCK         -->
+      <!-- =============================================================== -->
+      <div class="relative lg:absolute lg:inset-0 z-20 pointer-events-none flex flex-col justify-between gap-4 px-3 sm:px-5 py-4 lg:pt-[88px] lg:pb-4 lg:px-5">
+
+        <!-- MIDDLE ROW: LEFT PANEL (Import/Export) + OPEN MAP CENTER + RIGHT PANEL (Cloud Nowcast) -->
+        <div class="flex-1 flex flex-col lg:flex-row lg:items-stretch justify-between gap-4 min-h-0">
+
+          <!-- =========================================================== -->
+          <!-- LEFT PANEL: GRID IMPORT / EXPORT DIRECTIVE & OPERATOR STEPS -->
+          <!-- =========================================================== -->
+          <aside id="actionCard" class="pointer-events-auto order-2 lg:order-1 w-full lg:w-[345px] xl:w-[375px] shrink-0 liquid-glass-strong rounded-3xl p-5 flex flex-col justify-between lg:max-h-full lg:overflow-y-auto transition-all duration-200 border-l-4 border-l-emerald-400">
+            <div>
+              <!-- Panel Kicker + Pill -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">Grid Flow Directive</span>
+                <span id="actionPill" class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-400 text-black">
+                  EXPORT → 33/11 kV
+                </span>
+              </div>
+
+              <!-- Directional Icon + Headline -->
+              <div class="flex items-start gap-3.5">
+                <div id="actionBigIconBox" class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-center shrink-0">
+                  <i id="actionBigIcon" data-lucide="arrow-up-right" class="w-6 h-6"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <h2 id="actionHeadline" class="font-data text-xl sm:text-[22px] font-bold tracking-tight text-white leading-snug">
+                    Give 0.0 kW to Substation
+                  </h2>
+                  <span id="actionWindow" class="block mt-0.5 font-mono text-[11px] text-white/50">Next 15-min dispatch window</span>
+                </div>
+              </div>
+
+              <p id="actionSubtext" class="mt-3 text-xs sm:text-[13px] text-white/70 leading-relaxed">
+                Rooftop generation across the 36 metered houses exceeds neighbourhood demand. Reverse export current is flowing toward the 33/11 kV substation.
+              </p>
+            </div>
+
+            <!-- MIDDLE TELEMETRY STACK: ACTIVE POWER RECONCILIATION + 9-BUS VOLTAGE PROFILE -->
+            <div class="my-3.5 space-y-3">
+
+              <!-- Widget 1: Active Power Reconciliation & DER Actuators -->
+              <div class="liquid-well rounded-2xl p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-white/60">Active Power Routing</span>
+                  <span id="powerBalanceBadge" class="font-mono text-[10px] font-semibold text-emerald-300 tnum">Gross +0.0 kW</span>
+                </div>
+
+                <!-- Segmented Stabilization Bar (BESS + EV/HVAC + Substation Exchange) -->
+                <div id="powerBalanceBar" class="w-full h-2.5 rounded-full bg-white/[0.06] overflow-hidden flex gap-0.5 p-0.5 border border-white/10">
+                  <div class="h-full rounded-full bg-emerald-400 transition-all duration-500" style="width: 34%"></div>
+                  <div class="h-full rounded-full bg-sky-400 transition-all duration-500" style="width: 33%"></div>
+                  <div class="h-full rounded-full bg-amber-400 transition-all duration-500" style="width: 33%"></div>
+                </div>
+
+                <!-- Bar Legend -->
+                <div id="powerBalanceLegend" class="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[10px] text-white/60 tnum">
+                  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>BESS 0 kW</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400"></span>EV/HVAC 0 kW</span>
+                  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Grid 0 kW</span>
+                </div>
+
+                <!-- 2x2 DER Actuator Telemetry Tiles -->
+                <div id="actuatorGrid" class="mt-3 pt-2.5 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2 tnum">
+                  <div class="rounded-xl bg-black/45 border border-white/[0.07] px-2.5 py-2">
+                    <span class="font-mono text-[9px] uppercase tracking-wider text-white/45 block">BESS Dispatch</span>
+                    <strong id="tileBessKw" class="font-data text-xs font-bold text-emerald-300 mt-0.5 block">0.0 kW</strong>
+                  </div>
+                  <div class="rounded-xl bg-black/45 border border-white/[0.07] px-2.5 py-2">
+                    <span class="font-mono text-[9px] uppercase tracking-wider text-white/45 block">Volt-VAR Q</span>
+                    <strong id="tileVoltVar" class="font-data text-xs font-bold text-amber-300 mt-0.5 block">0 kVAR</strong>
+                  </div>
+                  <div class="rounded-xl bg-black/45 border border-white/[0.07] px-2.5 py-2">
+                    <span class="font-mono text-[9px] uppercase tracking-wider text-white/45 block">EV / HVAC Shift</span>
+                    <strong id="tileEvShift" class="font-data text-xs font-bold text-sky-300 mt-0.5 block">0.0 kW</strong>
+                  </div>
+                  <div class="rounded-xl bg-black/45 border border-white/[0.07] px-2.5 py-2">
+                    <span class="font-mono text-[9px] uppercase tracking-wider text-white/45 block">OLTC • 15m Ramp</span>
+                    <strong id="tileOltcRamp" class="font-data text-xs font-bold text-white mt-0.5 block">Tap 0 • 0%</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Widget 2: 9-Bus Feeder Voltage Profile (0.95 - 1.05 p.u.) -->
+              <div class="liquid-well rounded-2xl p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-white/60">9-Bus Voltage Profile</span>
+                  <span id="voltageRangeBadge" class="font-mono text-[10px] font-semibold text-emerald-300 tnum">1.000 – 1.010 p.u.</span>
+                </div>
+
+                <!-- Statutory Voltage Track with 1.05 / 1.00 / 0.95 p.u. Reference Hairlines -->
+                <div class="relative h-[74px] rounded-xl bg-black/50 border border-white/[0.07] px-2.5 pt-2 pb-1 flex flex-col justify-end overflow-hidden">
+                  <!-- Upper Limit 1.05 p.u. -->
+                  <div class="pointer-events-none absolute inset-x-0 border-t border-dashed border-amber-400/35 flex justify-end pr-1.5" style="top: 14%;">
+                    <span class="font-mono text-[8px] text-amber-300/70 -mt-2.5">1.05</span>
+                  </div>
+                  <!-- Nominal 1.00 p.u. -->
+                  <div class="pointer-events-none absolute inset-x-0 border-t border-white/15 flex justify-end pr-1.5" style="top: 50%;">
+                    <span class="font-mono text-[8px] text-white/40 -mt-2.5">1.00</span>
+                  </div>
+                  <!-- Lower Limit 0.95 p.u. -->
+                  <div class="pointer-events-none absolute inset-x-0 border-t border-dashed border-rose-400/35 flex justify-end pr-1.5" style="bottom: 14%;">
+                    <span class="font-mono text-[8px] text-rose-300/70 -mt-2.5">0.95</span>
+                  </div>
+
+                  <!-- 9 Interactive Bus Bars (Populated Dynamically) -->
+                  <div id="busVoltageBars" class="relative z-10 grid grid-cols-9 gap-1.5 items-end h-full pr-6">
+                    <!-- Populated dynamically -->
+                  </div>
+                </div>
+
+                <!-- Bus Labels B1 - B9 -->
+                <div class="grid grid-cols-9 gap-1.5 mt-1.5 pr-6 pl-2.5 text-center font-mono text-[9px] text-white/45 tnum">
+                  <span>B1</span><span>B2</span><span>B3</span><span>B4</span><span>B5</span><span>B6</span><span>B7</span><span>B8</span><span>B9</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Operator Execution Steps Well -->
+            <div class="liquid-well rounded-2xl p-3.5">
+              <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-white/10">
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-white/60"></i>
+                  <h4 class="font-mono text-[10px] font-bold uppercase tracking-wider text-white/75">Operator Steps</h4>
+                </div>
+                <span id="actionProtocolTag" class="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 rounded-full">
+                  Automated DER
+                </span>
+              </div>
+              <ol id="actionStepsList" class="space-y-2.5 text-xs text-white/85 leading-relaxed">
+                <!-- Populated dynamically with exact kW / kVAR / OLTC commands -->
+              </ol>
+            </div>
+          </aside>
+
+          <!-- CENTER CLEAR MAP INTERACTION ZONE (Desktop Spacer) -->
+          <div class="hidden lg:flex lg:order-2 flex-1 pointer-events-none flex-col items-center justify-end pb-2">
+            <!-- Floating Minimal Heatmap Legend Pill centered above Bottom Dock -->
+            <div class="pointer-events-auto inline-flex items-center gap-4 px-4 py-1.5 rounded-full liquid-glass-pill text-[11px] font-mono text-white/80">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>Low</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-lime-400"></span>Mod</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>High</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>Peak</span>
+            </div>
+          </div>
+
+          <!-- =========================================================== -->
+          <!-- RIGHT PANEL: 15-MINUTE CLOUD MOVEMENT & GHI NOWCAST         -->
+          <!-- =========================================================== -->
+          <aside class="pointer-events-auto order-3 lg:order-3 w-full lg:w-[355px] xl:w-[385px] shrink-0 liquid-glass-strong rounded-3xl p-5 flex flex-col justify-between lg:max-h-full lg:overflow-y-auto">
+            <!-- Header + Ramp Alert Badge -->
+            <div>
+              <div class="flex items-start justify-between gap-2 pb-3 mb-3 border-b border-white/10">
+                <div>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50 block">Upwind Advection</span>
+                  <h3 class="font-data text-base font-bold text-white tracking-tight mt-0.5">15-Min Cloud &amp; GHI Nowcast</h3>
+                </div>
+                <span id="rampBadge" class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 shrink-0 tnum">
+                  STABLE SKY
+                </span>
+              </div>
+
+              <!-- Sensor & ETA Pills -->
+              <div class="grid grid-cols-2 gap-2 mb-3 text-[11px] font-mono tnum">
+                <div class="liquid-well rounded-xl px-2.5 py-2">
+                  <span class="text-white/45 block text-[10px] uppercase">Upwind Sensor</span>
+                  <b id="upwindCoordText" class="text-white/95 font-semibold truncate block">20.33, 85.84</b>
+                </div>
+                <div class="liquid-well rounded-xl px-2.5 py-2">
+                  <span class="text-white/45 block text-[10px] uppercase">Cloud ETA</span>
+                  <b id="cloudEtaText" class="text-amber-300 font-semibold block">~14 min</b>
+                </div>
+              </div>
+
+              <!-- Compact Compass + Drift Vector Telemetry -->
+              <div class="liquid-well rounded-2xl p-3 mb-3 flex items-center gap-3.5">
+                <svg viewBox="0 0 180 180" class="w-24 h-24 shrink-0">
+                  <circle cx="90" cy="90" r="76" fill="rgba(0,0,0,0.65)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+                  <circle cx="90" cy="90" r="46" fill="none" stroke="rgba(255,255,255,0.1)" stroke-dasharray="4 4" stroke-width="1.5" />
+                  <line x1="90" y1="28" x2="90" y2="152" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                  <line x1="28" y1="90" x2="152" y2="90" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+                  <text x="90" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="rgba(255,255,255,0.6)">N</text>
+                  <text x="90" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="rgba(255,255,255,0.6)">S</text>
+                  <text x="160" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="rgba(255,255,255,0.6)">E</text>
+                  <text x="20" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="rgba(255,255,255,0.6)">W</text>
+                  <g id="cloudCompassArrow" transform="rotate(26 90 90)">
+                    <circle cx="90" cy="38" r="10" fill="#cbd5e1" opacity="0.92" />
+                    <line x1="90" y1="50" x2="90" y2="81" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" />
+                    <polygon points="90,88 83,77 97,77" fill="#38bdf8" />
+                  </g>
+                  <circle cx="90" cy="90" r="6" fill="#10b981" stroke="#000000" stroke-width="2" />
+                </svg>
+
+                <div class="flex-1 min-w-0 space-y-2">
+                  <div>
+                    <span class="text-[10px] font-mono uppercase tracking-wider text-white/45 block">Drift Vector</span>
+                    <span id="windVectorBadge" class="inline-block mt-0.5 text-xs font-mono font-semibold text-sky-300 tnum">5.4 km/h • 26° NNE</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 pt-1.5 border-t border-white/10">
+                    <div>
+                      <span class="text-[10px] font-mono uppercase text-white/45 block">Now</span>
+                      <strong id="compassOverhead" class="font-data text-lg font-bold text-white tnum">--%</strong>
+                    </div>
+                    <div>
+                      <span class="text-[10px] font-mono uppercase text-white/45 block">+14m</span>
+                      <strong id="compassIncoming" class="font-data text-lg font-bold text-amber-300 tnum">--%</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dual-Axis Chart: Cloud Cover (%) vs GHI (W/m²) -->
+            <div class="liquid-well rounded-2xl p-3 flex-1 min-h-[195px] flex flex-col">
+              <div class="relative flex-1 w-full min-h-[175px]">
+                <canvas id="cloudGhiChart"></canvas>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+
+        <!-- ============================================================= -->
+        <!-- BOTTOM DOCK: BLOCK 1 (ROOFTOP PV) & BLOCK 2 (SUBSTATION BUS)  -->
+        <!-- ============================================================= -->
+        <div class="pointer-events-auto order-1 lg:order-3 w-full max-w-[1920px] mx-auto liquid-glass-strong rounded-3xl p-4 sm:px-6 sm:py-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center">
+
+            <!-- BLOCK 1: Aggregate Rooftop PV (Left Half of Bottom Dock) -->
+            <div class="lg:col-span-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 lg:pr-5 lg:border-r lg:border-white/10">
+              <div class="min-w-0">
+                <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-400">
+                  <i data-lucide="home" class="w-3.5 h-3.5"></i> Block 1 • Aggregate Rooftop PV
+                </span>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span id="block1ProducedKw" class="font-data text-3xl sm:text-4xl font-bold text-white leading-none">0.0</span>
+                  <span class="font-mono text-sm font-semibold text-white/55">kW</span>
+                </div>
+                <span class="text-[11px] text-white/50 block mt-1">Total Power Produced (Sum of 36 Houses)</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 shrink-0">
+                <div class="liquid-well rounded-xl px-2.5 py-2 text-center sm:text-left">
+                  <span class="font-mono text-[10px] uppercase text-white/45 block">Demand</span>
+                  <strong id="block1DemandKw" class="font-data text-sm font-bold text-white mt-0.5 block">0.0 kW</strong>
+                </div>
+                <div class="liquid-well rounded-xl px-2.5 py-2 text-center sm:text-left">
+                  <span class="font-mono text-[10px] uppercase text-white/45 block">PV Sum I</span>
+                  <strong id="block1Amps" class="font-data text-sm font-bold text-white mt-0.5 block">0.0 A</strong>
+                </div>
+                <div class="liquid-well rounded-xl px-2.5 py-2 text-center sm:text-left">
+                  <span class="font-mono text-[10px] uppercase text-white/45 block">Surplus</span>
+                  <strong id="block1SurplusCount" class="font-data text-sm font-bold text-emerald-400 mt-0.5 block">0 / 36</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- BLOCK 2: 33/11 kV Substation Bus (Right Half of Bottom Dock) -->
+            <div class="lg:col-span-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 lg:pt-0 border-t lg:border-t-0 border-white/10">
+              <div class="min-w-0">
+                <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-sky-400">
+                  <i data-lucide="utility-pole" class="w-3.5 h-3.5"></i> Block 2 • 33/11 kV Substation Bus
+                </span>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span id="block2SubKw" class="font-data text-3xl sm:text-4xl font-bold text-white leading-none">0.0</span>
+                  <span class="font-mono text-sm font-semibold text-white/55">kW</span>
+                </div>
+                <span id="block2SubLabel" class="text-[11px] text-white/55 block mt-1 truncate">Net Power Exchange with Substation</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 shrink-0">
+                <div class="liquid-well rounded-xl px-2.5 py-2 text-center sm:text-left">
+                  <span class="font-mono text-[10px] uppercase text-white/45 block">11 kV I</span>
+                  <strong id="block2Amps" class="font-data text-sm font-bold text-white mt-0.5 block">0.0 A</strong>
+                </div>
+                <div class="liquid-well rounded-xl px-2.5 py-2 text-center sm:text-left border-white/15">
+                  <span class="font-mono text-[10px] uppercase text-white/60 block">Peak V</span>
+                  <strong id="block2Volt" class="font-data text-sm font-bold text-amber-300 mt-0.5 block">1.010 p.u.</strong>
+                </div>
+                <div class="liquid-well rounded-xl px-2.5 py-2 text-center sm:text-left">
+                  <span class="font-mono text-[10px] uppercase text-white/45 block">Health</span>
+                  <strong id="block2Health" class="font-data text-sm font-bold text-emerald-400 mt-0.5 block tracking-wide">GREEN</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scroll Down Trigger to Prosumer Split Tables -->
+            <div class="lg:col-span-2 flex lg:justify-end pt-2 lg:pt-0 border-t lg:border-t-0 border-white/10">
+              <button type="button" onclick="scrollToProsumerTables()" class="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition cursor-pointer">
+                <span>Prosumers</span>
+                <i data-lucide="arrow-down" class="w-4 h-4 text-emerald-400"></i>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STAGE 2 (SCROLL DOWN): SPLIT SUPPLY & DEMAND TABLES (NEG | POS)     -->
+    <!-- =================================================================== -->
+    <section id="prosumerSection" class="relative z-10 w-full bg-black border-t border-white/10 px-3 sm:px-6 py-10 sm:py-12">
+      <div class="max-w-[1600px] mx-auto space-y-6">
+
+        <!-- Section Header + Search / Filter Controls -->
+        <div class="liquid-glass rounded-3xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <h3 class="text-base font-bold text-slate-50 tracking-tight">Supply &amp; Demand by House (36 Metered Prosumers)</h3>
-            <p class="text-[13px] text-slate-400 mt-1">
-              Individual rooftop solar production vs. household load. Their exact sum drives Block 1 and Block 2 above.
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-emerald-400">Metered Prosumer Ledger</span>
+              <span id="combinedNetPill" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-white/10 border border-white/15 text-white/90 tnum">36 Houses</span>
+            </div>
+            <h3 class="font-data text-xl sm:text-2xl font-bold text-white tracking-tight mt-1">
+              Supply &amp; Demand Split — Negative vs. Positive Flow
+            </h3>
+            <p class="text-xs sm:text-sm text-white/55 mt-1">
+              Left side lists houses drawing net deficit power; right side lists houses exporting net surplus solar. Tap any row to locate it on the background heatmap.
             </p>
           </div>
-          <!-- Filters -->
+
+          <!-- Search & Filter Bar -->
           <div class="flex flex-wrap items-center gap-2.5">
-            <div class="relative">
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <div class="relative flex-1 sm:flex-none">
+              <i data-lucide="search" class="w-4 h-4 text-white/45 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
               <input id="houseSearch" type="text" placeholder="Search house or bus..." oninput="renderHouseTable()"
-                class="pl-9 pr-3.5 py-2 text-[13px] rounded-lg border border-slate-700 bg-[#0d1526] text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500 w-52 sm:w-60" />
+                class="w-full sm:w-60 pl-10 pr-4 py-2.5 text-xs sm:text-sm rounded-full border border-white/15 bg-white/[0.05] text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-400/60" />
             </div>
             <select id="houseFilter" onchange="renderHouseTable()"
-              class="px-3.5 py-2 text-[13px] font-medium rounded-lg border border-slate-700 bg-[#0d1526] text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500">
+              class="px-4 py-2.5 text-xs sm:text-sm font-medium rounded-full border border-white/15 bg-black text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-400/60 cursor-pointer">
               <option value="all">All Houses</option>
-              <option value="surplus">Giving Back (Surplus)</option>
-              <option value="deficit">Taking Power (Deficit)</option>
+              <option value="surplus">Positive Flow Only</option>
+              <option value="deficit">Negative Flow Only</option>
             </select>
+            <button type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition cursor-pointer">
+              <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+              <span>HUD</span>
+            </button>
           </div>
         </div>
 
-        <div class="overflow-x-auto max-h-[460px] overflow-y-auto rounded-lg border border-slate-800">
-          <table class="w-full text-left border-collapse">
-            <thead class="sticky top-0 bg-[#0d1526] border-b border-slate-700 text-xs font-semibold uppercase tracking-wider text-slate-400 z-10">
-              <tr>
-                <th class="py-3.5 px-4">House ID</th>
-                <th class="py-3.5 px-4">Feeder Bus</th>
-                <th class="py-3.5 px-4">System</th>
-                <th class="py-3.5 px-4 text-right">Supply (kW)</th>
-                <th class="py-3.5 px-4 text-right">Demand (kW)</th>
-                <th class="py-3.5 px-4 text-right">Current (A)</th>
-                <th class="py-3.5 px-4 text-right">Net Flow</th>
-              </tr>
-            </thead>
-            <tbody id="houseTableBody" class="divide-y divide-slate-800/80 text-[13px] sm:text-sm text-slate-200 bg-[#111827]">
-              <!-- Populated dynamically -->
-            </tbody>
-            <tfoot id="houseTableFoot" class="sticky bottom-0 bg-[#0d1526] border-t border-slate-700 text-[14px] font-bold text-slate-50">
-              <!-- Exact totals verifying Block 1 & Block 2 -->
-            </tfoot>
-          </table>
-        </div>
-      </section>
+        <!-- TWO-COLUMN SPLIT TABLES: LEFT = NEGATIVE FLOW | RIGHT = POSITIVE FLOW -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 items-start">
 
-    </main>
+          <!-- LEFT HALF: NEGATIVE FLOW (DEFICIT / IMPORTING FROM GRID) -->
+          <div class="liquid-glass rounded-3xl overflow-hidden border border-rose-500/25">
+            <div class="px-5 py-4 bg-gradient-to-r from-rose-500/15 via-rose-500/5 to-transparent border-b border-white/10 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-rose-500/20 border border-rose-400/35 text-rose-300 flex items-center justify-center shrink-0">
+                  <i data-lucide="arrow-down-left" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h4 class="font-data text-base font-bold text-white">Negative Flow — Taking Power</h4>
+                  <p class="text-xs text-white/55">Household load exceeds rooftop PV supply</p>
+                </div>
+              </div>
+              <span id="negCountBadge" class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/35 text-rose-300 font-mono text-xs font-bold tnum">0 Houses</span>
+            </div>
+
+            <div class="overflow-x-auto max-h-[500px] overflow-y-auto">
+              <table class="w-full text-left border-collapse min-w-[540px]">
+                <thead class="sticky top-0 bg-black/90 backdrop-blur-md border-b border-white/10 text-[11px] font-mono font-semibold uppercase tracking-wider text-white/50 z-10">
+                  <tr>
+                    <th class="py-3 px-4">House / Bus</th>
+                    <th class="py-3 px-3">System</th>
+                    <th class="py-3 px-3 text-right">Supply</th>
+                    <th class="py-3 px-3 text-right">Demand</th>
+                    <th class="py-3 px-3 text-right">Amps</th>
+                    <th class="py-3 px-4 text-right">Net Flow</th>
+                  </tr>
+                </thead>
+                <tbody id="houseTableBodyNeg" class="divide-y divide-white/[0.06] text-xs sm:text-[13px] text-white/85">
+                  <!-- Populated dynamically -->
+                </tbody>
+                <tfoot id="houseTableFootNeg" class="sticky bottom-0 bg-black/95 backdrop-blur-md border-t border-white/15 text-xs sm:text-sm font-bold text-white">
+                  <!-- Exact negative-flow totals -->
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- RIGHT HALF: POSITIVE FLOW (SURPLUS / EXPORTING TO GRID) -->
+          <div class="liquid-glass rounded-3xl overflow-hidden border border-emerald-500/25">
+            <div class="px-5 py-4 bg-gradient-to-r from-emerald-500/15 via-emerald-500/5 to-transparent border-b border-white/10 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 flex items-center justify-center shrink-0">
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h4 class="font-data text-base font-bold text-white">Positive Flow — Giving Back</h4>
+                  <p class="text-xs text-white/55">Rooftop PV supply exceeds household demand</p>
+                </div>
+              </div>
+              <span id="posCountBadge" class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 font-mono text-xs font-bold tnum">0 Houses</span>
+            </div>
+
+            <div class="overflow-x-auto max-h-[500px] overflow-y-auto">
+              <table class="w-full text-left border-collapse min-w-[540px]">
+                <thead class="sticky top-0 bg-black/90 backdrop-blur-md border-b border-white/10 text-[11px] font-mono font-semibold uppercase tracking-wider text-white/50 z-10">
+                  <tr>
+                    <th class="py-3 px-4">House / Bus</th>
+                    <th class="py-3 px-3">System</th>
+                    <th class="py-3 px-3 text-right">Supply</th>
+                    <th class="py-3 px-3 text-right">Demand</th>
+                    <th class="py-3 px-3 text-right">Amps</th>
+                    <th class="py-3 px-4 text-right">Net Flow</th>
+                  </tr>
+                </thead>
+                <tbody id="houseTableBodyPos" class="divide-y divide-white/[0.06] text-xs sm:text-[13px] text-white/85">
+                  <!-- Populated dynamically -->
+                </tbody>
+                <tfoot id="houseTableFootPos" class="sticky bottom-0 bg-black/95 backdrop-blur-md border-t border-white/15 text-xs sm:text-sm font-bold text-white">
+                  <!-- Exact positive-flow totals -->
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Combined Totals Verification Strip -->
+        <div id="houseTableCombinedBar" class="liquid-glass rounded-2xl px-5 py-4 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm">
+          <!-- Populated dynamically to verify Block 1 & Block 2 sums -->
+        </div>
+
+      </div>
+    </section>
+
   </div>
 
   <!-- ===================================================================== -->
-  <!-- APPLICATION LOGIC (OPEN-METEO LIVE + NOTEBOOK PHYSICS ENGINE)         -->
+  <!-- APPLICATION LOGIC (ORIGINAL PHYSICS + OPEN-METEO + FASTAPI INTACT)    -->
   <!-- ===================================================================== -->
   <script>
+    // -----------------------------------------------------------------------
+    // 0. CINEMATIC ROOFTOP SOLAR ZOOM-OUT INTRO ANIMATION (DESIGN ONLY)
+    // -----------------------------------------------------------------------
+    let introAnimFrame = null;
+    let introCompleted = false;
+
+    function startRooftopSolarIntro() {
+      const overlay = document.getElementById("introOverlay");
+      const canvas = document.getElementById("solarRoofCanvas");
+      const progressBar = document.getElementById("introProgressBar");
+      if (!overlay || !canvas) {
+        revealLandingCards();
+        return;
+      }
+
+      introCompleted = false;
+      overlay.classList.remove("intro-done");
+      const ctx = canvas.getContext("2d");
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      const durationMs = 2900;
+      const startTime = performance.now();
+
+      // Pre-generate subtle floating light particles
+      const photons = Array.from({ length: 28 }, (_, i) => ({
+        x: ((i * 73) % 100) / 100,
+        y: ((i * 41) % 100) / 100,
+        r: 1 + (i % 3) * 0.8,
+        speed: 0.015 + (i % 5) * 0.006
+      }));
+
+      function drawFrame(now) {
+        if (introCompleted) return;
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / durationMs);
+        // Smooth ease-out cubic camera zoom-out from close-up solar cells (2.35x) to full rooftop (0.95x)
+        const ease = 1 - Math.pow(1 - t, 3);
+        const zoom = 2.35 - ease * 1.40;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+
+        if (progressBar) progressBar.style.width = `${Math.round(t * 100)}%`;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Deep Obsidian Twilight Sky Backdrop
+        const skyGrad = ctx.createRadialGradient(w * 0.52, h * 0.28, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.85);
+        skyGrad.addColorStop(0, "#172538");
+        skyGrad.addColorStop(0.35, "#070b12");
+        skyGrad.addColorStop(1, "#000000");
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.save();
+        ctx.translate(w * 0.5, h * 0.5);
+        ctx.scale(zoom, zoom);
+
+        // Volumetric Sun Glow above Rooftop
+        const sunX = 140 - ease * 60;
+        const sunY = -170 + ease * 20;
+        const sunGrad = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 260);
+        sunGrad.addColorStop(0, "rgba(251, 191, 36, 0.36)");
+        sunGrad.addColorStop(0.35, "rgba(56, 189, 248, 0.14)");
+        sunGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = sunGrad;
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, 260, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Modern House Architectural Silhouette & Walls
+        const houseW = Math.min(460, w * 0.78);
+        const houseH = houseW * 0.48;
+
+        // Ground Horizon Grid Lines (Substation Context appearing during zoom-out)
+        ctx.strokeStyle = `rgba(16, 185, 129, ${0.14 * ease})`;
+        ctx.lineWidth = 1;
+        for (let g = -6; g <= 6; g++) {
+          ctx.beginPath();
+          ctx.moveTo(g * 90, houseH * 0.52);
+          ctx.lineTo(g * 190, h * 0.65);
+          ctx.stroke();
+        }
+
+        // House Base Wall
+        ctx.fillStyle = "#090d14";
+        ctx.strokeStyle = "rgba(255,255,255,0.12)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.rect(-houseW * 0.42, houseH * 0.08, houseW * 0.84, houseH * 0.44);
+        ctx.fill();
+        ctx.stroke();
+
+        // Warm glowing home windows
+        const winY = houseH * 0.22;
+        ctx.fillStyle = "rgba(251, 191, 36, 0.24)";
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.45)";
+        ctx.fillRect(-houseW * 0.30, winY, houseW * 0.16, houseH * 0.16);
+        ctx.strokeRect(-houseW * 0.30, winY, houseW * 0.16, houseH * 0.16);
+        ctx.fillRect(houseW * 0.14, winY, houseW * 0.16, houseH * 0.16);
+        ctx.strokeRect(houseW * 0.14, winY, houseW * 0.16, houseH * 0.16);
+
+        // Pitched Modern Roof Trapezoid
+        const roofTopY = -houseH * 0.54;
+        const roofBotY = houseH * 0.12;
+        const roofTopW = houseW * 0.66;
+        const roofBotW = houseW * 1.02;
+
+        const roofGrad = ctx.createLinearGradient(0, roofTopY, 0, roofBotY);
+        roofGrad.addColorStop(0, "#1c2432");
+        roofGrad.addColorStop(1, "#0b0f17");
+        ctx.fillStyle = roofGrad;
+        ctx.beginPath();
+        ctx.moveTo(-roofTopW * 0.5, roofTopY);
+        ctx.lineTo(roofTopW * 0.5, roofTopY);
+        ctx.lineTo(roofBotW * 0.5, roofBotY);
+        ctx.lineTo(-roofBotW * 0.5, roofBotY);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        // Rooftop Solar Panel Array (Perspective Grid of Monocrystalline PV Modules)
+        const rows = 3;
+        const cols = 6;
+        const marginTop = 0.11;
+        const marginBot = 0.89;
+        const glintPos = -0.3 + t * 1.6; // Sunlight sweep across glass panels
+
+        for (let r = 0; r < rows; r++) {
+          const v0 = marginTop + (r / rows) * (marginBot - marginTop);
+          const v1 = marginTop + ((r + 0.90) / rows) * (marginBot - marginTop);
+          const y0 = roofTopY + v0 * (roofBotY - roofTopY);
+          const y1 = roofTopY + v1 * (roofBotY - roofTopY);
+          const w0 = (roofTopW + v0 * (roofBotW - roofTopW)) * 0.84;
+          const w1 = (roofTopW + v1 * (roofBotW - roofTopW)) * 0.84;
+
+          for (let c = 0; c < cols; c++) {
+            const u0 = -0.5 + (c / cols);
+            const u1 = -0.5 + ((c + 0.93) / cols);
+
+            const x00 = u0 * w0, x10 = u1 * w0;
+            const x01 = u0 * w1, x11 = u1 * w1;
+
+            // Specular sunlight reflection sweeping across each glass solar module
+            const cellCenterU = (c + 0.5) / cols;
+            const distGlint = Math.abs(cellCenterU - glintPos);
+            const shimmer = Math.max(0, 1 - distGlint * 3.4);
+
+            const cellGrad = ctx.createLinearGradient(x00, y0, x11, y1);
+            cellGrad.addColorStop(0, `rgba(${18 + shimmer * 65}, ${42 + shimmer * 135}, ${88 + shimmer * 145}, 0.96)`);
+            cellGrad.addColorStop(1, `rgba(${8 + shimmer * 30}, ${22 + shimmer * 85}, ${54 + shimmer * 110}, 0.98)`);
+
+            ctx.fillStyle = cellGrad;
+            ctx.beginPath();
+            ctx.moveTo(x00, y0);
+            ctx.lineTo(x10, y0);
+            ctx.lineTo(x11, y1);
+            ctx.lineTo(x01, y1);
+            ctx.closePath();
+            ctx.fill();
+
+            // Silver silicon cell busbars & aluminum frame
+            ctx.strokeStyle = `rgba(148, 210, 255, ${0.28 + shimmer * 0.55})`;
+            ctx.lineWidth = 0.9;
+            ctx.stroke();
+
+            // Internal PV sub-grid line
+            ctx.strokeStyle = `rgba(255, 255, 255, ${0.09 + shimmer * 0.25})`;
+            ctx.lineWidth = 0.5;
+            ctx.beginPath();
+            ctx.moveTo((x00 + x10) * 0.5, y0);
+            ctx.lineTo((x01 + x11) * 0.5, y1);
+            ctx.stroke();
+          }
+        }
+
+        // Animated Energy Pulse Flowing Out from Rooftop to Grid Line
+        const pulseX = -roofBotW * 0.45 + ((elapsed * 0.22) % (roofBotW * 0.9));
+        const pulseGrad = ctx.createRadialGradient(pulseX, roofBotY, 1, pulseX, roofBotY, 26);
+        pulseGrad.addColorStop(0, "rgba(52, 211, 153, 0.95)");
+        pulseGrad.addColorStop(1, "rgba(52, 211, 153, 0)");
+        ctx.fillStyle = pulseGrad;
+        ctx.beginPath();
+        ctx.arc(pulseX, roofBotY, 26, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+
+        // Ambient Solar Photons Drifting
+        photons.forEach((p, idx) => {
+          const px = ((p.x + t * p.speed * 4) % 1) * w;
+          const py = ((p.y - t * p.speed * 2 + 1) % 1) * h;
+          ctx.fillStyle = idx % 2 === 0 ? "rgba(52, 211, 153, 0.32)" : "rgba(251, 191, 36, 0.28)";
+          ctx.beginPath();
+          ctx.arc(px, py, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        if (t < 1) {
+          introAnimFrame = requestAnimationFrame(drawFrame);
+        } else {
+          finishIntro();
+        }
+      }
+
+      function finishIntro() {
+        if (introCompleted) return;
+        introCompleted = true;
+        if (introAnimFrame) cancelAnimationFrame(introAnimFrame);
+        window.removeEventListener("resize", resizeCanvas);
+        overlay.classList.add("intro-done");
+        revealLandingCards();
+      }
+
+      window._finishIntroNow = finishIntro;
+      introAnimFrame = requestAnimationFrame(drawFrame);
+    }
+
+    function skipIntro() {
+      if (typeof window._finishIntroNow === "function") {
+        window._finishIntroNow();
+      } else {
+        const overlay = document.getElementById("introOverlay");
+        if (overlay) overlay.classList.add("intro-done");
+        revealLandingCards();
+      }
+    }
+
+    function replayIntro() {
+      startRooftopSolarIntro();
+    }
+
+    function revealLandingCards() {
+      renderSelectorCards(true);
+    }
+
+    function scrollToProsumerTables() {
+      const el = document.getElementById("prosumerSection");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
     // -----------------------------------------------------------------------
     // 1. SUBSTATION & FEEDER CONFIG (Matches AeroVolt Notebook Clusters)
     // -----------------------------------------------------------------------
@@ -729,54 +1370,71 @@
     let cloudChartInstance = null;
 
     // -----------------------------------------------------------------------
-    // 3. LANDING SCREEN: RENDER SUBSTATION CARDS
+    // 3. LANDING SCREEN: RENDER VERTICAL LIQUID GLASS SUBSTATION CARDS
     // -----------------------------------------------------------------------
-    function renderSelectorCards() {
+    function renderSelectorCards(animatePopUp = false) {
       const container = document.getElementById("substationCards");
       container.innerHTML = "";
 
-      Object.values(SUBSTATIONS).forEach((sub) => {
+      Object.values(SUBSTATIONS).forEach((sub, idx) => {
+        const pvToLoadPct = Math.round((sub.installedPvKw / sub.baseLoadKw) * 100);
         const card = document.createElement("button");
         card.type = "button";
         card.onclick = () => openSubstation(sub.id);
-        card.className = "text-left group bg-[#111827] rounded-xl border border-slate-800 hover:border-emerald-500/70 hover:bg-[#141e33] p-6 transition-all duration-150 flex flex-col justify-between cursor-pointer";
+        card.className = `w-full text-left group liquid-glass liquid-card-hover rounded-3xl p-5 sm:p-6 cursor-pointer ${animatePopUp ? "sub-card-animate" : ""}`;
+        if (animatePopUp) {
+          card.style.animationDelay = `${idx * 130 + 80}ms`;
+        }
 
         card.innerHTML = `
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <div class="w-11 h-11 rounded-lg bg-[#0d1526] border border-slate-700/80 group-hover:border-emerald-500/50 text-slate-300 group-hover:text-emerald-400 flex items-center justify-center transition">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-4 min-w-0">
+              <div class="w-12 h-12 rounded-2xl bg-white/[0.06] border border-white/15 group-hover:border-emerald-400/50 text-white/80 group-hover:text-emerald-300 flex items-center justify-center shrink-0 transition">
                 <i data-lucide="building-2" class="w-5 h-5"></i>
               </div>
-              <span class="px-2.5 py-1 rounded-md text-xs font-semibold uppercase tracking-wider bg-slate-800/90 border border-slate-700 text-slate-300">
-                ${sub.tag}
-              </span>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider bg-white/10 border border-white/15 text-white/80">
+                    ${sub.tag}
+                  </span>
+                  <span class="font-mono text-[11px] text-white/45 tnum">${sub.lat.toFixed(4)}°N, ${sub.lon.toFixed(4)}°E</span>
+                </div>
+                <h2 class="font-data text-lg sm:text-xl font-bold text-white group-hover:text-emerald-300 transition tracking-tight">
+                  ${sub.name}
+                </h2>
+                <p class="mt-1 text-xs sm:text-[13px] text-white/55 leading-relaxed">
+                  ${sub.desc}
+                </p>
+              </div>
             </div>
-            <h2 class="text-lg font-bold text-slate-50 group-hover:text-emerald-300 transition tracking-tight">
-              ${sub.name}
-            </h2>
-            <p class="mt-2 text-[14px] text-slate-400 leading-relaxed">
-              ${sub.desc}
-            </p>
+
+            <span class="hidden sm:flex w-11 h-11 rounded-full bg-white/10 border border-white/15 group-hover:bg-emerald-400 group-hover:border-emerald-300 text-white group-hover:text-black items-center justify-center shrink-0 transition">
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </span>
           </div>
 
-          <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between gap-3">
-            <div class="flex gap-5 text-[13px] tnum">
-              <div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Tx Rating</span>
-                <strong class="text-slate-100 text-[14px] font-bold">${sub.txMva.toFixed(1)} MVA</strong>
-              </div>
-              <div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Rooftop PV</span>
-                <strong class="text-emerald-400 text-[14px] font-bold">${(sub.installedPvKw / 1000).toFixed(1)} MW</strong>
-              </div>
-              <div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Houses</span>
-                <strong class="text-slate-100 text-[14px] font-bold">36</strong>
-              </div>
+          <!-- Concise Operator Telemetry Strip -->
+          <div class="mt-4 pt-4 border-t border-white/10 grid grid-cols-2 sm:grid-cols-5 gap-2.5 tnum">
+            <div class="liquid-well rounded-xl px-3 py-2">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-white/45 block">Tx Rating</span>
+              <strong class="font-data text-sm font-bold text-white">${sub.txMva.toFixed(1)} MVA</strong>
             </div>
-            <span class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 group-hover:bg-emerald-600 group-hover:border-emerald-500 text-slate-300 group-hover:text-slate-950 flex items-center justify-center shrink-0 transition">
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </span>
+            <div class="liquid-well rounded-xl px-3 py-2">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-white/45 block">Installed PV</span>
+              <strong class="font-data text-sm font-bold text-emerald-400">${(sub.installedPvKw / 1000).toFixed(2)} MW</strong>
+            </div>
+            <div class="liquid-well rounded-xl px-3 py-2">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-white/45 block">Base Load</span>
+              <strong class="font-data text-sm font-bold text-white">${(sub.baseLoadKw / 1000).toFixed(2)} MW</strong>
+            </div>
+            <div class="liquid-well rounded-xl px-3 py-2">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-white/45 block">PV / Load</span>
+              <strong class="font-data text-sm font-bold ${pvToLoadPct >= 100 ? "text-amber-300" : "text-sky-300"}">${pvToLoadPct}%</strong>
+            </div>
+            <div class="liquid-well rounded-xl px-3 py-2 col-span-2 sm:col-span-1 flex sm:block items-center justify-between">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-white/45 block">Feeder</span>
+              <strong class="font-data text-sm font-bold text-white/90">9B • 36H • ${sub.rOhmKm}Ω</strong>
+            </div>
           </div>
         `;
         container.appendChild(card);
@@ -797,12 +1455,13 @@
       window.scrollTo({ top: 0 });
 
       updateScenarioButtons();
+      switchHeatmapTab(activeHeatmapTab);
       await refreshActiveSubstation();
 
       // Ensure Leaflet renders cleanly after container becomes visible
       setTimeout(() => {
         if (mapInstance) mapInstance.invalidateSize();
-      }, 150);
+      }, 180);
     }
 
     function setScenario(mode) {
@@ -813,8 +1472,8 @@
 
     function updateScenarioButtons() {
       const styles = {
-        active: "px-3 py-1.5 rounded-md bg-slate-800 text-slate-50 font-semibold border border-slate-600 transition cursor-pointer",
-        idle: "px-3 py-1.5 rounded-md text-slate-400 hover:text-slate-100 border border-transparent transition cursor-pointer"
+        active: "px-3.5 py-2 rounded-full bg-white text-black font-semibold shadow-[0_0_20px_rgba(255,255,255,0.28)] transition cursor-pointer text-center",
+        idle: "px-3.5 py-2 rounded-full text-white/65 hover:text-white hover:bg-white/10 transition cursor-pointer text-center"
       };
       document.getElementById("btnModeLive").className = activeScenario === "live" ? styles.active : styles.idle;
       document.getElementById("btnModeSunny").className = activeScenario === "sunny" ? styles.active : styles.idle;
@@ -822,7 +1481,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 4. WEATHER & UPWIND CLOUD FETCH (OPEN-METEO LIVE + FALLBACK)
+    // 4. WEATHER & UPWIND CLOUD FETCH (OPEN-METEO LIVE + FALLBACK) — UNCHANGED
     // -----------------------------------------------------------------------
     function getUpwindCoords(lat, lon, windSpeedKmh, windDirDeg, minutes = 15) {
       const distKm = Math.min(18, Math.max(4, windSpeedKmh * (minutes / 60)));
@@ -953,7 +1612,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 5. HOUSE-BY-HOUSE GENERATION & DEMAND ENGINE (EXACT SUMS)
+    // 5. HOUSE-BY-HOUSE GENERATION & DEMAND ENGINE (EXACT SUMS) — UNCHANGED
     // -----------------------------------------------------------------------
     function generateHouseData(sub, tel) {
       const seedOffset = sub.id === "Chandrasekharpur" ? 42 : (sub.id === "Patia" ? 108 : 215);
@@ -1026,7 +1685,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 6. 15-MINUTE CLOUD MOVEMENT & GHI NOWCAST GENERATOR (2-MIN STEPS)
+    // 6. 15-MINUTE CLOUD MOVEMENT & GHI NOWCAST GENERATOR — UNCHANGED
     // -----------------------------------------------------------------------
     function buildCloudNowcast(tel, totalSupplyNow) {
       const leads = ["+0m", "+2m", "+4m", "+6m", "+8m", "+10m", "+12m", "+14m"];
@@ -1065,7 +1724,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 7. MAIN REFRESH & RENDER CONTROLLER (FASTAPI BACKEND + FALLBACK)
+    // 7. MAIN REFRESH & RENDER CONTROLLER (FASTAPI BACKEND + FALLBACK) — UNCHANGED
     // -----------------------------------------------------------------------
     async function fetchBackendSubstation(subId, scenario) {
       const apiBase = window.location.protocol === "file:" ? "http://127.0.0.1:8000" : "";
@@ -1140,7 +1799,7 @@
       if (!sub) return;
 
       const icon = document.getElementById("refreshIcon");
-      icon.classList.add("animate-spin");
+      if (icon) icon.classList.add("animate-spin");
 
       let backendData = null;
       try {
@@ -1173,16 +1832,16 @@
       document.getElementById("dashFeedBadge").textContent = tel.source;
       document.getElementById("dashSubMeta").textContent = `9 Feeder Buses • 36 Houses • ${tel.timeLabel}`;
 
-      // Update Section 1: Sky & GHI Strip
+      // Update Top-Right Sky & GHI HUD
       const kt = tel.clearSkyGhi > 0 ? Math.min(1.15, tel.ghiWm2 / tel.clearSkyGhi).toFixed(2) : "0.00";
       document.getElementById("valCloudPct").textContent = `${tel.cloudPct.toFixed(0)}%`;
       document.getElementById("subCloudNote").textContent = `Upwind ${tel.upwind.distKm} km: ${tel.upwindCloudPct.toFixed(0)}%`;
       document.getElementById("valRainPct").textContent = `${tel.rainProbPct.toFixed(0)}%`;
       document.getElementById("subRainNote").textContent = `Sky: ${tel.weatherText}`;
       document.getElementById("valGhi").textContent = `${Math.round(tel.ghiWm2)}`;
-      document.getElementById("subGhiNote").textContent = `Clear-Sky Index kₜ: ${kt}`;
+      document.getElementById("subGhiNote").textContent = `kₜ: ${kt}`;
       document.getElementById("valTemp").textContent = `${tel.tempC.toFixed(1)}°C`;
-      document.getElementById("subWindNote").textContent = `Wind: ${tel.windSpeedKmh.toFixed(1)} km/h • ${Math.round(tel.windDirDeg)}° ${compassLabel(tel.windDirDeg)}`;
+      document.getElementById("subWindNote").textContent = `${tel.windSpeedKmh.toFixed(1)} km/h • ${compassLabel(tel.windDirDeg)}`;
 
       // Compute Exact House Sums for Block 1 & Block 2
       const totalProducedKw = backendData
@@ -1217,15 +1876,15 @@
       const voltEl = document.getElementById("block2Volt");
       voltEl.textContent = `${peakVolt.toFixed(3)} p.u.`;
       voltEl.className = peakVolt > 1.05 || peakVolt < 0.95
-        ? "mt-0.5 block text-rose-400 text-[16px] font-bold tnum"
+        ? "font-data text-sm font-bold text-rose-400 mt-0.5 block"
         : (peakVolt > 1.04 || peakVolt < 0.96
-          ? "mt-0.5 block text-amber-300 text-[16px] font-bold tnum"
-          : "mt-0.5 block text-emerald-400 text-[16px] font-bold tnum");
+          ? "font-data text-sm font-bold text-amber-300 mt-0.5 block"
+          : "font-data text-sm font-bold text-emerald-400 mt-0.5 block");
 
       const nowcast = (backendData && buildNowcastFromBackend(backendData, totalProducedKw))
         || buildCloudNowcast(tel, totalProducedKw);
 
-      // Render Big Action Directive Card (GIVE vs TAKE + HOW TO DO IT)
+      // Render Left Panel Action Directive (GIVE vs TAKE + HOW TO DO IT)
       renderActionDirective(
         sub,
         netSubKw,
@@ -1237,22 +1896,24 @@
         backendData ? backendData.grid : null
       );
 
-      // Render Cloud Movement Compass + Chart
+      // Render Right Panel Cloud Movement Compass + Chart
       renderCloudSection(tel, nowcast);
 
-      // Render Heatmap (Map + Matrix)
+      // Render Background Heatmap (Map + Matrix)
       renderMap(sub, currentHouses);
       renderMatrixHeatmap(currentHouses);
 
-      // Render House Supply/Demand Table
+      // Render Split Negative / Positive House Tables
       renderHouseTable();
 
       lucide.createIcons();
-      setTimeout(() => icon.classList.remove("animate-spin"), 350);
+      setTimeout(() => {
+        if (icon) icon.classList.remove("animate-spin");
+      }, 350);
     }
 
     // -----------------------------------------------------------------------
-    // 8. BIG GIVE / TAKE ACTION CARD + STEP-BY-STEP HOW-TO PROTOCOL
+    // 8. LEFT HUD PANEL: GIVE / TAKE ACTION CARD + STEP-BY-STEP PROTOCOL
     // -----------------------------------------------------------------------
     function renderActionDirective(sub, netSubKw, feederAmps, peakVolt, nowcast, producedKw, demandKw, backendGrid = null) {
       const card = document.getElementById("actionCard");
@@ -1269,79 +1930,84 @@
       const deadbandKw = 4.0;
       const absKw = Math.abs(netSubKw).toFixed(1);
       let steps = [];
+      let actuatorState = { bessKw: 0, evKw: 0, qKvar: 0, oltcTap: 0 };
+
+      const baseCardClasses = "pointer-events-auto order-2 lg:order-1 w-full lg:w-[345px] xl:w-[375px] shrink-0 liquid-glass-strong rounded-3xl p-5 flex flex-col justify-between lg:max-h-full lg:overflow-y-auto transition-all duration-200 border-l-4";
 
       if (netSubKw < -deadbandKw) {
         // GIVE POWER TO SUBSTATION (EXPORT)
-        card.className = "xl:col-span-7 rounded-xl border border-emerald-500/35 border-l-4 border-l-emerald-500 bg-[#111827] p-6 sm:p-7 flex flex-col justify-between transition-colors";
-        iconBox.className = "w-20 h-20 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center shrink-0";
+        card.className = `${baseCardClasses} border-l-emerald-400`;
+        iconBox.className = "w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 flex items-center justify-center shrink-0";
         iconEl.setAttribute("data-lucide", "arrow-up-right");
-        pill.className = "px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-emerald-500 text-slate-950";
+        pill.className = "px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-400 text-black";
         pill.textContent = "EXPORT → 33/11 kV";
         headline.textContent = `Give ${absKw} kW (${feederAmps.toFixed(2)} A) to Substation`;
         subtext.textContent = `Houses are generating ${producedKw.toFixed(1)} kW against ${demandKw.toFixed(1)} kW local demand. Reverse power flow is exporting clean surplus back to ${sub.name}.`;
         block2Label.textContent = "EXPORT → Reverse Flow to 33/11 kV";
-        tag.className = "text-xs font-semibold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 rounded-md";
-        tag.textContent = "Surplus Export Mode";
+        tag.className = "font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-2 py-0.5 rounded-full";
+        tag.textContent = "Surplus Export";
         healthEl.textContent = peakVolt > 1.045 ? "YELLOW" : "GREEN";
-        healthEl.className = peakVolt > 1.045 ? "mt-0.5 block text-amber-400 text-[15px] font-bold tracking-wide" : "mt-0.5 block text-emerald-400 text-[15px] font-bold tracking-wide";
+        healthEl.className = peakVolt > 1.045 ? "font-data text-sm font-bold text-amber-400 mt-0.5 block tracking-wide" : "font-data text-sm font-bold text-emerald-400 mt-0.5 block tracking-wide";
 
         const bessCharge = Math.min(absKw * 0.55, 45).toFixed(1);
         const evShift = Math.min(absKw * 0.25, 20).toFixed(1);
         const qAbsorb = Math.round(absKw * 0.4);
+        actuatorState = { bessKw: -Number(bessCharge), evKw: Number(evShift), qKvar: -qAbsorb, oltcTap: peakVolt > 1.045 ? 1 : 0 };
         steps = [
-          `<b class="text-slate-50">Route Surplus via Net Meter:</b> Allow <b class="text-emerald-300 tnum">${absKw} kW</b> reverse feed through the 11 kV bidirectional feeder breaker toward ${sub.name}.`,
-          `<b class="text-slate-50">Pre-Charge Community BESS:</b> Absorb <b class="text-emerald-300 tnum">${bessCharge} kW</b> into the feeder battery bank to buffer upcoming cloud ramps.`,
-          `<b class="text-slate-50">Volt-VAR Regulation:</b> Set smart rooftop inverters to absorb <b class="text-amber-300 tnum">${qAbsorb} kVAR</b> reactive power (and step OLTC to <b class="text-slate-50">Tap +1</b> if bus voltage exceeds 1.045 p.u.).`,
-          `<b class="text-slate-50">Flexible EV/HVAC Soaking:</b> Shift <b class="text-emerald-300 tnum">+${evShift} kW</b> of scheduled EV charging &amp; water-pumping load into this noon surplus window.`
+          `<b class="text-white">Route Surplus via Net Meter:</b> Allow <b class="text-emerald-300 font-mono">${absKw} kW</b> reverse feed through the 11 kV bidirectional feeder breaker toward ${sub.name}.`,
+          `<b class="text-white">Pre-Charge Community BESS:</b> Absorb <b class="text-emerald-300 font-mono">${bessCharge} kW</b> into the feeder battery bank to buffer upcoming cloud ramps.`,
+          `<b class="text-white">Volt-VAR Regulation:</b> Set smart rooftop inverters to absorb <b class="text-amber-300 font-mono">${qAbsorb} kVAR</b> reactive power (and step OLTC to <b class="text-white">Tap +1</b> if bus voltage exceeds 1.045 p.u.).`,
+          `<b class="text-white">Flexible EV/HVAC Soaking:</b> Shift <b class="text-emerald-300 font-mono">+${evShift} kW</b> of scheduled EV charging &amp; water-pumping load into this noon surplus window.`
         ];
       } else if (netSubKw > deadbandKw) {
         // TAKE POWER FROM SUBSTATION (IMPORT)
         const isRampShock = nowcast.deltaSolarPct <= -20 || activeScenario === "cloud";
-        card.className = "xl:col-span-7 rounded-xl border border-rose-500/40 border-l-4 border-l-rose-500 bg-[#111827] p-6 sm:p-7 flex flex-col justify-between transition-colors";
-        iconBox.className = "w-20 h-20 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-400 flex items-center justify-center shrink-0";
+        card.className = `${baseCardClasses} border-l-rose-400`;
+        iconBox.className = "w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-400/35 text-rose-300 flex items-center justify-center shrink-0";
         iconEl.setAttribute("data-lucide", "arrow-down-left");
         pill.className = isRampShock
-          ? "px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-amber-400 text-slate-950"
-          : "px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-rose-500 text-slate-50";
-        pill.textContent = isRampShock ? "CLOUD RAMP • IMPORT ← 33/11 kV" : "IMPORT ← 33/11 kV";
+          ? "px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-amber-400 text-black"
+          : "px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-rose-500 text-white";
+        pill.textContent = isRampShock ? "CLOUD RAMP • IMPORT" : "IMPORT ← 33/11 kV";
         headline.textContent = `Take ${absKw} kW (${feederAmps.toFixed(2)} A) from Substation`;
         subtext.textContent = `Neighbourhood demand (${demandKw.toFixed(1)} kW) exceeds rooftop production (${producedKw.toFixed(1)} kW). Draw deficit power from ${sub.name} to keep 11 kV feeder voltage steady.`;
         block2Label.textContent = "IMPORT ← Forward Feed from 33/11 kV";
         tag.className = isRampShock
-          ? "text-xs font-semibold uppercase tracking-wider text-amber-300 bg-amber-500/15 border border-amber-500/35 px-2.5 py-1 rounded-md"
-          : "text-xs font-semibold uppercase tracking-wider text-rose-300 bg-rose-500/15 border border-rose-500/35 px-2.5 py-1 rounded-md";
-        tag.textContent = isRampShock ? "Ramp Mitigation Active" : "Grid Import Mode";
+          ? "font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-300 bg-amber-500/15 border border-amber-400/35 px-2 py-0.5 rounded-full"
+          : "font-mono text-[10px] font-semibold uppercase tracking-wider text-rose-300 bg-rose-500/15 border border-rose-400/35 px-2 py-0.5 rounded-full";
+        tag.textContent = isRampShock ? "Ramp Mitigation" : "Grid Import";
         healthEl.textContent = isRampShock ? "YELLOW" : "GREEN";
-        healthEl.className = isRampShock ? "mt-0.5 block text-amber-400 text-[15px] font-bold tracking-wide" : "mt-0.5 block text-emerald-400 text-[15px] font-bold tracking-wide";
+        healthEl.className = isRampShock ? "font-data text-sm font-bold text-amber-400 mt-0.5 block tracking-wide" : "font-data text-sm font-bold text-emerald-400 mt-0.5 block tracking-wide";
 
         const bessDischarge = Math.min(absKw * 0.6, 55).toFixed(1);
         const hvacShed = Math.min(demandKw * 0.12, 18).toFixed(1);
         const qInject = Math.round(absKw * 0.35);
+        actuatorState = { bessKw: Number(bessDischarge), evKw: -Number(hvacShed), qKvar: qInject, oltcTap: peakVolt < 0.96 ? -1 : 0 };
         steps = [
-          `<b class="text-slate-50">Draw Substation Feed:</b> Import <b class="text-rose-300 tnum">${absKw} kW (${feederAmps.toFixed(2)} A)</b> forward from ${sub.name} 33/11 kV transformer.`,
-          `<b class="text-slate-50">Dispatch BESS Cushion:</b> Immediately discharge <b class="text-amber-300 tnum">+${bessDischarge} kW</b> from community BESS to smooth the passing-cloud ramp rate.`,
-          `<b class="text-slate-50">Voltage Support (OLTC + Volt-VAR):</b> Inject <b class="text-amber-300 tnum">+${qInject} kVAR</b> via smart inverters and step OLTC to <b class="text-slate-50">Tap -1 (+1.25%)</b> if tail-end bus voltage dips below 0.96 p.u.`,
-          `<b class="text-slate-50">Demand Response Trim:</b> Temporarily curtail <b class="text-rose-300 tnum">-${hvacShed} kW</b> of non-critical commercial HVAC/EV loads until irradiance recovers.`
+          `<b class="text-white">Draw Substation Feed:</b> Import <b class="text-rose-300 font-mono">${absKw} kW (${feederAmps.toFixed(2)} A)</b> forward from ${sub.name} 33/11 kV transformer.`,
+          `<b class="text-white">Dispatch BESS Cushion:</b> Immediately discharge <b class="text-amber-300 font-mono">+${bessDischarge} kW</b> from community BESS to smooth the passing-cloud ramp rate.`,
+          `<b class="text-white">Voltage Support (OLTC + Volt-VAR):</b> Inject <b class="text-amber-300 font-mono">+${qInject} kVAR</b> via smart inverters and step OLTC to <b class="text-white">Tap -1 (+1.25%)</b> if tail-end bus voltage dips below 0.96 p.u.`,
+          `<b class="text-white">Demand Response Trim:</b> Temporarily curtail <b class="text-rose-300 font-mono">-${hvacShed} kW</b> of non-critical commercial HVAC/EV loads until irradiance recovers.`
         ];
       } else {
         // BALANCED
-        card.className = "xl:col-span-7 rounded-xl border border-sky-500/35 border-l-4 border-l-sky-500 bg-[#111827] p-6 sm:p-7 flex flex-col justify-between transition-colors";
-        iconBox.className = "w-20 h-20 rounded-xl bg-sky-500/15 border border-sky-500/40 text-sky-400 flex items-center justify-center shrink-0";
+        card.className = `${baseCardClasses} border-l-sky-400`;
+        iconBox.className = "w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/35 text-sky-300 flex items-center justify-center shrink-0";
         iconEl.setAttribute("data-lucide", "scale");
-        pill.className = "px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-sky-500 text-slate-950";
+        pill.className = "px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-sky-400 text-black";
         pill.textContent = "BALANCED ↔ 33/11 kV";
         headline.textContent = `Balanced (±${absKw} kW Net Exchange)`;
         subtext.textContent = `Rooftop solar (${producedKw.toFixed(1)} kW) closely matches local house demand (${demandKw.toFixed(1)} kW). Minimal substation intervention required.`;
         block2Label.textContent = "Near-Zero Substation Exchange";
-        tag.className = "text-xs font-semibold uppercase tracking-wider text-sky-300 bg-sky-500/15 border border-sky-500/30 px-2.5 py-1 rounded-md";
+        tag.className = "font-mono text-[10px] font-semibold uppercase tracking-wider text-sky-300 bg-sky-500/15 border border-sky-400/30 px-2 py-0.5 rounded-full";
         tag.textContent = "Nominal Standby";
         healthEl.textContent = "GREEN";
-        healthEl.className = "mt-0.5 block text-emerald-400 text-[15px] font-bold tracking-wide";
+        healthEl.className = "font-data text-sm font-bold text-emerald-400 mt-0.5 block tracking-wide";
 
         steps = [
-          `<b class="text-slate-50">Maintain Nominal Tap:</b> Keep ${sub.name} OLTC at <b class="text-slate-50">Tap 0</b> with bus voltages within <span class="tnum">0.98–1.02 p.u.</span>`,
-          `<b class="text-slate-50">Keep BESS in Standby:</b> Hold battery SoC near <span class="tnum">55%</span> to absorb sudden export spikes or cushion cloud drops.`,
-          `<b class="text-slate-50">Monitor Upwind Advection:</b> Watch the 15-min cloud drift sensor (<span class="tnum">${nowcast.deltaCloud >= 0 ? "+" : ""}${nowcast.deltaCloud}%</span> cloud change expected).`
+          `<b class="text-white">Maintain Nominal Tap:</b> Keep ${sub.name} OLTC at <b class="text-white">Tap 0</b> with bus voltages within <span class="font-mono">0.98–1.02 p.u.</span>`,
+          `<b class="text-white">Keep BESS in Standby:</b> Hold battery SoC near <span class="font-mono">55%</span> to absorb sudden export spikes or cushion cloud drops.`,
+          `<b class="text-white">Monitor Upwind Advection:</b> Watch the 15-min cloud drift sensor (<span class="font-mono">${nowcast.deltaCloud >= 0 ? "+" : ""}${nowcast.deltaCloud}%</span> cloud change expected).`
         ];
       }
 
@@ -1349,36 +2015,146 @@
         const hs = backendGrid.health_status || "GREEN";
         healthEl.textContent = hs;
         healthEl.className = hs === "RED"
-          ? "mt-0.5 block text-rose-400 text-[15px] font-bold tracking-wide"
-          : (hs === "YELLOW" ? "mt-0.5 block text-amber-400 text-[15px] font-bold tracking-wide" : "mt-0.5 block text-emerald-400 text-[15px] font-bold tracking-wide");
+          ? "font-data text-sm font-bold text-rose-400 mt-0.5 block tracking-wide"
+          : (hs === "YELLOW" ? "font-data text-sm font-bold text-amber-400 mt-0.5 block tracking-wide" : "font-data text-sm font-bold text-emerald-400 mt-0.5 block tracking-wide");
+
+        actuatorState = {
+          bessKw: Number(backendGrid.bess_dispatch_kw ?? actuatorState.bessKw),
+          evKw: Number(backendGrid.ev_hvac_shift_kw ?? actuatorState.evKw),
+          qKvar: Number(backendGrid.inverter_q_kvar ?? actuatorState.qKvar),
+          oltcTap: Number(backendGrid.oltc_tap ?? actuatorState.oltcTap)
+        };
 
         if (Array.isArray(backendGrid.operator_prompts) && backendGrid.operator_prompts.length) {
-<<<<<<<<< Temporary merge branch 1
-          const telemetrySummary = `<b class="text-slate-50">pandapower AC Flow:</b> OLTC <b class="text-sky-300 tnum">Tap ${backendGrid.oltc_tap >= 0 ? "+" : ""}${backendGrid.oltc_tap}</b> • BESS <b class="text-emerald-300 tnum">${backendGrid.bess_dispatch_kw} kW</b> • Inverter Volt-VAR <b class="text-amber-300 tnum">${backendGrid.inverter_q_kvar} kVAR</b> • EV/HVAC Shift <b class="text-slate-100 tnum">${backendGrid.ev_hvac_shift_kw} kW</b> • PF <b class="text-slate-100 tnum">${backendGrid.power_factor}</b>.`;
-=========
-          const extraFlow = backendGrid.trafo_load_pct != null
-            ? ` • Trafo <b>${backendGrid.trafo_load_pct}%</b> • Loss <b>${backendGrid.line_loss_kw} kW</b>`
-            : "";
-          const solverName = backendGrid.solver === "pandapower" ? "pandapower 10-Bus AC" : "10-Bus AC Flow";
-          const telemetrySummary = `<b>${solverName}:</b> OLTC <b>Tap ${backendGrid.oltc_tap >= 0 ? "+" : ""}${backendGrid.oltc_tap}</b> • BESS <b>${backendGrid.bess_dispatch_kw} kW</b> • IEEE 1547 Volt-VAR <b>${backendGrid.inverter_q_kvar} kVAR</b> • EV/HVAC Shift <b>${backendGrid.ev_hvac_shift_kw} kW</b> • PF <b>${backendGrid.power_factor}</b>${extraFlow}.`;
->>>>>>>>> Temporary merge branch 2
+          const telemetrySummary = `<b class="text-white">pandapower AC Flow:</b> OLTC <b class="text-sky-300 font-mono">Tap ${backendGrid.oltc_tap >= 0 ? "+" : ""}${backendGrid.oltc_tap}</b> • BESS <b class="text-emerald-300 font-mono">${backendGrid.bess_dispatch_kw} kW</b> • Inverter Volt-VAR <b class="text-amber-300 font-mono">${backendGrid.inverter_q_kvar} kVAR</b> • EV/HVAC Shift <b class="text-white font-mono">${backendGrid.ev_hvac_shift_kw} kW</b> • PF <b class="text-white font-mono">${backendGrid.power_factor}</b>.`;
           steps = [
-            ...backendGrid.operator_prompts.map(p => `<b class="text-slate-50">Grid Control Directive:</b> ${p}`),
+            ...backendGrid.operator_prompts.map(p => `<b class="text-white">Grid Control Directive:</b> ${p}`),
             telemetrySummary
           ];
         }
       }
 
+      // Populate Middle Telemetry Widgets (Active Power Routing + 9-Bus Voltage Profile)
+      renderDirectiveTelemetryWidgets(sub, netSubKw, producedKw, demandKw, nowcast, backendGrid, actuatorState);
+
       stepsList.innerHTML = steps.map((txt, idx) => `
-        <li class="flex items-start gap-3">
-          <span class="w-6 h-6 rounded-md bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 tnum">${idx + 1}</span>
+        <li class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-white/10 border border-white/15 text-white text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
           <span>${txt}</span>
         </li>
       `).join("");
     }
 
+    function renderDirectiveTelemetryWidgets(sub, netSubKw, producedKw, demandKw, nowcast, backendGrid, act) {
+      // 1. Active Power Reconciliation Bar & Actuator Tiles
+      const grossNet = producedKw - demandKw;
+      const badgeEl = document.getElementById("powerBalanceBadge");
+      if (badgeEl) {
+        badgeEl.textContent = `Gross ${grossNet >= 0 ? "+" : ""}${grossNet.toFixed(1)} kW`;
+        badgeEl.className = grossNet >= 0
+          ? "font-mono text-[10px] font-semibold text-emerald-300 tnum"
+          : "font-mono text-[10px] font-semibold text-rose-300 tnum";
+      }
+
+      const bessAbs = Math.abs(act.bessKw);
+      const evAbs = Math.abs(act.evKw);
+      const gridAbs = Math.abs(netSubKw);
+      const sumParts = Math.max(bessAbs + evAbs + gridAbs, 0.1);
+
+      const pBess = Math.max(bessAbs > 0 ? 6 : 0, (bessAbs / sumParts) * 100);
+      const pEv = Math.max(evAbs > 0 ? 6 : 0, (evAbs / sumParts) * 100);
+      const pGrid = Math.max(gridAbs > 0 ? 6 : 0, (gridAbs / sumParts) * 100);
+      const norm = pBess + pEv + pGrid || 1;
+      const gridColor = netSubKw <= 0 ? "bg-amber-400" : "bg-rose-400";
+
+      const barEl = document.getElementById("powerBalanceBar");
+      if (barEl) {
+        barEl.innerHTML = `
+          ${bessAbs > 0.1 ? `<div class="h-full rounded-full bg-emerald-400 transition-all duration-500" style="width:${(pBess / norm) * 100}%" title="BESS Buffer: ${bessAbs.toFixed(1)} kW"></div>` : ""}
+          ${evAbs > 0.1 ? `<div class="h-full rounded-full bg-sky-400 transition-all duration-500" style="width:${(pEv / norm) * 100}%" title="EV/HVAC Shift: ${evAbs.toFixed(1)} kW"></div>` : ""}
+          <div class="h-full rounded-full ${gridColor} transition-all duration-500" style="width:${(pGrid / norm) * 100}%" title="Substation Bus: ${gridAbs.toFixed(1)} kW"></div>
+        `;
+      }
+
+      const legendEl = document.getElementById("powerBalanceLegend");
+      if (legendEl) {
+        legendEl.innerHTML = `
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>BESS ${bessAbs.toFixed(0)} kW</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400"></span>EV ${evAbs.toFixed(0)} kW</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full ${gridColor}"></span>${netSubKw <= 0 ? "Export" : "Import"} ${gridAbs.toFixed(0)} kW</span>
+        `;
+      }
+
+      const tileBess = document.getElementById("tileBessKw");
+      const tileVar = document.getElementById("tileVoltVar");
+      const tileEv = document.getElementById("tileEvShift");
+      const tileOltc = document.getElementById("tileOltcRamp");
+      if (tileBess) {
+        const modeTag = act.bessKw < -0.5 ? "CHG" : (act.bessKw > 0.5 ? "DIS" : "IDLE");
+        tileBess.textContent = `${act.bessKw > 0 ? "+" : ""}${act.bessKw.toFixed(1)} kW ${modeTag}`;
+      }
+      if (tileVar) {
+        tileVar.textContent = `${act.qKvar > 0 ? "+" : ""}${act.qKvar.toFixed(1)} kVAR`;
+      }
+      if (tileEv) {
+        tileEv.textContent = `${act.evKw > 0 ? "+" : ""}${act.evKw.toFixed(1)} kW`;
+      }
+      if (tileOltc) {
+        const rampStr = `${nowcast.deltaSolarPct > 0 ? "+" : ""}${nowcast.deltaSolarPct}%`;
+        tileOltc.textContent = `Tap ${act.oltcTap >= 0 ? "+" : ""}${act.oltcTap} • ${rampStr}`;
+      }
+
+      // 2. 9-Bus Feeder Voltage Profile (from pandapower vm_ctrl_pu or fallback house buses)
+      let busVolts = [];
+      if (backendGrid && Array.isArray(backendGrid.vm_ctrl_pu) && backendGrid.vm_ctrl_pu.length >= 10) {
+        busVolts = backendGrid.vm_ctrl_pu.slice(1, 10).map(Number);
+      } else {
+        busVolts = sub.buses.map((_, idx) => {
+          const match = currentHouses.find(h => h.busIdx === idx + 1);
+          return match ? Number(match.vPu) : 1.01;
+        });
+      }
+
+      const minV = Math.min(...busVolts);
+      const maxV = Math.max(...busVolts);
+      const vRangeEl = document.getElementById("voltageRangeBadge");
+      if (vRangeEl) {
+        vRangeEl.textContent = `${minV.toFixed(3)} – ${maxV.toFixed(3)} p.u.`;
+        vRangeEl.className = (maxV > 1.05 || minV < 0.95)
+          ? "font-mono text-[10px] font-semibold text-rose-300 tnum"
+          : ((maxV > 1.04 || minV < 0.96)
+            ? "font-mono text-[10px] font-semibold text-amber-300 tnum"
+            : "font-mono text-[10px] font-semibold text-emerald-300 tnum");
+      }
+
+      const barsEl = document.getElementById("busVoltageBars");
+      if (barsEl) {
+        barsEl.innerHTML = busVolts.map((v, idx) => {
+          const bus = sub.buses[idx] || { name: `Bus ${idx + 1}`, lat: sub.lat, lon: sub.lon };
+          const pct = Math.min(96, Math.max(8, ((v - 0.93) / 0.14) * 100));
+          const isCrit = v > 1.05 || v < 0.95;
+          const isWarn = !isCrit && (v > 1.04 || v < 0.96);
+          const barBg = isCrit
+            ? "from-rose-500/80 to-rose-400/25 border-rose-400/70"
+            : (isWarn ? "from-amber-400/80 to-amber-400/20 border-amber-300/70" : "from-emerald-400/80 to-emerald-400/15 border-emerald-300/60");
+          const dotColor = isCrit ? "bg-rose-400" : (isWarn ? "bg-amber-300" : "bg-emerald-300");
+
+          return `
+            <button type="button" onclick="focusHouseOnMap(${bus.lat}, ${bus.lon})"
+              title="${bus.name}: ${v.toFixed(4)} p.u. (Click to locate on map)"
+              class="group relative w-full h-full flex items-end justify-center cursor-pointer focus:outline-none">
+              <div class="w-full rounded-t-md bg-gradient-to-b ${barBg} border-t-2 transition-all duration-300 group-hover:brightness-125 relative"
+                style="height: ${pct.toFixed(1)}%;">
+                <span class="absolute -top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full ${dotColor} shadow-[0_0_8px_currentColor]"></span>
+              </div>
+            </button>
+          `;
+        }).join("");
+      }
+    }
+
     // -----------------------------------------------------------------------
-    // 9. CLOUD MOVEMENT COMPASS & DUAL-AXIS NOWCAST CHART
+    // 9. RIGHT HUD PANEL: CLOUD MOVEMENT COMPASS & DUAL-AXIS NOWCAST CHART
     // -----------------------------------------------------------------------
     function renderCloudSection(tel, nowcast) {
       const etaMin = Math.round(Math.min(60, Math.max(5, (tel.upwind.distKm / Math.max(tel.windSpeedKmh, 2)) * 60)));
@@ -1392,17 +2168,17 @@
       const arrow = document.getElementById("cloudCompassArrow");
       arrow.setAttribute("transform", `rotate(${Math.round(tel.windDirDeg)} 90 90)`);
 
-      // Ramp status badge (elevated visibility for 15-min cloud-ramp warning)
+      // Ramp status badge
       const rampBadge = document.getElementById("rampBadge");
       if (nowcast.deltaSolarPct <= -20) {
-        rampBadge.textContent = `CLOUD RAMP ALERT (${nowcast.deltaSolarPct}% PV)`;
-        rampBadge.className = "px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/50 tnum";
+        rampBadge.textContent = `RAMP ALERT (${nowcast.deltaSolarPct}%)`;
+        rampBadge.className = "px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-400/50 shrink-0 tnum";
       } else if (Math.abs(nowcast.deltaSolarPct) >= 10) {
-        rampBadge.textContent = `MODERATE DRIFT (${nowcast.deltaSolarPct > 0 ? "+" : ""}${nowcast.deltaSolarPct}% PV)`;
-        rampBadge.className = "px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/50 tnum";
+        rampBadge.textContent = `DRIFT (${nowcast.deltaSolarPct > 0 ? "+" : ""}${nowcast.deltaSolarPct}%)`;
+        rampBadge.className = "px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/50 shrink-0 tnum";
       } else {
         rampBadge.textContent = "STABLE SKY";
-        rampBadge.className = "px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 tnum";
+        rampBadge.className = "px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 shrink-0 tnum";
       }
 
       const ctx = document.getElementById("cloudGhiChart").getContext("2d");
@@ -1414,28 +2190,28 @@
           labels: nowcast.leads,
           datasets: [
             {
-              label: "Predicted Cloud Cover (%)",
+              label: "Cloud (%)",
               data: nowcast.clouds,
               yAxisID: "yCloud",
               borderColor: "#94a3b8",
-              backgroundColor: "rgba(148, 163, 184, 0.14)",
+              backgroundColor: "rgba(148, 163, 184, 0.16)",
               fill: true,
-              tension: 0.35,
-              borderWidth: 2.5,
-              pointRadius: 3.5,
-              pointBackgroundColor: "#cbd5e1"
+              tension: 0.38,
+              borderWidth: 2,
+              pointRadius: 2.5,
+              pointBackgroundColor: "#e2e8f0"
             },
             {
-              label: "Predicted GHI (W/m²)",
+              label: "GHI (W/m²)",
               data: nowcast.ghis,
               yAxisID: "yGhi",
-              borderColor: "#f59e0b",
-              backgroundColor: "rgba(245, 158, 11, 0.08)",
+              borderColor: "#fbbf24",
+              backgroundColor: "rgba(251, 191, 36, 0.08)",
               fill: false,
-              tension: 0.35,
-              borderWidth: 3,
-              pointRadius: 4,
-              pointBackgroundColor: "#fbbf24"
+              tension: 0.38,
+              borderWidth: 2.5,
+              pointRadius: 3,
+              pointBackgroundColor: "#fde68a"
             }
           ]
         },
@@ -1448,46 +2224,44 @@
               position: "top",
               align: "end",
               labels: {
-                color: "#e2e8f0",
-                boxWidth: 10,
+                color: "rgba(255,255,255,0.8)",
+                boxWidth: 8,
                 usePointStyle: true,
-                padding: 16,
-                font: { size: 13, family: "Inter", weight: "500" }
+                padding: 10,
+                font: { size: 11, family: "JetBrains Mono", weight: "500" }
               }
             },
             tooltip: {
-              backgroundColor: "#0f172a",
-              titleColor: "#f8fafc",
+              backgroundColor: "rgba(5, 7, 10, 0.92)",
+              titleColor: "#ffffff",
               bodyColor: "#e2e8f0",
-              borderColor: "#334155",
+              borderColor: "rgba(255, 255, 255, 0.2)",
               borderWidth: 1,
               padding: 10,
-              titleFont: { size: 13, family: "Inter", weight: "700" },
-              bodyFont: { size: 13, family: "Inter" }
+              titleFont: { size: 12, family: "Space Grotesk", weight: "700" },
+              bodyFont: { size: 12, family: "JetBrains Mono" }
             }
           },
           scales: {
             x: {
-              grid: { color: "rgba(30, 41, 59, 0.65)" },
-              ticks: { color: "#cbd5e1", font: { size: 13, family: "Inter" } }
+              grid: { color: "rgba(255, 255, 255, 0.06)" },
+              ticks: { color: "rgba(255, 255, 255, 0.65)", font: { size: 11, family: "JetBrains Mono" } }
             },
             yCloud: {
               type: "linear",
               position: "left",
               min: 0,
               max: 100,
-              title: { display: true, text: "Cloud Cover (%)", color: "#94a3b8", font: { size: 12, weight: "600", family: "Inter" } },
-              grid: { color: "rgba(30, 41, 59, 0.75)" },
-              ticks: { color: "#94a3b8", font: { size: 12, family: "Inter" } }
+              grid: { color: "rgba(255, 255, 255, 0.06)" },
+              ticks: { color: "rgba(255, 255, 255, 0.55)", font: { size: 10, family: "JetBrains Mono" }, stepSize: 25 }
             },
             yGhi: {
               type: "linear",
               position: "right",
               min: 0,
               max: 1000,
-              title: { display: true, text: "GHI (W/m²)", color: "#fbbf24", font: { size: 12, weight: "600", family: "Inter" } },
               grid: { drawOnChartArea: false },
-              ticks: { color: "#fbbf24", font: { size: 12, family: "Inter" } }
+              ticks: { color: "#fbbf24", font: { size: 10, family: "JetBrains Mono" }, stepSize: 250 }
             }
           }
         }
@@ -1495,20 +2269,20 @@
     }
 
     // -----------------------------------------------------------------------
-    // 10. HEATMAP SECTION: GEOSPATIAL LEAFLET + HOURLY MATRIX
+    // 10. BACKGROUND HEATMAP: GEOSPATIAL LEAFLET + HOURLY MATRIX
     // -----------------------------------------------------------------------
     function switchHeatmapTab(tab) {
       activeHeatmapTab = tab;
       const isMap = tab === "map";
-      document.getElementById("panelMapHeatmap").classList.toggle("hidden", !isMap);
+      // Keep map rendered behind matrix on desktop, or toggle cleanly
       document.getElementById("panelMatrixHeatmap").classList.toggle("hidden", isMap);
 
       document.getElementById("tabMapHeatmap").className = isMap
-        ? "px-3.5 py-1.5 rounded-md bg-slate-800 text-slate-50 border border-slate-700 transition cursor-pointer"
-        : "px-3.5 py-1.5 rounded-md text-slate-400 hover:text-slate-100 border border-transparent transition cursor-pointer";
+        ? "px-3 py-2 rounded-full bg-white text-black font-semibold transition cursor-pointer"
+        : "px-3 py-2 rounded-full text-white/65 hover:text-white hover:bg-white/10 transition cursor-pointer";
       document.getElementById("tabMatrixHeatmap").className = !isMap
-        ? "px-3.5 py-1.5 rounded-md bg-slate-800 text-slate-50 border border-slate-700 transition cursor-pointer"
-        : "px-3.5 py-1.5 rounded-md text-slate-400 hover:text-slate-100 border border-transparent transition cursor-pointer";
+        ? "px-3 py-2 rounded-full bg-white text-black font-semibold transition cursor-pointer"
+        : "px-3 py-2 rounded-full text-white/65 hover:text-white hover:bg-white/10 transition cursor-pointer";
 
       if (isMap && mapInstance) {
         setTimeout(() => mapInstance.invalidateSize(), 100);
@@ -1535,6 +2309,14 @@
           maxZoom: 18
         });
         L.control.layers({ "Street Map": osm, "Satellite": sat }, null, { position: "topright" }).addTo(mapInstance);
+
+        // Toggle pitch-black filter only on Street Map so Satellite stays true-color
+        mapInstance.on("baselayerchange", (e) => {
+          const mapEl = document.getElementById("operatorMap");
+          if (mapEl) {
+            mapEl.classList.toggle("dark-street-tiles", e.name === "Street Map");
+          }
+        });
       } else {
         mapInstance.setView([sub.lat, sub.lon], 13);
       }
@@ -1546,9 +2328,9 @@
       // 11 kV Feeder Backbone Polyline
       const backboneCoords = [[sub.lat, sub.lon], ...sub.buses.map(b => [b.lat, b.lon])];
       feederLine = L.polyline(backboneCoords, {
-        color: "#0f172a",
-        weight: 3,
-        opacity: 0.75,
+        color: "#38bdf8",
+        weight: 2.5,
+        opacity: 0.72,
         dashArray: "6, 6"
       }).addTo(mapInstance);
 
@@ -1556,9 +2338,9 @@
       const maxCurr = Math.max(...houses.map(h => h.currentA), 1);
       const heatPoints = houses.map(h => [h.lat, h.lon, Math.max(0.15, h.currentA / maxCurr)]);
       heatLayer = L.heatLayer(heatPoints, {
-        radius: 28,
-        blur: 20,
-        minOpacity: 0.35,
+        radius: 30,
+        blur: 22,
+        minOpacity: 0.42,
         gradient: { 0.2: "#3b82f6", 0.4: "#84cc16", 0.6: "#facc15", 0.8: "#f97316", 1.0: "#ef4444" }
       }).addTo(mapInstance);
 
@@ -1568,7 +2350,7 @@
       // Substation Marker
       L.circleMarker([sub.lat, sub.lon], {
         radius: 10,
-        color: "#0b1120",
+        color: "#000000",
         fillColor: "#10b981",
         fillOpacity: 1,
         weight: 3
@@ -1586,14 +2368,14 @@
 
         L.circleMarker([h.lat, h.lon], {
           radius: 5.5 + ratio * 4,
-          color: "#0b1120",
+          color: "#000000",
           fillColor: col,
           fillOpacity: 0.95,
           weight: 1.5
         })
         .bindTooltip(`
-          <div style="font-family:Inter,sans-serif;font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums">
-            <b style="color:#f8fafc">${h.id}</b> • <span style="color:#94a3b8">${h.busName}</span><br/>
+          <div style="font-family:Inter,sans-serif;font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums">
+            <b style="color:#ffffff">${h.id}</b> • <span style="color:#94a3b8">${h.busName}</span><br/>
             System: ${h.ratedKw} kW (${h.phase}) • Bus: <b>${h.vPu.toFixed(3)} p.u.</b><br/>
             Supply: <b style="color:#34d399">${h.supplyKw.toFixed(2)} kW</b> (${h.currentA.toFixed(1)} A)<br/>
             Demand: <b style="color:#e2e8f0">${h.demandKw.toFixed(2)} kW</b><br/>
@@ -1611,7 +2393,7 @@
 
       function cellBg(val) {
         const r = val / maxVal;
-        if (r <= 0.05) return "#1e293b";
+        if (r <= 0.05) return "rgba(255,255,255,0.05)";
         if (r < 0.25) return "#451a03";
         if (r < 0.50) return "#92400e";
         if (r < 0.75) return "#d97706";
@@ -1619,19 +2401,18 @@
       }
 
       let html = `
-        <div class="grid gap-1.5 text-[13px] tnum" style="grid-template-columns: 185px repeat(13, minmax(46px, 1fr));">
-          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 py-2 px-2">House ID</div>
-          ${hours.map(hr => `<div class="text-center text-xs font-semibold uppercase tracking-wider text-slate-400 py-2">${hr.slice(0, 2)}h</div>`).join("")}
+        <div class="grid gap-1.5 text-xs tnum" style="grid-template-columns: 165px repeat(13, minmax(42px, 1fr));">
+          <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-white/50 py-1.5 px-2">House ID</div>
+          ${hours.map(hr => `<div class="text-center font-mono text-[10px] font-semibold uppercase tracking-wider text-white/50 py-1.5">${hr.slice(0, 2)}h</div>`).join("")}
       `;
 
-      // Show top 18 houses sorted by rated capacity for a clean, scannable operator matrix
       const displayHouses = [...houses].slice(0, 18);
       displayHouses.forEach(h => {
-        html += `<div class="truncate font-medium text-slate-200 py-1.5 px-2 flex items-center text-[13px]">${h.id}</div>`;
+        html += `<div class="truncate font-medium text-white/85 py-1 px-2 flex items-center text-xs">${h.id}</div>`;
         h.hourlyKw.forEach((kw, idx) => {
-          const textCol = kw / maxVal > 0.25 ? "#f8fafc" : "#cbd5e1";
+          const textCol = kw / maxVal > 0.25 ? "#ffffff" : "rgba(255,255,255,0.65)";
           html += `
-            <div class="heatmap-cell h-8 rounded flex items-center justify-center text-[12px] font-semibold cursor-default border border-slate-800/80"
+            <div class="heatmap-cell h-7 rounded-md flex items-center justify-center font-mono text-[11px] font-semibold cursor-default border border-white/10"
               style="background:${cellBg(kw)}; color:${textCol}"
               title="${h.id} at ${hours[idx]} IST: ${kw.toFixed(2)} kW">
               ${kw >= 0.5 ? kw.toFixed(1) : ""}
@@ -1645,7 +2426,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 11. HOUSE-BY-HOUSE SUPPLY / DEMAND TABLE (WITH EXACT TOTAL FOOTER)
+    // 11. SPLIT HOUSE-BY-HOUSE TABLES: LEFT (NEGATIVE) | RIGHT (POSITIVE)
     // -----------------------------------------------------------------------
     function renderHouseTable() {
       const q = (document.getElementById("houseSearch").value || "").trim().toLowerCase();
@@ -1657,62 +2438,120 @@
         return matchText && matchType;
       });
 
-      const tbody = document.getElementById("houseTableBody");
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-400 text-[14px]">No houses match your filter.</td></tr>`;
-      } else {
-        tbody.innerHTML = filtered.map(h => {
-          const isSurplus = h.netKw >= 0;
-          const badge = isSurplus
-            ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold tnum">+${h.netKw.toFixed(2)} kW</span>`
-            : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-rose-500/15 border border-rose-500/30 text-rose-300 font-semibold tnum">${h.netKw.toFixed(2)} kW</span>`;
+      // Split into Negative Flow (Left) and Positive Flow (Right)
+      const negHouses = filtered.filter(h => h.netKw < 0);
+      const posHouses = filtered.filter(h => h.netKw >= 0);
+
+      document.getElementById("negCountBadge").textContent = `${negHouses.length} Houses`;
+      document.getElementById("posCountBadge").textContent = `${posHouses.length} Houses`;
+
+      function buildRowsHtml(list, isPositive) {
+        if (!list.length) {
+          return `<tr><td colspan="6" class="py-10 text-center text-white/40 text-xs font-mono">No ${isPositive ? "positive" : "negative"} flow houses in current filter.</td></tr>`;
+        }
+        return list.map(h => {
+          const badge = isPositive
+            ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono font-semibold text-xs">+${h.netKw.toFixed(2)} kW</span>`
+            : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-300 font-mono font-semibold text-xs">${h.netKw.toFixed(2)} kW</span>`;
 
           return `
-            <tr onclick="focusHouseOnMap(${h.lat}, ${h.lon})" class="hover:bg-slate-800/65 transition cursor-pointer">
-              <td class="py-3 px-4 font-semibold text-slate-100">${h.id}</td>
-              <td class="py-3 px-4 text-slate-300">${h.busName}</td>
-              <td class="py-3 px-4 text-slate-400 tnum">${h.ratedKw} kW • ${h.phase}</td>
-              <td class="py-3 px-4 text-right font-semibold text-emerald-400 tnum">${h.supplyKw.toFixed(2)}</td>
-              <td class="py-3 px-4 text-right font-semibold text-slate-200 tnum">${h.demandKw.toFixed(2)}</td>
-              <td class="py-3 px-4 text-right text-slate-300 tnum">${h.currentA.toFixed(1)} A</td>
+            <tr onclick="focusHouseOnMap(${h.lat}, ${h.lon})" class="hover:bg-white/[0.06] transition cursor-pointer">
+              <td class="py-3 px-4">
+                <div class="font-semibold text-white">${h.id}</div>
+                <div class="text-[11px] text-white/45">${h.busName}</div>
+              </td>
+              <td class="py-3 px-3 font-mono text-[11px] text-white/55">${h.ratedKw} kW • ${h.phase.split(" ")[0]}</td>
+              <td class="py-3 px-3 text-right font-mono font-semibold text-emerald-400">${h.supplyKw.toFixed(2)}</td>
+              <td class="py-3 px-3 text-right font-mono font-semibold text-white/90">${h.demandKw.toFixed(2)}</td>
+              <td class="py-3 px-3 text-right font-mono text-white/70">${h.currentA.toFixed(1)} A</td>
               <td class="py-3 px-4 text-right">${badge}</td>
             </tr>
           `;
         }).join("");
       }
 
-      // Exact Footer Totals
+      function buildFooterHtml(list, isPositive) {
+        const sSupply = list.reduce((a, h) => a + h.supplyKw, 0);
+        const sDemand = list.reduce((a, h) => a + h.demandKw, 0);
+        const sAmps = list.reduce((a, h) => a + h.currentA, 0);
+        const sNet = sSupply - sDemand;
+        const color = isPositive ? "text-emerald-400" : "text-rose-400";
+        return `
+          <tr>
+            <td colspan="2" class="py-3 px-4 text-white/80 font-mono text-xs uppercase">Subtotal (${list.length})</td>
+            <td class="py-3 px-3 text-right font-mono text-emerald-400">${sSupply.toFixed(1)}</td>
+            <td class="py-3 px-3 text-right font-mono text-white">${sDemand.toFixed(1)}</td>
+            <td class="py-3 px-3 text-right font-mono text-white/80">${sAmps.toFixed(1)} A</td>
+            <td class="py-3 px-4 text-right font-mono ${color}">${sNet >= 0 ? "+" : ""}${sNet.toFixed(1)} kW</td>
+          </tr>
+        `;
+      }
+
+      document.getElementById("houseTableBodyNeg").innerHTML = buildRowsHtml(negHouses, false);
+      document.getElementById("houseTableFootNeg").innerHTML = buildFooterHtml(negHouses, false);
+
+      document.getElementById("houseTableBodyPos").innerHTML = buildRowsHtml(posHouses, true);
+      document.getElementById("houseTableFootPos").innerHTML = buildFooterHtml(posHouses, true);
+
+      // Exact Combined Totals Verification Bar
       const sumSupply = filtered.reduce((a, h) => a + h.supplyKw, 0);
       const sumDemand = filtered.reduce((a, h) => a + h.demandKw, 0);
       const sumAmps = filtered.reduce((a, h) => a + h.currentA, 0);
       const sumNet = sumSupply - sumDemand;
       const netColor = sumNet >= 0 ? "text-emerald-400" : "text-rose-400";
 
-      document.getElementById("houseTableFoot").innerHTML = `
-        <tr>
-          <td colspan="3" class="py-3.5 px-4 text-slate-200">Total (${filtered.length} houses shown)</td>
-          <td class="py-3.5 px-4 text-right text-emerald-400 tnum">${sumSupply.toFixed(1)} kW</td>
-          <td class="py-3.5 px-4 text-right text-slate-100 tnum">${sumDemand.toFixed(1)} kW</td>
-          <td class="py-3.5 px-4 text-right text-slate-200 tnum">${sumAmps.toFixed(1)} A</td>
-          <td class="py-3.5 px-4 text-right ${netColor} tnum">${sumNet >= 0 ? "+" : ""}${sumNet.toFixed(1)} kW</td>
-        </tr>
+      document.getElementById("combinedNetPill").textContent = `${filtered.length} Shown • ${negHouses.length} Neg / ${posHouses.length} Pos`;
+      document.getElementById("houseTableCombinedBar").innerHTML = `
+        <div class="font-mono text-xs uppercase tracking-wider text-white/60">
+          Combined Ledger Total (${filtered.length} Houses)
+        </div>
+        <div class="flex flex-wrap items-center gap-5 sm:gap-8 font-data tnum">
+          <div>
+            <span class="font-mono text-[10px] uppercase text-white/45 block">Total Supply</span>
+            <strong class="text-base font-bold text-emerald-400">${sumSupply.toFixed(1)} kW</strong>
+          </div>
+          <div>
+            <span class="font-mono text-[10px] uppercase text-white/45 block">Total Demand</span>
+            <strong class="text-base font-bold text-white">${sumDemand.toFixed(1)} kW</strong>
+          </div>
+          <div>
+            <span class="font-mono text-[10px] uppercase text-white/45 block">Sum Current</span>
+            <strong class="text-base font-bold text-white/90">${sumAmps.toFixed(1)} A</strong>
+          </div>
+          <div>
+            <span class="font-mono text-[10px] uppercase text-white/45 block">Net Balance</span>
+            <strong class="text-base font-bold ${netColor}">${sumNet >= 0 ? "+" : ""}${sumNet.toFixed(1)} kW</strong>
+          </div>
+        </div>
       `;
     }
 
     function focusHouseOnMap(lat, lon) {
       if (activeHeatmapTab !== "map") switchHeatmapTab("map");
+      window.scrollTo({ top: 0, behavior: "smooth" });
       if (mapInstance) {
-        mapInstance.flyTo([lat, lon], 15, { duration: 0.6 });
-        document.getElementById("operatorMap").scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => {
+          mapInstance.invalidateSize();
+          mapInstance.flyTo([lat, lon], 15, { duration: 0.7 });
+        }, 250);
       }
     }
+
+    // Keep Leaflet responsive when viewport resizes across mobile/desktop breakpoints
+    window.addEventListener("resize", () => {
+      if (mapInstance && !document.getElementById("dashboardView").classList.contains("hidden")) {
+        mapInstance.invalidateSize();
+      }
+    });
 
     // -----------------------------------------------------------------------
     // 12. INITIALIZE ON LOAD
     // -----------------------------------------------------------------------
     window.addEventListener("DOMContentLoaded", () => {
-      renderSelectorCards();
+      lucide.createIcons();
+      renderSelectorCards(false);
+      startRooftopSolarIntro();
     });
   </script>
 </body>
-</html> 
+</html>
