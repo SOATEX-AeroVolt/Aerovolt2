@@ -501,7 +501,6 @@
                 <strong id="compassOverhead" class="mt-0.5 block text-slate-100 text-lg font-bold tnum">--%</strong>
               </div>
               <div>
-<<<<<<<<< Temporary merge branch 1
                 <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Incoming (+14m)</span>
                 <strong id="compassIncoming" class="mt-0.5 block text-amber-300 text-lg font-bold tnum">--%</strong>
               </div>
@@ -1422,15 +1421,11 @@
           : (hs === "YELLOW" ? "mt-0.5 block text-amber-400 text-[15px] font-bold tracking-wide" : "mt-0.5 block text-emerald-400 text-[15px] font-bold tracking-wide");
 
         if (Array.isArray(backendGrid.operator_prompts) && backendGrid.operator_prompts.length) {
-<<<<<<<<< Temporary merge branch 1
-          const telemetrySummary = `<b class="text-slate-50">pandapower AC Flow:</b> OLTC <b class="text-sky-300 tnum">Tap ${backendGrid.oltc_tap >= 0 ? "+" : ""}${backendGrid.oltc_tap}</b> • BESS <b class="text-emerald-300 tnum">${backendGrid.bess_dispatch_kw} kW</b> • Inverter Volt-VAR <b class="text-amber-300 tnum">${backendGrid.inverter_q_kvar} kVAR</b> • EV/HVAC Shift <b class="text-slate-100 tnum">${backendGrid.ev_hvac_shift_kw} kW</b> • PF <b class="text-slate-100 tnum">${backendGrid.power_factor}</b>.`;
-=========
           const extraFlow = backendGrid.trafo_load_pct != null
-            ? ` • Trafo <b>${backendGrid.trafo_load_pct}%</b> • Loss <b>${backendGrid.line_loss_kw} kW</b>`
+            ? ` • Trafo <b class="text-slate-100 tnum">${backendGrid.trafo_load_pct}%</b> • Loss <b class="text-slate-100 tnum">${backendGrid.line_loss_kw} kW</b>`
             : "";
           const solverName = backendGrid.solver === "pandapower" ? "pandapower 10-Bus AC" : "10-Bus AC Flow";
-          const telemetrySummary = `<b>${solverName}:</b> OLTC <b>Tap ${backendGrid.oltc_tap >= 0 ? "+" : ""}${backendGrid.oltc_tap}</b> • BESS <b>${backendGrid.bess_dispatch_kw} kW</b> • IEEE 1547 Volt-VAR <b>${backendGrid.inverter_q_kvar} kVAR</b> • EV/HVAC Shift <b>${backendGrid.ev_hvac_shift_kw} kW</b> • PF <b>${backendGrid.power_factor}</b>${extraFlow}.`;
->>>>>>>>> Temporary merge branch 2
+          const telemetrySummary = `<b class="text-slate-50">${solverName}:</b> OLTC <b class="text-sky-300 tnum">Tap ${backendGrid.oltc_tap >= 0 ? "+" : ""}${backendGrid.oltc_tap}</b> • BESS <b class="text-emerald-300 tnum">${backendGrid.bess_dispatch_kw} kW</b> • IEEE 1547 Volt-VAR <b class="text-amber-300 tnum">${backendGrid.inverter_q_kvar} kVAR</b> • EV/HVAC Shift <b class="text-slate-100 tnum">${backendGrid.ev_hvac_shift_kw} kW</b> • PF <b class="text-slate-100 tnum">${backendGrid.power_factor}</b>${extraFlow}.`;
           steps = [
             ...backendGrid.operator_prompts.map(p => `<b class="text-slate-50">Grid Control Directive:</b> ${p}`),
             telemetrySummary
