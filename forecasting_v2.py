@@ -729,7 +729,7 @@ def _fetch_open_meteo_current(lat: float, lon: float) -> dict | None:
         "timezone": "Asia/Kolkata",
     }
     try:
-        resp = requests.get(url, params=params, timeout=5)
+        resp = requests.get(url, params=params, timeout=2.5)
         resp.raise_for_status()
         data = resp.json()
         cur = data["current"]

@@ -482,7 +482,6 @@
               <i data-lucide="refresh-cw" class="w-4 h-4"></i>
             </button>
           </div>
-
           <!-- TOP-CENTER: Three Scenario Options (Live Now | Noon Surplus | Cloud Shock) + Map/Matrix Switch -->
           <div class="pointer-events-auto flex flex-wrap sm:flex-nowrap items-center justify-center gap-2">
             <div class="w-full sm:w-auto grid grid-cols-3 sm:inline-flex items-center p-1 rounded-full liquid-glass-pill text-xs font-medium gap-1">
@@ -1358,16 +1357,21 @@
     // -----------------------------------------------------------------------
     // 2. GLOBAL APPLICATION STATE
     // -----------------------------------------------------------------------
+    const AUTO_REFRESH_MS = 20000;
     let activeSubId = null;
     let activeScenario = "live"; // 'live' | 'sunny' | 'cloud'
     let activeHeatmapTab = "map";
     let currentHouses = [];
     let currentTelemetry = null;
     let mapInstance = null;
+    let lastMapSubId = null;
     let heatLayer = null;
     let markersLayer = null;
     let feederLine = null;
     let cloudChartInstance = null;
+    let autoRefreshTimer = null;
+    let autoRefreshEnabled = true;
+    let isRefreshing = false;
 
     // -----------------------------------------------------------------------
     // 3. LANDING SCREEN: RENDER VERTICAL LIQUID GLASS SUBSTATION CARDS
@@ -1442,7 +1446,58 @@
       lucide.createIcons();
     }
 
+    function updateAutoRefreshButton() {
+      const btn = document.getElementById("btnAutoRefresh");
+      const dot = document.getElementById("autoRefreshDot");
+      const label = document.getElementById("autoRefreshLabel");
+      if (!btn || !dot || !label) return;
+
+      if (autoRefreshEnabled) {
+        btn.className = "inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-[12px] font-semibold transition cursor-pointer tnum";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+        label.textContent = "Auto 20s";
+      } else {
+        btn.className = "inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-700 bg-[#111827] hover:bg-slate-800 text-slate-400 text-[12px] font-semibold transition cursor-pointer tnum";
+        dot.className = "w-2 h-2 rounded-full bg-slate-500";
+        label.textContent = "Paused";
+      }
+    }
+
+    function stopAutoRefresh() {
+      if (autoRefreshTimer !== null) {
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+      }
+    }
+
+    function startAutoRefresh() {
+      stopAutoRefresh();
+      if (!autoRefreshEnabled || !activeSubId) return;
+      autoRefreshTimer = setInterval(() => {
+        if (!document.hidden && activeSubId) {
+          refreshActiveSubstation();
+        }
+      }, AUTO_REFRESH_MS);
+    }
+
+    function toggleAutoRefresh() {
+      autoRefreshEnabled = !autoRefreshEnabled;
+      updateAutoRefreshButton();
+      if (autoRefreshEnabled) {
+        startAutoRefresh();
+      } else {
+        stopAutoRefresh();
+      }
+    }
+
+    function manualRefresh() {
+      refreshActiveSubstation();
+      startAutoRefresh();
+    }
+
     function showSelector() {
+      stopAutoRefresh();
+      activeSubId = null;
       document.getElementById("dashboardView").classList.add("hidden");
       document.getElementById("selectorView").classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1456,7 +1511,9 @@
 
       updateScenarioButtons();
       switchHeatmapTab(activeHeatmapTab);
+      updateAutoRefreshButton();
       await refreshActiveSubstation();
+      startAutoRefresh();
 
       // Ensure Leaflet renders cleanly after container becomes visible
       setTimeout(() => {
@@ -1468,6 +1525,7 @@
       activeScenario = mode;
       updateScenarioButtons();
       refreshActiveSubstation();
+      startAutoRefresh();
     }
 
     function updateScenarioButtons() {
@@ -1796,10 +1854,13 @@
 
     async function refreshActiveSubstation() {
       const sub = SUBSTATIONS[activeSubId];
-      if (!sub) return;
+      if (!sub || isRefreshing) return;
 
+      isRefreshing = true;
       const icon = document.getElementById("refreshIcon");
       if (icon) icon.classList.add("animate-spin");
+
+      try {
 
       let backendData = null;
       try {
@@ -1907,9 +1968,12 @@
       renderHouseTable();
 
       lucide.createIcons();
-      setTimeout(() => {
-        if (icon) icon.classList.remove("animate-spin");
-      }, 350);
+      } finally {
+        isRefreshing = false;
+        if (icon) {
+          setTimeout(() => icon.classList.remove("animate-spin"), 350);
+        }
+      }
     }
 
     // -----------------------------------------------------------------------
@@ -2026,7 +2090,11 @@
         };
 
         if (Array.isArray(backendGrid.operator_prompts) && backendGrid.operator_prompts.length) {
-          const telemetrySummary = `<b class="text-white">pandapower AC Flow:</b> OLTC <b class="text-sky-300 font-mono">Tap ${backendGrid.oltc_tap >= 0 ? "+" : ""}${backendGrid.oltc_tap}</b> • BESS <b class="text-emerald-300 font-mono">${backendGrid.bess_dispatch_kw} kW</b> • Inverter Volt-VAR <b class="text-amber-300 font-mono">${backendGrid.inverter_q_kvar} kVAR</b> • EV/HVAC Shift <b class="text-white font-mono">${backendGrid.ev_hvac_shift_kw} kW</b> • PF <b class="text-white font-mono">${backendGrid.power_factor}</b>.`;
+          const extraFlow = backendGrid.trafo_load_pct != null
+            ? ` • Trafo <b class="text-slate-100 tnum">${backendGrid.trafo_load_pct}%</b> • Loss <b class="text-slate-100 tnum">${backendGrid.line_loss_kw} kW</b>`
+            : "";
+          const solverName = backendGrid.solver === "pandapower" ? "pandapower 10-Bus AC" : "10-Bus AC Flow";
+          const telemetrySummary = `<b class="text-slate-50">${solverName}:</b> OLTC <b class="text-sky-300 tnum">Tap ${backendGrid.oltc_tap >= 0 ? "+" : ""}${backendGrid.oltc_tap}</b> • BESS <b class="text-emerald-300 tnum">${backendGrid.bess_dispatch_kw} kW</b> • IEEE 1547 Volt-VAR <b class="text-amber-300 tnum">${backendGrid.inverter_q_kvar} kVAR</b> • EV/HVAC Shift <b class="text-slate-100 tnum">${backendGrid.ev_hvac_shift_kw} kW</b> • PF <b class="text-slate-100 tnum">${backendGrid.power_factor}</b>${extraFlow}.`;
           steps = [
             ...backendGrid.operator_prompts.map(p => `<b class="text-white">Grid Control Directive:</b> ${p}`),
             telemetrySummary
@@ -2309,7 +2377,6 @@
           maxZoom: 18
         });
         L.control.layers({ "Street Map": osm, "Satellite": sat }, null, { position: "topright" }).addTo(mapInstance);
-
         // Toggle pitch-black filter only on Street Map so Satellite stays true-color
         mapInstance.on("baselayerchange", (e) => {
           const mapEl = document.getElementById("operatorMap");
@@ -2320,6 +2387,7 @@
       } else {
         mapInstance.setView([sub.lat, sub.lon], 13);
       }
+      lastMapSubId = sub.id;
 
       if (heatLayer) mapInstance.removeLayer(heatLayer);
       if (markersLayer) mapInstance.removeLayer(markersLayer);
@@ -2551,6 +2619,14 @@
       lucide.createIcons();
       renderSelectorCards(false);
       startRooftopSolarIntro();
+      updateAutoRefreshButton();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && activeSubId && autoRefreshEnabled) {
+        refreshActiveSubstation();
+        startAutoRefresh();
+      }
     });
   </script>
 </body>
