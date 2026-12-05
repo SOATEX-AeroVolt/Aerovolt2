@@ -158,16 +158,6 @@
       animation: popUpCard 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    @keyframes fadeUpSoft {
-      0% { opacity: 0; transform: translateY(16px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    .hero-reveal {
-      opacity: 0;
-      animation: fadeUpSoft 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
     /* Intro Cinematic Rooftop Solar Zoom-Out Overlay */
     #introOverlay {
       transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
@@ -249,19 +239,6 @@
       #operatorMap .leaflet-bottom.leaflet-right {
         bottom: 164px;
         right: 416px;
-      }
-    }
-
-    @media (min-width: 1280px) {
-      #operatorMap .leaflet-top.leaflet-left {
-        left: 396px;
-      }
-      #operatorMap .leaflet-top.leaflet-right {
-        right: 410px;
-      }
-      #operatorMap .leaflet-bottom.leaflet-right {
-        bottom: 164px;
-        right: 410px;
       }
     }
 
@@ -458,22 +435,23 @@
       <!-- =============================================================== -->
       <!-- TOP FLOATING LIQUID GLASS BAR (Brand | 3 Scenarios | Sky HUD)   -->
       <!-- =============================================================== -->
-      <header class="sticky lg:absolute top-0 inset-x-0 z-30 px-3 sm:px-5 pt-3 pb-2 pointer-events-none">
-        <div class="w-full max-w-[1920px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+      <header class="sticky lg:absolute top-0 inset-x-0 z-30 px-3 sm:px-4 pt-3 pb-2 pointer-events-none">
+        <div class="w-full max-w-[1920px] mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-2">
 
           <!-- TOP-LEFT: Back + Substation Identity -->
-          <div class="pointer-events-auto flex items-center justify-between lg:justify-start gap-2.5 liquid-glass-pill rounded-2xl px-3 py-2 min-w-0">
+          <div class="pointer-events-auto lg:h-[64px] flex items-center justify-between lg:justify-start gap-2.5 liquid-glass-pill rounded-2xl px-3 py-2 lg:shrink-0">
             <div class="flex items-center gap-2.5 min-w-0">
-              <button onclick="showSelector()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-white text-xs font-semibold transition cursor-pointer shrink-0">
-                <i data-lucide="arrow-left" class="w-4 h-4 text-white/80"></i>
+              <button onclick="showSelector()" class="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-white text-xs font-semibold transition cursor-pointer shrink-0 whitespace-nowrap">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-white/80"></i>
                 <span class="hidden sm:inline">Substations</span>
               </button>
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
-                  <h2 id="dashSubName" class="font-data text-sm sm:text-base font-bold text-white truncate tracking-tight">33/11 kV Chandrasekharpur GSS</h2>
-                  <span id="dashFeedBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 shrink-0">Live API</span>
+                  <h2 id="dashSubName" class="font-data text-[13px] xl:text-[15px] font-bold text-white whitespace-nowrap tracking-tight">33/11 kV Chandrasekharpur GSS</h2>
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0 2xl:hidden" title="Live Telemetry Active"></span>
+                  <span id="dashFeedBadge" title="Data Source" class="hidden 2xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 max-w-[205px] truncate">Live API</span>
                 </div>
-                <p id="dashSubMeta" class="font-mono text-[11px] text-white/55 truncate tnum">9 Feeder Buses • 36 Houses • IST</p>
+                <p id="dashSubMeta" class="font-mono text-[10px] xl:text-[11px] text-white/55 whitespace-nowrap tnum mt-0.5">9 Feeder Buses • 36 Houses • IST</p>
               </div>
             </div>
 
@@ -484,56 +462,56 @@
           </div>
 
           <!-- TOP-CENTER: Three Scenario Options (Live Now | Noon Surplus | Cloud Shock) + Map/Matrix Switch -->
-          <div class="pointer-events-auto flex flex-wrap sm:flex-nowrap items-center justify-center gap-2">
-            <div class="w-full sm:w-auto grid grid-cols-3 sm:inline-flex items-center p-1 rounded-full liquid-glass-pill text-xs font-medium gap-1">
-              <button id="btnModeLive" onclick="setScenario('live')" class="px-3.5 py-2 rounded-full transition cursor-pointer text-center">Live Now</button>
-              <button id="btnModeSunny" onclick="setScenario('sunny')" class="px-3.5 py-2 rounded-full transition cursor-pointer text-center">Noon Surplus</button>
-              <button id="btnModeCloud" onclick="setScenario('cloud')" class="px-3.5 py-2 rounded-full transition cursor-pointer text-center">Cloud Shock</button>
+          <div class="pointer-events-auto lg:h-[64px] flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 lg:shrink-0">
+            <div class="w-full sm:w-auto grid grid-cols-3 sm:flex items-center p-1 rounded-full liquid-glass-pill text-[11px] xl:text-xs font-medium gap-1 shrink-0">
+              <button id="btnModeLive" onclick="setScenario('live')" class="px-2.5 xl:px-3 py-1.5 rounded-full transition cursor-pointer text-center whitespace-nowrap">Live Now</button>
+              <button id="btnModeSunny" onclick="setScenario('sunny')" class="px-2.5 xl:px-3 py-1.5 rounded-full transition cursor-pointer text-center whitespace-nowrap">Noon Surplus</button>
+              <button id="btnModeCloud" onclick="setScenario('cloud')" class="px-2.5 xl:px-3 py-1.5 rounded-full transition cursor-pointer text-center whitespace-nowrap">Cloud Shock</button>
             </div>
 
             <!-- View Toggle Pill (Geospatial Map vs Hourly Matrix) -->
-            <div class="inline-flex items-center p-1 rounded-full liquid-glass-pill text-xs font-semibold gap-1">
-              <button id="tabMapHeatmap" onclick="switchHeatmapTab('map')" class="px-3 py-2 rounded-full transition cursor-pointer">
+            <div class="inline-flex items-center p-1 rounded-full liquid-glass-pill text-[11px] xl:text-xs font-semibold gap-1 shrink-0">
+              <button id="tabMapHeatmap" onclick="switchHeatmapTab('map')" class="px-2.5 xl:px-3 py-1.5 rounded-full transition cursor-pointer whitespace-nowrap">
                 Heatmap
               </button>
-              <button id="tabMatrixHeatmap" onclick="switchHeatmapTab('matrix')" class="px-3 py-2 rounded-full transition cursor-pointer">
+              <button id="tabMatrixHeatmap" onclick="switchHeatmapTab('matrix')" class="px-2.5 xl:px-3 py-1.5 rounded-full transition cursor-pointer whitespace-nowrap">
                 Matrix
               </button>
             </div>
 
             <!-- Desktop Refresh Button -->
-            <button onclick="refreshActiveSubstation()" title="Refresh Live Weather" class="hidden lg:inline-flex items-center justify-center w-10 h-10 rounded-full liquid-glass-pill text-white/80 hover:text-white hover:border-white/30 transition cursor-pointer shrink-0">
+            <button onclick="refreshActiveSubstation()" title="Refresh Live Weather" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded-full liquid-glass-pill text-white/80 hover:text-white hover:border-white/30 transition cursor-pointer shrink-0">
               <i data-lucide="refresh-cw" id="refreshIcon" class="w-4 h-4"></i>
             </button>
           </div>
 
           <!-- TOP-RIGHT: SpaceX-Style Floating Live Sky & Irradiance Readouts -->
-          <div class="pointer-events-auto grid grid-cols-4 lg:flex items-center gap-2 sm:gap-3 liquid-glass-pill rounded-2xl px-3 sm:px-4 py-2">
-            <div class="min-w-0">
-              <span class="block text-[10px] font-mono uppercase tracking-wider text-white/50 truncate">Cloud</span>
-              <span id="valCloudPct" class="font-data text-base sm:text-lg font-bold text-white leading-tight block">--%</span>
-              <span id="subCloudNote" class="hidden xl:block text-[10px] font-mono text-white/45 truncate">Upwind: --%</span>
+          <div class="pointer-events-auto lg:h-[64px] grid grid-cols-4 lg:flex items-center justify-between gap-2 xl:gap-3 liquid-glass-pill rounded-2xl px-3 xl:px-3.5 py-2 lg:shrink-0">
+            <div class="shrink-0">
+              <span class="block text-[9px] xl:text-[10px] font-mono uppercase tracking-wider text-white/50 whitespace-nowrap">Cloud</span>
+              <span id="valCloudPct" class="font-data text-sm xl:text-base font-bold text-white leading-tight block whitespace-nowrap">--%</span>
+              <span id="subCloudNote" class="hidden lg:block text-[9px] xl:text-[10px] font-mono text-white/55 whitespace-nowrap">Upwind 4 km: --%</span>
             </div>
-            <div class="hidden lg:block h-7 w-px bg-white/10"></div>
-            <div class="min-w-0">
-              <span class="block text-[10px] font-mono uppercase tracking-wider text-white/50 truncate">Rain</span>
-              <span id="valRainPct" class="font-data text-base sm:text-lg font-bold text-sky-300 leading-tight block">--%</span>
-              <span id="subRainNote" class="hidden xl:block text-[10px] font-mono text-white/45 truncate">Clear Sky</span>
+            <div class="hidden lg:block h-7 w-px bg-white/10 shrink-0"></div>
+            <div class="shrink-0">
+              <span class="block text-[9px] xl:text-[10px] font-mono uppercase tracking-wider text-white/50 whitespace-nowrap">Rain</span>
+              <span id="valRainPct" class="font-data text-sm xl:text-base font-bold text-sky-300 leading-tight block whitespace-nowrap">--%</span>
+              <span id="subRainNote" class="hidden lg:block text-[9px] xl:text-[10px] font-mono text-white/55 whitespace-nowrap max-w-[118px] truncate">Sky: Clear Sky</span>
             </div>
-            <div class="hidden lg:block h-7 w-px bg-white/10"></div>
-            <div class="min-w-0">
-              <span class="block text-[10px] font-mono uppercase tracking-wider text-white/50 truncate">GHI</span>
-              <div class="flex items-baseline gap-0.5">
-                <span id="valGhi" class="font-data text-base sm:text-lg font-bold text-amber-300 leading-tight">--</span>
-                <span class="text-[10px] font-mono text-white/50">W/m²</span>
+            <div class="hidden lg:block h-7 w-px bg-white/10 shrink-0"></div>
+            <div class="shrink-0">
+              <span class="block text-[9px] xl:text-[10px] font-mono uppercase tracking-wider text-white/50 whitespace-nowrap">GHI</span>
+              <div class="inline-flex items-baseline gap-1 whitespace-nowrap">
+                <span id="valGhi" class="font-data text-sm xl:text-base font-bold text-amber-300 leading-tight">--</span>
+                <span class="text-[9px] xl:text-[10px] font-mono text-white/55 whitespace-nowrap">W/m²</span>
               </div>
-              <span id="subGhiNote" class="hidden xl:block text-[10px] font-mono text-white/45 truncate">kₜ: --</span>
+              <span id="subGhiNote" class="hidden lg:block text-[9px] xl:text-[10px] font-mono text-white/55 whitespace-nowrap">kₜ: --</span>
             </div>
-            <div class="hidden lg:block h-7 w-px bg-white/10"></div>
-            <div class="min-w-0">
-              <span class="block text-[10px] font-mono uppercase tracking-wider text-white/50 truncate">Temp</span>
-              <span id="valTemp" class="font-data text-base sm:text-lg font-bold text-white leading-tight block">--°C</span>
-              <span id="subWindNote" class="hidden xl:block text-[10px] font-mono text-white/45 truncate">Wind: --</span>
+            <div class="hidden lg:block h-7 w-px bg-white/10 shrink-0"></div>
+            <div class="shrink-0">
+              <span class="block text-[9px] xl:text-[10px] font-mono uppercase tracking-wider text-white/50 whitespace-nowrap">Temp</span>
+              <span id="valTemp" class="font-data text-sm xl:text-base font-bold text-white leading-tight block whitespace-nowrap">--°C</span>
+              <span id="subWindNote" class="hidden lg:block text-[9px] xl:text-[10px] font-mono text-white/55 whitespace-nowrap">2.4 km/h • NNW</span>
             </div>
           </div>
 
@@ -741,15 +719,15 @@
                 </span>
               </div>
 
-              <!-- Sensor & ETA Pills -->
-              <div class="grid grid-cols-2 gap-2 mb-3 text-[11px] font-mono tnum">
-                <div class="liquid-well rounded-xl px-2.5 py-2">
-                  <span class="text-white/45 block text-[10px] uppercase">Upwind Sensor</span>
-                  <b id="upwindCoordText" class="text-white/95 font-semibold truncate block">20.33, 85.84</b>
+              <!-- Sensor & ETA Full-Width Well (Zero Truncation) -->
+              <div class="liquid-well rounded-xl px-3.5 py-2.5 mb-3 flex items-center justify-between gap-3 text-[11px] font-mono tnum">
+                <div class="min-w-0">
+                  <span class="text-white/45 block text-[10px] uppercase tracking-wider">Upwind Sensor</span>
+                  <b id="upwindCoordText" class="text-white/95 font-semibold text-xs whitespace-nowrap block mt-0.5">20.3300, 85.8400 (4.0 km)</b>
                 </div>
-                <div class="liquid-well rounded-xl px-2.5 py-2">
-                  <span class="text-white/45 block text-[10px] uppercase">Cloud ETA</span>
-                  <b id="cloudEtaText" class="text-amber-300 font-semibold block">~14 min</b>
+                <div class="shrink-0 text-right pl-3 border-l border-white/10">
+                  <span class="text-white/45 block text-[10px] uppercase tracking-wider">Cloud ETA</span>
+                  <b id="cloudEtaText" class="text-amber-300 font-bold text-xs whitespace-nowrap block mt-0.5">~14 min</b>
                 </div>
               </div>
 
@@ -1472,8 +1450,8 @@
 
     function updateScenarioButtons() {
       const styles = {
-        active: "px-3.5 py-2 rounded-full bg-white text-black font-semibold shadow-[0_0_20px_rgba(255,255,255,0.28)] transition cursor-pointer text-center",
-        idle: "px-3.5 py-2 rounded-full text-white/65 hover:text-white hover:bg-white/10 transition cursor-pointer text-center"
+        active: "px-2.5 xl:px-3 py-1.5 rounded-full bg-white text-black font-semibold shadow-[0_0_20px_rgba(255,255,255,0.28)] transition cursor-pointer text-center whitespace-nowrap text-[11px] xl:text-xs",
+        idle: "px-2.5 xl:px-3 py-1.5 rounded-full text-white/65 hover:text-white hover:bg-white/10 transition cursor-pointer text-center whitespace-nowrap text-[11px] xl:text-xs"
       };
       document.getElementById("btnModeLive").className = activeScenario === "live" ? styles.active : styles.idle;
       document.getElementById("btnModeSunny").className = activeScenario === "sunny" ? styles.active : styles.idle;
@@ -1481,7 +1459,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 4. WEATHER & UPWIND CLOUD FETCH (OPEN-METEO LIVE + FALLBACK) — UNCHANGED
+    // 4. WEATHER & UPWIND CLOUD FETCH (OPEN-METEO LIVE + FALLBACK)
     // -----------------------------------------------------------------------
     function getUpwindCoords(lat, lon, windSpeedKmh, windDirDeg, minutes = 15) {
       const distKm = Math.min(18, Math.max(4, windSpeedKmh * (minutes / 60)));
@@ -1612,7 +1590,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 5. HOUSE-BY-HOUSE GENERATION & DEMAND ENGINE (EXACT SUMS) — UNCHANGED
+    // 5. HOUSE-BY-HOUSE GENERATION & DEMAND ENGINE (EXACT SUMS)
     // -----------------------------------------------------------------------
     function generateHouseData(sub, tel) {
       const seedOffset = sub.id === "Chandrasekharpur" ? 42 : (sub.id === "Patia" ? 108 : 215);
@@ -1685,7 +1663,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 6. 15-MINUTE CLOUD MOVEMENT & GHI NOWCAST GENERATOR — UNCHANGED
+    // 6. 15-MINUTE CLOUD MOVEMENT & GHI NOWCAST GENERATOR (2-MIN STEPS)
     // -----------------------------------------------------------------------
     function buildCloudNowcast(tel, totalSupplyNow) {
       const leads = ["+0m", "+2m", "+4m", "+6m", "+8m", "+10m", "+12m", "+14m"];
@@ -1724,7 +1702,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 7. MAIN REFRESH & RENDER CONTROLLER (FASTAPI BACKEND + FALLBACK) — UNCHANGED
+    // 7. MAIN REFRESH & RENDER CONTROLLER (FASTAPI BACKEND + FALLBACK)
     // -----------------------------------------------------------------------
     async function fetchBackendSubstation(subId, scenario) {
       const apiBase = window.location.protocol === "file:" ? "http://127.0.0.1:8000" : "";
@@ -1829,7 +1807,11 @@
 
       // Update Header
       document.getElementById("dashSubName").textContent = sub.name;
-      document.getElementById("dashFeedBadge").textContent = tel.source;
+      const feedBadge = document.getElementById("dashFeedBadge");
+      if (feedBadge) {
+        feedBadge.textContent = tel.source;
+        feedBadge.title = tel.source;
+      }
       document.getElementById("dashSubMeta").textContent = `9 Feeder Buses • 36 Houses • ${tel.timeLabel}`;
 
       // Update Top-Right Sky & GHI HUD
@@ -1864,13 +1846,13 @@
         ? Math.max(...backendData.grid.vm_ctrl_pu.slice(1))
         : Math.max(...currentHouses.map(h => h.vPu));
 
-      // Render Block 1 (Power Produced)
+      // Render Block 1 (Power Produced — Bottom Dock Left)
       document.getElementById("block1ProducedKw").textContent = totalProducedKw.toFixed(1);
       document.getElementById("block1DemandKw").textContent = `${totalDemandKw.toFixed(1)} kW`;
       document.getElementById("block1Amps").textContent = `${totalCurrentA.toFixed(1)} A`;
       document.getElementById("block1SurplusCount").textContent = `${surplusHouses} / 36`;
 
-      // Render Block 2 (Power From / To Substation)
+      // Render Block 2 (Power From / To Substation — Bottom Dock Right)
       document.getElementById("block2SubKw").textContent = absSubKw.toFixed(1);
       document.getElementById("block2Amps").textContent = `${feederAmps11kV.toFixed(2)} A`;
       const voltEl = document.getElementById("block2Volt");
@@ -1884,7 +1866,7 @@
       const nowcast = (backendData && buildNowcastFromBackend(backendData, totalProducedKw))
         || buildCloudNowcast(tel, totalProducedKw);
 
-      // Render Left Panel Action Directive (GIVE vs TAKE + HOW TO DO IT)
+      // Render Left Panel: Grid Import / Export Directive + Active Power Routing + 9-Bus Voltage
       renderActionDirective(
         sub,
         netSubKw,
@@ -1896,14 +1878,14 @@
         backendData ? backendData.grid : null
       );
 
-      // Render Right Panel Cloud Movement Compass + Chart
+      // Render Right Panel: Cloud Movement Compass + Chart
       renderCloudSection(tel, nowcast);
 
       // Render Background Heatmap (Map + Matrix)
       renderMap(sub, currentHouses);
       renderMatrixHeatmap(currentHouses);
 
-      // Render Split Negative / Positive House Tables
+      // Render Scroll-Down Split Prosumer Tables (Negative | Positive)
       renderHouseTable();
 
       lucide.createIcons();
@@ -1913,8 +1895,54 @@
     }
 
     // -----------------------------------------------------------------------
-    // 8. LEFT HUD PANEL: GIVE / TAKE ACTION CARD + STEP-BY-STEP PROTOCOL
+    // 8. LEFT PANEL: GRID IMPORT/EXPORT + ROUTING BAR + 9-BUS VOLTAGE PROFILE
     // -----------------------------------------------------------------------
+    function renderBusVoltageProfile(sub, backendGrid) {
+      const container = document.getElementById("busVoltageBars");
+      const rangeBadge = document.getElementById("voltageRangeBadge");
+      if (!container) return;
+
+      const busVolts = sub.buses.map((bus, idx) => {
+        let v = 1.01;
+        if (backendGrid && Array.isArray(backendGrid.vm_ctrl_pu) && backendGrid.vm_ctrl_pu[idx + 1] != null) {
+          v = Number(backendGrid.vm_ctrl_pu[idx + 1]);
+        } else {
+          const match = currentHouses.find(h => h.busIdx === idx + 1);
+          if (match) v = match.vPu;
+        }
+        return { name: bus.name, lat: bus.lat, lon: bus.lon, v };
+      });
+
+      const minV = Math.min(...busVolts.map(b => b.v));
+      const maxV = Math.max(...busVolts.map(b => b.v));
+      if (rangeBadge) {
+        rangeBadge.textContent = `${minV.toFixed(3)} – ${maxV.toFixed(3)} p.u.`;
+        rangeBadge.className = (maxV > 1.05 || minV < 0.95)
+          ? "font-mono text-[10px] font-semibold text-rose-400 tnum"
+          : ((maxV > 1.04 || minV < 0.96)
+            ? "font-mono text-[10px] font-semibold text-amber-300 tnum"
+            : "font-mono text-[10px] font-semibold text-emerald-300 tnum");
+      }
+
+      // Map voltage [0.935 .. 1.065] onto bar height [12% .. 100%]
+      container.innerHTML = busVolts.map((b, i) => {
+        const pct = Math.min(100, Math.max(14, ((b.v - 0.935) / (1.065 - 0.935)) * 100));
+        const barColor = (b.v > 1.05 || b.v < 0.95)
+          ? "bg-gradient-to-t from-rose-600/80 to-rose-400 shadow-[0_0_10px_rgba(251,113,133,0.45)]"
+          : ((b.v > 1.038 || b.v < 0.965)
+            ? "bg-gradient-to-t from-amber-600/80 to-amber-300 shadow-[0_0_8px_rgba(251,191,36,0.35)]"
+            : "bg-gradient-to-t from-emerald-600/80 to-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.3)]");
+
+        return `
+          <button type="button" onclick="focusBusOnMap(${b.lat}, ${b.lon})"
+            title="${b.name}: ${b.v.toFixed(4)} p.u. (Click to fly to bus)"
+            class="group relative h-full flex items-end justify-center cursor-pointer focus:outline-none">
+            <div class="w-full rounded-t-md ${barColor} group-hover:brightness-125 transition-all duration-300" style="height: ${pct.toFixed(1)}%;"></div>
+          </button>
+        `;
+      }).join("");
+    }
+
     function renderActionDirective(sub, netSubKw, feederAmps, peakVolt, nowcast, producedKw, demandKw, backendGrid = null) {
       const card = document.getElementById("actionCard");
       const iconBox = document.getElementById("actionBigIconBox");
@@ -1928,11 +1956,16 @@
       const block2Label = document.getElementById("block2SubLabel");
 
       const deadbandKw = 4.0;
-      const absKw = Math.abs(netSubKw).toFixed(1);
-      let steps = [];
-      let actuatorState = { bessKw: 0, evKw: 0, qKvar: 0, oltcTap: 0 };
-
+      const absKwNum = Math.abs(netSubKw);
+      const absKw = absKwNum.toFixed(1);
       const baseCardClasses = "pointer-events-auto order-2 lg:order-1 w-full lg:w-[345px] xl:w-[375px] shrink-0 liquid-glass-strong rounded-3xl p-5 flex flex-col justify-between lg:max-h-full lg:overflow-y-auto transition-all duration-200 border-l-4";
+      let steps = [];
+
+      // Fallback actuator estimates (overridden immediately if pandapower backendGrid is available)
+      let estBessKw = 0;
+      let estEvKw = 0;
+      let estQVar = 0;
+      let estTap = 0;
 
       if (netSubKw < -deadbandKw) {
         // GIVE POWER TO SUBSTATION (EXPORT)
@@ -1949,15 +1982,16 @@
         healthEl.textContent = peakVolt > 1.045 ? "YELLOW" : "GREEN";
         healthEl.className = peakVolt > 1.045 ? "font-data text-sm font-bold text-amber-400 mt-0.5 block tracking-wide" : "font-data text-sm font-bold text-emerald-400 mt-0.5 block tracking-wide";
 
-        const bessCharge = Math.min(absKw * 0.55, 45).toFixed(1);
-        const evShift = Math.min(absKw * 0.25, 20).toFixed(1);
-        const qAbsorb = Math.round(absKw * 0.4);
-        actuatorState = { bessKw: -Number(bessCharge), evKw: Number(evShift), qKvar: -qAbsorb, oltcTap: peakVolt > 1.045 ? 1 : 0 };
+        estBessKw = -Math.min(absKwNum * 0.55, 45);
+        estEvKw = Math.min(absKwNum * 0.25, 20);
+        estQVar = -Math.round(absKwNum * 0.4);
+        estTap = peakVolt > 1.045 ? 1 : 0;
+
         steps = [
-          `<b class="text-white">Route Surplus via Net Meter:</b> Allow <b class="text-emerald-300 font-mono">${absKw} kW</b> reverse feed through the 11 kV bidirectional feeder breaker toward ${sub.name}.`,
-          `<b class="text-white">Pre-Charge Community BESS:</b> Absorb <b class="text-emerald-300 font-mono">${bessCharge} kW</b> into the feeder battery bank to buffer upcoming cloud ramps.`,
-          `<b class="text-white">Volt-VAR Regulation:</b> Set smart rooftop inverters to absorb <b class="text-amber-300 font-mono">${qAbsorb} kVAR</b> reactive power (and step OLTC to <b class="text-white">Tap +1</b> if bus voltage exceeds 1.045 p.u.).`,
-          `<b class="text-white">Flexible EV/HVAC Soaking:</b> Shift <b class="text-emerald-300 font-mono">+${evShift} kW</b> of scheduled EV charging &amp; water-pumping load into this noon surplus window.`
+          `<b class="text-white">Route Surplus:</b> Allow <b class="text-emerald-300 tnum">${absKw} kW</b> reverse feed through 11 kV breaker toward ${sub.name}.`,
+          `<b class="text-white">Pre-Charge BESS:</b> Absorb <b class="text-emerald-300 tnum">${Math.abs(estBessKw).toFixed(1)} kW</b> into community battery to buffer cloud ramps.`,
+          `<b class="text-white">Volt-VAR &amp; OLTC:</b> Absorb <b class="text-amber-300 tnum">${Math.abs(estQVar)} kVAR</b> reactive power (step OLTC to <b class="text-white">Tap +1</b> if V &gt; 1.045 p.u.).`,
+          `<b class="text-white">EV/HVAC Soak:</b> Shift <b class="text-emerald-300 tnum">+${estEvKw.toFixed(1)} kW</b> of flexible EV/pumping load into noon surplus.`
         ];
       } else if (netSubKw > deadbandKw) {
         // TAKE POWER FROM SUBSTATION (IMPORT)
@@ -1979,15 +2013,16 @@
         healthEl.textContent = isRampShock ? "YELLOW" : "GREEN";
         healthEl.className = isRampShock ? "font-data text-sm font-bold text-amber-400 mt-0.5 block tracking-wide" : "font-data text-sm font-bold text-emerald-400 mt-0.5 block tracking-wide";
 
-        const bessDischarge = Math.min(absKw * 0.6, 55).toFixed(1);
-        const hvacShed = Math.min(demandKw * 0.12, 18).toFixed(1);
-        const qInject = Math.round(absKw * 0.35);
-        actuatorState = { bessKw: Number(bessDischarge), evKw: -Number(hvacShed), qKvar: qInject, oltcTap: peakVolt < 0.96 ? -1 : 0 };
+        estBessKw = Math.min(absKwNum * 0.6, 55);
+        estEvKw = -Math.min(demandKw * 0.12, 18);
+        estQVar = Math.round(absKwNum * 0.35);
+        estTap = peakVolt < 0.96 ? -1 : 0;
+
         steps = [
-          `<b class="text-white">Draw Substation Feed:</b> Import <b class="text-rose-300 font-mono">${absKw} kW (${feederAmps.toFixed(2)} A)</b> forward from ${sub.name} 33/11 kV transformer.`,
-          `<b class="text-white">Dispatch BESS Cushion:</b> Immediately discharge <b class="text-amber-300 font-mono">+${bessDischarge} kW</b> from community BESS to smooth the passing-cloud ramp rate.`,
-          `<b class="text-white">Voltage Support (OLTC + Volt-VAR):</b> Inject <b class="text-amber-300 font-mono">+${qInject} kVAR</b> via smart inverters and step OLTC to <b class="text-white">Tap -1 (+1.25%)</b> if tail-end bus voltage dips below 0.96 p.u.`,
-          `<b class="text-white">Demand Response Trim:</b> Temporarily curtail <b class="text-rose-300 font-mono">-${hvacShed} kW</b> of non-critical commercial HVAC/EV loads until irradiance recovers.`
+          `<b class="text-white">Draw Substation Feed:</b> Import <b class="text-rose-300 tnum">${absKw} kW (${feederAmps.toFixed(2)} A)</b> forward from ${sub.name} 33/11 kV transformer.`,
+          `<b class="text-white">Dispatch BESS Cushion:</b> Discharge <b class="text-amber-300 tnum">+${estBessKw.toFixed(1)} kW</b> from community BESS to smooth cloud ramp rate.`,
+          `<b class="text-white">Voltage Support:</b> Inject <b class="text-amber-300 tnum">+${estQVar} kVAR</b> via smart inverters and step OLTC to <b class="text-white">Tap -1</b> if tail V &lt; 0.96 p.u.`,
+          `<b class="text-white">Demand Trim:</b> Curtail <b class="text-rose-300 tnum">${estEvKw.toFixed(1)} kW</b> of non-critical HVAC/EV loads until GHI recovers.`
         ];
       } else {
         // BALANCED
@@ -2005,11 +2040,73 @@
         healthEl.className = "font-data text-sm font-bold text-emerald-400 mt-0.5 block tracking-wide";
 
         steps = [
-          `<b class="text-white">Maintain Nominal Tap:</b> Keep ${sub.name} OLTC at <b class="text-white">Tap 0</b> with bus voltages within <span class="font-mono">0.98–1.02 p.u.</span>`,
-          `<b class="text-white">Keep BESS in Standby:</b> Hold battery SoC near <span class="font-mono">55%</span> to absorb sudden export spikes or cushion cloud drops.`,
-          `<b class="text-white">Monitor Upwind Advection:</b> Watch the 15-min cloud drift sensor (<span class="font-mono">${nowcast.deltaCloud >= 0 ? "+" : ""}${nowcast.deltaCloud}%</span> cloud change expected).`
+          `<b class="text-white">Maintain Nominal Tap:</b> Keep ${sub.name} OLTC at <b class="text-white">Tap 0</b> within <span class="tnum">0.98–1.02 p.u.</span>`,
+          `<b class="text-white">BESS Standby:</b> Hold battery SoC near <span class="tnum">55%</span> for sudden export spikes or cloud drops.`,
+          `<b class="text-white">Monitor Advection:</b> Watch upwind sensor (<span class="tnum">${nowcast.deltaCloud >= 0 ? "+" : ""}${nowcast.deltaCloud}%</span> cloud change expected).`
         ];
       }
+
+      // Use exact pandapower AC telemetry if backend is active
+      const bessVal = backendGrid && backendGrid.bess_dispatch_kw != null ? Number(backendGrid.bess_dispatch_kw) : estBessKw;
+      const evVal = backendGrid && backendGrid.ev_hvac_shift_kw != null ? Number(backendGrid.ev_hvac_shift_kw) : estEvKw;
+      const qVal = backendGrid && backendGrid.inverter_q_kvar != null ? Number(backendGrid.inverter_q_kvar) : estQVar;
+      const tapVal = backendGrid && backendGrid.oltc_tap != null ? Number(backendGrid.oltc_tap) : estTap;
+
+      // Populate Active Power Reconciliation Bar & 2x2 DER Actuator Tiles
+      const grossDiff = producedKw - demandKw;
+      const balanceBadge = document.getElementById("powerBalanceBadge");
+      if (balanceBadge) {
+        balanceBadge.textContent = `Gross ${grossDiff >= 0 ? "+" : ""}${grossDiff.toFixed(1)} kW`;
+        balanceBadge.className = grossDiff >= 0
+          ? "font-mono text-[10px] font-semibold text-emerald-300 tnum"
+          : "font-mono text-[10px] font-semibold text-rose-300 tnum";
+      }
+
+      const absBess = Math.abs(bessVal);
+      const absEv = Math.abs(evVal);
+      const absGrid = Math.abs(netSubKw);
+      const totalRouted = Math.max(absBess + absEv + absGrid, 0.1);
+      const pctBess = Math.round((absBess / totalRouted) * 100);
+      const pctEv = Math.round((absEv / totalRouted) * 100);
+      const pctGrid = Math.max(0, 100 - pctBess - pctEv);
+
+      const barEl = document.getElementById("powerBalanceBar");
+      if (barEl) {
+        barEl.innerHTML = `
+          <div class="h-full rounded-full bg-emerald-400 transition-all duration-500" style="width: ${pctBess}%" title="BESS: ${bessVal.toFixed(1)} kW"></div>
+          <div class="h-full rounded-full bg-sky-400 transition-all duration-500" style="width: ${pctEv}%" title="EV/HVAC: ${evVal.toFixed(1)} kW"></div>
+          <div class="h-full rounded-full ${netSubKw > deadbandKw ? "bg-rose-400" : "bg-amber-400"} transition-all duration-500" style="width: ${pctGrid}%" title="Substation Bus: ${absGrid.toFixed(1)} kW"></div>
+        `;
+      }
+
+      const legendEl = document.getElementById("powerBalanceLegend");
+      if (legendEl) {
+        legendEl.innerHTML = `
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>BESS ${absBess.toFixed(0)} kW</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400"></span>EV/HVAC ${absEv.toFixed(0)} kW</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full ${netSubKw > deadbandKw ? "bg-rose-400" : "bg-amber-400"}"></span>Grid ${absGrid.toFixed(0)} kW</span>
+        `;
+      }
+
+      const tileBess = document.getElementById("tileBessKw");
+      const tileQ = document.getElementById("tileVoltVar");
+      const tileEv = document.getElementById("tileEvShift");
+      const tileOltc = document.getElementById("tileOltcRamp");
+      if (tileBess) {
+        tileBess.textContent = `${bessVal > 0 ? "+" : ""}${bessVal.toFixed(1)} kW`;
+        tileBess.className = bessVal <= 0
+          ? "font-data text-xs font-bold text-emerald-300 mt-0.5 block"
+          : "font-data text-xs font-bold text-amber-300 mt-0.5 block";
+      }
+      if (tileQ) tileQ.textContent = `${qVal > 0 ? "+" : ""}${qVal.toFixed(1)} kVAR`;
+      if (tileEv) tileEv.textContent = `${evVal > 0 ? "+" : ""}${evVal.toFixed(1)} kW`;
+      if (tileOltc) {
+        const rampStr = `${nowcast.deltaSolarPct > 0 ? "+" : ""}${nowcast.deltaSolarPct}%`;
+        tileOltc.textContent = `Tap ${tapVal >= 0 ? "+" : ""}${tapVal} • ${rampStr}`;
+      }
+
+      // Render 9-Bus Feeder Voltage Profile
+      renderBusVoltageProfile(sub, backendGrid);
 
       if (backendGrid) {
         const hs = backendGrid.health_status || "GREEN";
@@ -2018,15 +2115,8 @@
           ? "font-data text-sm font-bold text-rose-400 mt-0.5 block tracking-wide"
           : (hs === "YELLOW" ? "font-data text-sm font-bold text-amber-400 mt-0.5 block tracking-wide" : "font-data text-sm font-bold text-emerald-400 mt-0.5 block tracking-wide");
 
-        actuatorState = {
-          bessKw: Number(backendGrid.bess_dispatch_kw ?? actuatorState.bessKw),
-          evKw: Number(backendGrid.ev_hvac_shift_kw ?? actuatorState.evKw),
-          qKvar: Number(backendGrid.inverter_q_kvar ?? actuatorState.qKvar),
-          oltcTap: Number(backendGrid.oltc_tap ?? actuatorState.oltcTap)
-        };
-
         if (Array.isArray(backendGrid.operator_prompts) && backendGrid.operator_prompts.length) {
-          const telemetrySummary = `<b class="text-white">pandapower AC Flow:</b> OLTC <b class="text-sky-300 font-mono">Tap ${backendGrid.oltc_tap >= 0 ? "+" : ""}${backendGrid.oltc_tap}</b> • BESS <b class="text-emerald-300 font-mono">${backendGrid.bess_dispatch_kw} kW</b> • Inverter Volt-VAR <b class="text-amber-300 font-mono">${backendGrid.inverter_q_kvar} kVAR</b> • EV/HVAC Shift <b class="text-white font-mono">${backendGrid.ev_hvac_shift_kw} kW</b> • PF <b class="text-white font-mono">${backendGrid.power_factor}</b>.`;
+          const telemetrySummary = `<b class="text-white">pandapower AC Flow:</b> OLTC <b class="text-sky-300 tnum">Tap ${backendGrid.oltc_tap >= 0 ? "+" : ""}${backendGrid.oltc_tap}</b> • BESS <b class="text-emerald-300 tnum">${backendGrid.bess_dispatch_kw} kW</b> • Inverter Volt-VAR <b class="text-amber-300 tnum">${backendGrid.inverter_q_kvar} kVAR</b> • EV/HVAC Shift <b class="text-white tnum">${backendGrid.ev_hvac_shift_kw} kW</b> • PF <b class="text-white tnum">${backendGrid.power_factor}</b>.`;
           steps = [
             ...backendGrid.operator_prompts.map(p => `<b class="text-white">Grid Control Directive:</b> ${p}`),
             telemetrySummary
@@ -2034,127 +2124,16 @@
         }
       }
 
-      // Populate Middle Telemetry Widgets (Active Power Routing + 9-Bus Voltage Profile)
-      renderDirectiveTelemetryWidgets(sub, netSubKw, producedKw, demandKw, nowcast, backendGrid, actuatorState);
-
       stepsList.innerHTML = steps.map((txt, idx) => `
         <li class="flex items-start gap-2.5">
-          <span class="w-5 h-5 rounded-full bg-white/10 border border-white/15 text-white text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+          <span class="w-5 h-5 rounded-full bg-white/10 border border-white/15 text-white text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5 tnum">${idx + 1}</span>
           <span>${txt}</span>
         </li>
       `).join("");
     }
 
-    function renderDirectiveTelemetryWidgets(sub, netSubKw, producedKw, demandKw, nowcast, backendGrid, act) {
-      // 1. Active Power Reconciliation Bar & Actuator Tiles
-      const grossNet = producedKw - demandKw;
-      const badgeEl = document.getElementById("powerBalanceBadge");
-      if (badgeEl) {
-        badgeEl.textContent = `Gross ${grossNet >= 0 ? "+" : ""}${grossNet.toFixed(1)} kW`;
-        badgeEl.className = grossNet >= 0
-          ? "font-mono text-[10px] font-semibold text-emerald-300 tnum"
-          : "font-mono text-[10px] font-semibold text-rose-300 tnum";
-      }
-
-      const bessAbs = Math.abs(act.bessKw);
-      const evAbs = Math.abs(act.evKw);
-      const gridAbs = Math.abs(netSubKw);
-      const sumParts = Math.max(bessAbs + evAbs + gridAbs, 0.1);
-
-      const pBess = Math.max(bessAbs > 0 ? 6 : 0, (bessAbs / sumParts) * 100);
-      const pEv = Math.max(evAbs > 0 ? 6 : 0, (evAbs / sumParts) * 100);
-      const pGrid = Math.max(gridAbs > 0 ? 6 : 0, (gridAbs / sumParts) * 100);
-      const norm = pBess + pEv + pGrid || 1;
-      const gridColor = netSubKw <= 0 ? "bg-amber-400" : "bg-rose-400";
-
-      const barEl = document.getElementById("powerBalanceBar");
-      if (barEl) {
-        barEl.innerHTML = `
-          ${bessAbs > 0.1 ? `<div class="h-full rounded-full bg-emerald-400 transition-all duration-500" style="width:${(pBess / norm) * 100}%" title="BESS Buffer: ${bessAbs.toFixed(1)} kW"></div>` : ""}
-          ${evAbs > 0.1 ? `<div class="h-full rounded-full bg-sky-400 transition-all duration-500" style="width:${(pEv / norm) * 100}%" title="EV/HVAC Shift: ${evAbs.toFixed(1)} kW"></div>` : ""}
-          <div class="h-full rounded-full ${gridColor} transition-all duration-500" style="width:${(pGrid / norm) * 100}%" title="Substation Bus: ${gridAbs.toFixed(1)} kW"></div>
-        `;
-      }
-
-      const legendEl = document.getElementById("powerBalanceLegend");
-      if (legendEl) {
-        legendEl.innerHTML = `
-          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>BESS ${bessAbs.toFixed(0)} kW</span>
-          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400"></span>EV ${evAbs.toFixed(0)} kW</span>
-          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full ${gridColor}"></span>${netSubKw <= 0 ? "Export" : "Import"} ${gridAbs.toFixed(0)} kW</span>
-        `;
-      }
-
-      const tileBess = document.getElementById("tileBessKw");
-      const tileVar = document.getElementById("tileVoltVar");
-      const tileEv = document.getElementById("tileEvShift");
-      const tileOltc = document.getElementById("tileOltcRamp");
-      if (tileBess) {
-        const modeTag = act.bessKw < -0.5 ? "CHG" : (act.bessKw > 0.5 ? "DIS" : "IDLE");
-        tileBess.textContent = `${act.bessKw > 0 ? "+" : ""}${act.bessKw.toFixed(1)} kW ${modeTag}`;
-      }
-      if (tileVar) {
-        tileVar.textContent = `${act.qKvar > 0 ? "+" : ""}${act.qKvar.toFixed(1)} kVAR`;
-      }
-      if (tileEv) {
-        tileEv.textContent = `${act.evKw > 0 ? "+" : ""}${act.evKw.toFixed(1)} kW`;
-      }
-      if (tileOltc) {
-        const rampStr = `${nowcast.deltaSolarPct > 0 ? "+" : ""}${nowcast.deltaSolarPct}%`;
-        tileOltc.textContent = `Tap ${act.oltcTap >= 0 ? "+" : ""}${act.oltcTap} • ${rampStr}`;
-      }
-
-      // 2. 9-Bus Feeder Voltage Profile (from pandapower vm_ctrl_pu or fallback house buses)
-      let busVolts = [];
-      if (backendGrid && Array.isArray(backendGrid.vm_ctrl_pu) && backendGrid.vm_ctrl_pu.length >= 10) {
-        busVolts = backendGrid.vm_ctrl_pu.slice(1, 10).map(Number);
-      } else {
-        busVolts = sub.buses.map((_, idx) => {
-          const match = currentHouses.find(h => h.busIdx === idx + 1);
-          return match ? Number(match.vPu) : 1.01;
-        });
-      }
-
-      const minV = Math.min(...busVolts);
-      const maxV = Math.max(...busVolts);
-      const vRangeEl = document.getElementById("voltageRangeBadge");
-      if (vRangeEl) {
-        vRangeEl.textContent = `${minV.toFixed(3)} – ${maxV.toFixed(3)} p.u.`;
-        vRangeEl.className = (maxV > 1.05 || minV < 0.95)
-          ? "font-mono text-[10px] font-semibold text-rose-300 tnum"
-          : ((maxV > 1.04 || minV < 0.96)
-            ? "font-mono text-[10px] font-semibold text-amber-300 tnum"
-            : "font-mono text-[10px] font-semibold text-emerald-300 tnum");
-      }
-
-      const barsEl = document.getElementById("busVoltageBars");
-      if (barsEl) {
-        barsEl.innerHTML = busVolts.map((v, idx) => {
-          const bus = sub.buses[idx] || { name: `Bus ${idx + 1}`, lat: sub.lat, lon: sub.lon };
-          const pct = Math.min(96, Math.max(8, ((v - 0.93) / 0.14) * 100));
-          const isCrit = v > 1.05 || v < 0.95;
-          const isWarn = !isCrit && (v > 1.04 || v < 0.96);
-          const barBg = isCrit
-            ? "from-rose-500/80 to-rose-400/25 border-rose-400/70"
-            : (isWarn ? "from-amber-400/80 to-amber-400/20 border-amber-300/70" : "from-emerald-400/80 to-emerald-400/15 border-emerald-300/60");
-          const dotColor = isCrit ? "bg-rose-400" : (isWarn ? "bg-amber-300" : "bg-emerald-300");
-
-          return `
-            <button type="button" onclick="focusHouseOnMap(${bus.lat}, ${bus.lon})"
-              title="${bus.name}: ${v.toFixed(4)} p.u. (Click to locate on map)"
-              class="group relative w-full h-full flex items-end justify-center cursor-pointer focus:outline-none">
-              <div class="w-full rounded-t-md bg-gradient-to-b ${barBg} border-t-2 transition-all duration-300 group-hover:brightness-125 relative"
-                style="height: ${pct.toFixed(1)}%;">
-                <span class="absolute -top-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full ${dotColor} shadow-[0_0_8px_currentColor]"></span>
-              </div>
-            </button>
-          `;
-        }).join("");
-      }
-    }
-
     // -----------------------------------------------------------------------
-    // 9. RIGHT HUD PANEL: CLOUD MOVEMENT COMPASS & DUAL-AXIS NOWCAST CHART
+    // 9. RIGHT PANEL: CLOUD MOVEMENT COMPASS & DUAL-AXIS NOWCAST CHART
     // -----------------------------------------------------------------------
     function renderCloudSection(tel, nowcast) {
       const etaMin = Math.round(Math.min(60, Math.max(5, (tel.upwind.distKm / Math.max(tel.windSpeedKmh, 2)) * 60)));
@@ -2172,10 +2151,10 @@
       const rampBadge = document.getElementById("rampBadge");
       if (nowcast.deltaSolarPct <= -20) {
         rampBadge.textContent = `RAMP ALERT (${nowcast.deltaSolarPct}%)`;
-        rampBadge.className = "px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-400/50 shrink-0 tnum";
+        rampBadge.className = "px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-rose-500/25 text-rose-300 border border-rose-400/50 shrink-0 tnum";
       } else if (Math.abs(nowcast.deltaSolarPct) >= 10) {
         rampBadge.textContent = `DRIFT (${nowcast.deltaSolarPct > 0 ? "+" : ""}${nowcast.deltaSolarPct}%)`;
-        rampBadge.className = "px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/50 shrink-0 tnum";
+        rampBadge.className = "px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-amber-500/25 text-amber-300 border border-amber-400/50 shrink-0 tnum";
       } else {
         rampBadge.textContent = "STABLE SKY";
         rampBadge.className = "px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 shrink-0 tnum";
@@ -2193,12 +2172,12 @@
               label: "Cloud (%)",
               data: nowcast.clouds,
               yAxisID: "yCloud",
-              borderColor: "#94a3b8",
-              backgroundColor: "rgba(148, 163, 184, 0.16)",
+              borderColor: "#cbd5e1",
+              backgroundColor: "rgba(203, 213, 225, 0.14)",
               fill: true,
-              tension: 0.38,
+              tension: 0.35,
               borderWidth: 2,
-              pointRadius: 2.5,
+              pointRadius: 3,
               pointBackgroundColor: "#e2e8f0"
             },
             {
@@ -2208,10 +2187,10 @@
               borderColor: "#fbbf24",
               backgroundColor: "rgba(251, 191, 36, 0.08)",
               fill: false,
-              tension: 0.38,
+              tension: 0.35,
               borderWidth: 2.5,
-              pointRadius: 3,
-              pointBackgroundColor: "#fde68a"
+              pointRadius: 3.5,
+              pointBackgroundColor: "#fcd34d"
             }
           ]
         },
@@ -2228,14 +2207,14 @@
                 boxWidth: 8,
                 usePointStyle: true,
                 padding: 10,
-                font: { size: 11, family: "JetBrains Mono", weight: "500" }
+                font: { size: 11, family: "JetBrains Mono", weight: "600" }
               }
             },
             tooltip: {
               backgroundColor: "rgba(5, 7, 10, 0.92)",
               titleColor: "#ffffff",
               bodyColor: "#e2e8f0",
-              borderColor: "rgba(255, 255, 255, 0.2)",
+              borderColor: "rgba(255, 255, 255, 0.18)",
               borderWidth: 1,
               padding: 10,
               titleFont: { size: 12, family: "Space Grotesk", weight: "700" },
@@ -2245,15 +2224,15 @@
           scales: {
             x: {
               grid: { color: "rgba(255, 255, 255, 0.06)" },
-              ticks: { color: "rgba(255, 255, 255, 0.65)", font: { size: 11, family: "JetBrains Mono" } }
+              ticks: { color: "rgba(255, 255, 255, 0.55)", font: { size: 10, family: "JetBrains Mono" } }
             },
             yCloud: {
               type: "linear",
               position: "left",
               min: 0,
               max: 100,
-              grid: { color: "rgba(255, 255, 255, 0.06)" },
-              ticks: { color: "rgba(255, 255, 255, 0.55)", font: { size: 10, family: "JetBrains Mono" }, stepSize: 25 }
+              grid: { color: "rgba(255, 255, 255, 0.07)" },
+              ticks: { color: "rgba(255, 255, 255, 0.5)", stepSize: 25, font: { size: 10, family: "JetBrains Mono" } }
             },
             yGhi: {
               type: "linear",
@@ -2261,7 +2240,7 @@
               min: 0,
               max: 1000,
               grid: { drawOnChartArea: false },
-              ticks: { color: "#fbbf24", font: { size: 10, family: "JetBrains Mono" }, stepSize: 250 }
+              ticks: { color: "#fcd34d", stepSize: 250, font: { size: 10, family: "JetBrains Mono" } }
             }
           }
         }
@@ -2269,20 +2248,20 @@
     }
 
     // -----------------------------------------------------------------------
-    // 10. BACKGROUND HEATMAP: GEOSPATIAL LEAFLET + HOURLY MATRIX
+    // 10. HEATMAP SECTION: GEOSPATIAL LEAFLET + HOURLY MATRIX
     // -----------------------------------------------------------------------
     function switchHeatmapTab(tab) {
       activeHeatmapTab = tab;
       const isMap = tab === "map";
-      // Keep map rendered behind matrix on desktop, or toggle cleanly
+      // Keep map rendered behind matrix on desktop, toggle overlay sheet cleanly
       document.getElementById("panelMatrixHeatmap").classList.toggle("hidden", isMap);
 
       document.getElementById("tabMapHeatmap").className = isMap
-        ? "px-3 py-2 rounded-full bg-white text-black font-semibold transition cursor-pointer"
-        : "px-3 py-2 rounded-full text-white/65 hover:text-white hover:bg-white/10 transition cursor-pointer";
+        ? "px-2.5 xl:px-3 py-1.5 rounded-full bg-white text-black font-semibold transition cursor-pointer whitespace-nowrap text-[11px] xl:text-xs"
+        : "px-2.5 xl:px-3 py-1.5 rounded-full text-white/65 hover:text-white hover:bg-white/10 transition cursor-pointer whitespace-nowrap text-[11px] xl:text-xs";
       document.getElementById("tabMatrixHeatmap").className = !isMap
-        ? "px-3 py-2 rounded-full bg-white text-black font-semibold transition cursor-pointer"
-        : "px-3 py-2 rounded-full text-white/65 hover:text-white hover:bg-white/10 transition cursor-pointer";
+        ? "px-2.5 xl:px-3 py-1.5 rounded-full bg-white text-black font-semibold transition cursor-pointer whitespace-nowrap text-[11px] xl:text-xs"
+        : "px-2.5 xl:px-3 py-1.5 rounded-full text-white/65 hover:text-white hover:bg-white/10 transition cursor-pointer whitespace-nowrap text-[11px] xl:text-xs";
 
       if (isMap && mapInstance) {
         setTimeout(() => mapInstance.invalidateSize(), 100);
@@ -2308,14 +2287,11 @@
           attribution: "Esri Satellite",
           maxZoom: 18
         });
-        L.control.layers({ "Street Map": osm, "Satellite": sat }, null, { position: "topright" }).addTo(mapInstance);
+        L.control.layers({ "Dark Street": osm, "Satellite": sat }, null, { position: "topright" }).addTo(mapInstance);
 
-        // Toggle pitch-black filter only on Street Map so Satellite stays true-color
         mapInstance.on("baselayerchange", (e) => {
           const mapEl = document.getElementById("operatorMap");
-          if (mapEl) {
-            mapEl.classList.toggle("dark-street-tiles", e.name === "Street Map");
-          }
+          if (mapEl) mapEl.classList.toggle("dark-street-tiles", e.name === "Dark Street");
         });
       } else {
         mapInstance.setView([sub.lat, sub.lon], 13);
@@ -2325,7 +2301,7 @@
       if (markersLayer) mapInstance.removeLayer(markersLayer);
       if (feederLine) mapInstance.removeLayer(feederLine);
 
-      // 11 kV Feeder Backbone Polyline
+      // 11 kV Feeder Backbone Polyline (High-contrast glowing cyan over dark black tiles)
       const backboneCoords = [[sub.lat, sub.lon], ...sub.buses.map(b => [b.lat, b.lon])];
       feederLine = L.polyline(backboneCoords, {
         color: "#38bdf8",
@@ -2336,7 +2312,7 @@
 
       // Geospatial Heat Layer
       const maxCurr = Math.max(...houses.map(h => h.currentA), 1);
-      const heatPoints = houses.map(h => [h.lat, h.lon, Math.max(0.15, h.currentA / maxCurr)]);
+      const heatPoints = houses.map(h => [h.lat, h.lon, Math.max(0.18, h.currentA / maxCurr)]);
       heatLayer = L.heatLayer(heatPoints, {
         radius: 30,
         blur: 22,
@@ -2370,7 +2346,7 @@
           radius: 5.5 + ratio * 4,
           color: "#000000",
           fillColor: col,
-          fillOpacity: 0.95,
+          fillOpacity: 0.96,
           weight: 1.5
         })
         .bindTooltip(`
@@ -2393,7 +2369,7 @@
 
       function cellBg(val) {
         const r = val / maxVal;
-        if (r <= 0.05) return "rgba(255,255,255,0.05)";
+        if (r <= 0.05) return "#18181b";
         if (r < 0.25) return "#451a03";
         if (r < 0.50) return "#92400e";
         if (r < 0.75) return "#d97706";
@@ -2401,18 +2377,18 @@
       }
 
       let html = `
-        <div class="grid gap-1.5 text-xs tnum" style="grid-template-columns: 165px repeat(13, minmax(42px, 1fr));">
-          <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-white/50 py-1.5 px-2">House ID</div>
-          ${hours.map(hr => `<div class="text-center font-mono text-[10px] font-semibold uppercase tracking-wider text-white/50 py-1.5">${hr.slice(0, 2)}h</div>`).join("")}
+        <div class="grid gap-1.5 text-xs tnum" style="grid-template-columns: 175px repeat(13, minmax(42px, 1fr));">
+          <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-white/45 py-2 px-2">House ID</div>
+          ${hours.map(hr => `<div class="text-center text-[11px] font-mono font-semibold uppercase tracking-wider text-white/45 py-2">${hr.slice(0, 2)}h</div>`).join("")}
       `;
 
       const displayHouses = [...houses].slice(0, 18);
       displayHouses.forEach(h => {
-        html += `<div class="truncate font-medium text-white/85 py-1 px-2 flex items-center text-xs">${h.id}</div>`;
+        html += `<div class="truncate font-medium text-white/85 py-1.5 px-2 flex items-center text-xs">${h.id}</div>`;
         h.hourlyKw.forEach((kw, idx) => {
           const textCol = kw / maxVal > 0.25 ? "#ffffff" : "rgba(255,255,255,0.65)";
           html += `
-            <div class="heatmap-cell h-7 rounded-md flex items-center justify-center font-mono text-[11px] font-semibold cursor-default border border-white/10"
+            <div class="heatmap-cell h-7 rounded-md flex items-center justify-center text-[11px] font-mono font-semibold cursor-default border border-white/10"
               style="background:${cellBg(kw)}; color:${textCol}"
               title="${h.id} at ${hours[idx]} IST: ${kw.toFixed(2)} kW">
               ${kw >= 0.5 ? kw.toFixed(1) : ""}
@@ -2426,7 +2402,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 11. SPLIT HOUSE-BY-HOUSE TABLES: LEFT (NEGATIVE) | RIGHT (POSITIVE)
+    // 11. SPLIT SUPPLY & DEMAND TABLES (LEFT = NEGATIVE | RIGHT = POSITIVE)
     // -----------------------------------------------------------------------
     function renderHouseTable() {
       const q = (document.getElementById("houseSearch").value || "").trim().toLowerCase();
@@ -2439,20 +2415,20 @@
       });
 
       // Split into Negative Flow (Left) and Positive Flow (Right)
-      const negHouses = filtered.filter(h => h.netKw < 0);
-      const posHouses = filtered.filter(h => h.netKw >= 0);
+      const negHouses = filtered.filter(h => h.netKw < 0).sort((a, b) => a.netKw - b.netKw);
+      const posHouses = filtered.filter(h => h.netKw >= 0).sort((a, b) => b.netKw - a.netKw);
 
-      document.getElementById("negCountBadge").textContent = `${negHouses.length} Houses`;
-      document.getElementById("posCountBadge").textContent = `${posHouses.length} Houses`;
+      document.getElementById("negCountBadge").textContent = `${negHouses.length} House${negHouses.length === 1 ? "" : "s"}`;
+      document.getElementById("posCountBadge").textContent = `${posHouses.length} House${posHouses.length === 1 ? "" : "s"}`;
 
-      function buildRowsHtml(list, isPositive) {
+      function buildRows(list, isPositive) {
         if (!list.length) {
-          return `<tr><td colspan="6" class="py-10 text-center text-white/40 text-xs font-mono">No ${isPositive ? "positive" : "negative"} flow houses in current filter.</td></tr>`;
+          return `<tr><td colspan="6" class="py-10 text-center text-white/40 text-xs sm:text-sm">No houses in ${isPositive ? "positive" : "negative"} flow for this filter.</td></tr>`;
         }
         return list.map(h => {
           const badge = isPositive
-            ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono font-semibold text-xs">+${h.netKw.toFixed(2)} kW</span>`
-            : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-300 font-mono font-semibold text-xs">${h.netKw.toFixed(2)} kW</span>`;
+            ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-mono text-xs font-semibold tnum">+${h.netKw.toFixed(2)} kW</span>`
+            : `<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/35 text-rose-300 font-mono text-xs font-semibold tnum">${h.netKw.toFixed(2)} kW</span>`;
 
           return `
             <tr onclick="focusHouseOnMap(${h.lat}, ${h.lon})" class="hover:bg-white/[0.06] transition cursor-pointer">
@@ -2460,68 +2436,56 @@
                 <div class="font-semibold text-white">${h.id}</div>
                 <div class="text-[11px] text-white/45">${h.busName}</div>
               </td>
-              <td class="py-3 px-3 font-mono text-[11px] text-white/55">${h.ratedKw} kW • ${h.phase.split(" ")[0]}</td>
-              <td class="py-3 px-3 text-right font-mono font-semibold text-emerald-400">${h.supplyKw.toFixed(2)}</td>
-              <td class="py-3 px-3 text-right font-mono font-semibold text-white/90">${h.demandKw.toFixed(2)}</td>
-              <td class="py-3 px-3 text-right font-mono text-white/70">${h.currentA.toFixed(1)} A</td>
+              <td class="py-3 px-3 text-white/55 font-mono text-xs tnum">${h.ratedKw} kW • ${h.phase.split(" ")[0]}</td>
+              <td class="py-3 px-3 text-right font-mono font-semibold text-emerald-400 tnum">${h.supplyKw.toFixed(2)}</td>
+              <td class="py-3 px-3 text-right font-mono font-semibold text-white/85 tnum">${h.demandKw.toFixed(2)}</td>
+              <td class="py-3 px-3 text-right font-mono text-white/65 tnum">${h.currentA.toFixed(1)} A</td>
               <td class="py-3 px-4 text-right">${badge}</td>
             </tr>
           `;
         }).join("");
       }
 
-      function buildFooterHtml(list, isPositive) {
-        const sSupply = list.reduce((a, h) => a + h.supplyKw, 0);
-        const sDemand = list.reduce((a, h) => a + h.demandKw, 0);
-        const sAmps = list.reduce((a, h) => a + h.currentA, 0);
-        const sNet = sSupply - sDemand;
-        const color = isPositive ? "text-emerald-400" : "text-rose-400";
+      function buildFooter(list, isPositive) {
+        const sumS = list.reduce((a, h) => a + h.supplyKw, 0);
+        const sumD = list.reduce((a, h) => a + h.demandKw, 0);
+        const sumA = list.reduce((a, h) => a + h.currentA, 0);
+        const sumN = sumS - sumD;
+        const netCol = isPositive ? "text-emerald-400" : "text-rose-400";
         return `
           <tr>
-            <td colspan="2" class="py-3 px-4 text-white/80 font-mono text-xs uppercase">Subtotal (${list.length})</td>
-            <td class="py-3 px-3 text-right font-mono text-emerald-400">${sSupply.toFixed(1)}</td>
-            <td class="py-3 px-3 text-right font-mono text-white">${sDemand.toFixed(1)}</td>
-            <td class="py-3 px-3 text-right font-mono text-white/80">${sAmps.toFixed(1)} A</td>
-            <td class="py-3 px-4 text-right font-mono ${color}">${sNet >= 0 ? "+" : ""}${sNet.toFixed(1)} kW</td>
+            <td colspan="2" class="py-3 px-4 text-white/80 font-mono text-xs uppercase tracking-wider">Subtotal (${list.length})</td>
+            <td class="py-3 px-3 text-right text-emerald-400 font-mono tnum">${sumS.toFixed(1)} kW</td>
+            <td class="py-3 px-3 text-right text-white font-mono tnum">${sumD.toFixed(1)} kW</td>
+            <td class="py-3 px-3 text-right text-white/75 font-mono tnum">${sumA.toFixed(1)} A</td>
+            <td class="py-3 px-4 text-right ${netCol} font-mono tnum">${sumN >= 0 ? "+" : ""}${sumN.toFixed(1)} kW</td>
           </tr>
         `;
       }
 
-      document.getElementById("houseTableBodyNeg").innerHTML = buildRowsHtml(negHouses, false);
-      document.getElementById("houseTableFootNeg").innerHTML = buildFooterHtml(negHouses, false);
+      document.getElementById("houseTableBodyNeg").innerHTML = buildRows(negHouses, false);
+      document.getElementById("houseTableFootNeg").innerHTML = buildFooter(negHouses, false);
 
-      document.getElementById("houseTableBodyPos").innerHTML = buildRowsHtml(posHouses, true);
-      document.getElementById("houseTableFootPos").innerHTML = buildFooterHtml(posHouses, true);
+      document.getElementById("houseTableBodyPos").innerHTML = buildRows(posHouses, true);
+      document.getElementById("houseTableFootPos").innerHTML = buildFooter(posHouses, true);
 
-      // Exact Combined Totals Verification Bar
-      const sumSupply = filtered.reduce((a, h) => a + h.supplyKw, 0);
-      const sumDemand = filtered.reduce((a, h) => a + h.demandKw, 0);
-      const sumAmps = filtered.reduce((a, h) => a + h.currentA, 0);
-      const sumNet = sumSupply - sumDemand;
-      const netColor = sumNet >= 0 ? "text-emerald-400" : "text-rose-400";
+      // Combined Verification Bar
+      const totalSupply = filtered.reduce((a, h) => a + h.supplyKw, 0);
+      const totalDemand = filtered.reduce((a, h) => a + h.demandKw, 0);
+      const totalAmps = filtered.reduce((a, h) => a + h.currentA, 0);
+      const totalNet = totalSupply - totalDemand;
 
       document.getElementById("combinedNetPill").textContent = `${filtered.length} Shown • ${negHouses.length} Neg / ${posHouses.length} Pos`;
       document.getElementById("houseTableCombinedBar").innerHTML = `
-        <div class="font-mono text-xs uppercase tracking-wider text-white/60">
-          Combined Ledger Total (${filtered.length} Houses)
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full ${totalNet >= 0 ? "bg-emerald-400" : "bg-rose-400"}"></span>
+          <span class="font-mono text-xs uppercase tracking-wider text-white/60">Combined Feeder Ledger (${filtered.length} Houses)</span>
         </div>
-        <div class="flex flex-wrap items-center gap-5 sm:gap-8 font-data tnum">
-          <div>
-            <span class="font-mono text-[10px] uppercase text-white/45 block">Total Supply</span>
-            <strong class="text-base font-bold text-emerald-400">${sumSupply.toFixed(1)} kW</strong>
-          </div>
-          <div>
-            <span class="font-mono text-[10px] uppercase text-white/45 block">Total Demand</span>
-            <strong class="text-base font-bold text-white">${sumDemand.toFixed(1)} kW</strong>
-          </div>
-          <div>
-            <span class="font-mono text-[10px] uppercase text-white/45 block">Sum Current</span>
-            <strong class="text-base font-bold text-white/90">${sumAmps.toFixed(1)} A</strong>
-          </div>
-          <div>
-            <span class="font-mono text-[10px] uppercase text-white/45 block">Net Balance</span>
-            <strong class="text-base font-bold ${netColor}">${sumNet >= 0 ? "+" : ""}${sumNet.toFixed(1)} kW</strong>
-          </div>
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6 font-mono tnum">
+          <span class="text-white/60">Supply: <b class="text-emerald-400">${totalSupply.toFixed(1)} kW</b></span>
+          <span class="text-white/60">Demand: <b class="text-white">${totalDemand.toFixed(1)} kW</b></span>
+          <span class="text-white/60">PV Sum I: <b class="text-white/90">${totalAmps.toFixed(1)} A</b></span>
+          <span class="text-white/60">Net Balance: <b class="${totalNet >= 0 ? "text-emerald-400" : "text-rose-400"}">${totalNet >= 0 ? "+" : ""}${totalNet.toFixed(1)} kW</b></span>
         </div>
       `;
     }
@@ -2531,25 +2495,24 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
       if (mapInstance) {
         setTimeout(() => {
-          mapInstance.invalidateSize();
           mapInstance.flyTo([lat, lon], 15, { duration: 0.7 });
         }, 250);
       }
     }
 
-    // Keep Leaflet responsive when viewport resizes across mobile/desktop breakpoints
-    window.addEventListener("resize", () => {
-      if (mapInstance && !document.getElementById("dashboardView").classList.contains("hidden")) {
-        mapInstance.invalidateSize();
+    function focusBusOnMap(lat, lon) {
+      if (activeHeatmapTab !== "map") switchHeatmapTab("map");
+      if (mapInstance) {
+        mapInstance.flyTo([lat, lon], 14, { duration: 0.6 });
       }
-    });
+    }
 
     // -----------------------------------------------------------------------
     // 12. INITIALIZE ON LOAD
     // -----------------------------------------------------------------------
     window.addEventListener("DOMContentLoaded", () => {
-      lucide.createIcons();
       renderSelectorCards(false);
+      lucide.createIcons();
       startRooftopSolarIntro();
     });
   </script>
