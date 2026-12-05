@@ -240,7 +240,11 @@
             <button id="btnModeSunny" onclick="setScenario('sunny')" class="px-3 py-1.5 rounded-md transition cursor-pointer">Noon Surplus</button>
             <button id="btnModeCloud" onclick="setScenario('cloud')" class="px-3 py-1.5 rounded-md transition cursor-pointer">Cloud Shock</button>
           </div>
-          <button onclick="refreshActiveSubstation()" title="Refresh Live Weather" class="p-2.5 rounded-lg border border-slate-700 bg-[#111827] hover:bg-slate-800 text-slate-300 hover:text-slate-50 transition cursor-pointer">
+          <button id="btnAutoRefresh" onclick="toggleAutoRefresh()" title="Toggle 20-second auto-refresh" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-[12px] font-semibold transition cursor-pointer tnum">
+            <span id="autoRefreshDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="autoRefreshLabel">Auto 20s</span>
+          </button>
+          <button onclick="manualRefresh()" title="Refresh Live Weather" class="p-2.5 rounded-lg border border-slate-700 bg-[#111827] hover:bg-slate-800 text-slate-300 hover:text-slate-50 transition cursor-pointer">
             <i data-lucide="refresh-cw" id="refreshIcon" class="w-4 h-4"></i>
           </button>
         </div>
@@ -717,16 +721,21 @@
     // -----------------------------------------------------------------------
     // 2. GLOBAL APPLICATION STATE
     // -----------------------------------------------------------------------
+    const AUTO_REFRESH_MS = 20000;
     let activeSubId = null;
     let activeScenario = "live"; // 'live' | 'sunny' | 'cloud'
     let activeHeatmapTab = "map";
     let currentHouses = [];
     let currentTelemetry = null;
     let mapInstance = null;
+    let lastMapSubId = null;
     let heatLayer = null;
     let markersLayer = null;
     let feederLine = null;
     let cloudChartInstance = null;
+    let autoRefreshTimer = null;
+    let autoRefreshEnabled = true;
+    let isRefreshing = false;
 
     // -----------------------------------------------------------------------
     // 3. LANDING SCREEN: RENDER SUBSTATION CARDS
@@ -784,7 +793,58 @@
       lucide.createIcons();
     }
 
+    function updateAutoRefreshButton() {
+      const btn = document.getElementById("btnAutoRefresh");
+      const dot = document.getElementById("autoRefreshDot");
+      const label = document.getElementById("autoRefreshLabel");
+      if (!btn || !dot || !label) return;
+
+      if (autoRefreshEnabled) {
+        btn.className = "inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-[12px] font-semibold transition cursor-pointer tnum";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+        label.textContent = "Auto 20s";
+      } else {
+        btn.className = "inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-700 bg-[#111827] hover:bg-slate-800 text-slate-400 text-[12px] font-semibold transition cursor-pointer tnum";
+        dot.className = "w-2 h-2 rounded-full bg-slate-500";
+        label.textContent = "Paused";
+      }
+    }
+
+    function stopAutoRefresh() {
+      if (autoRefreshTimer !== null) {
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+      }
+    }
+
+    function startAutoRefresh() {
+      stopAutoRefresh();
+      if (!autoRefreshEnabled || !activeSubId) return;
+      autoRefreshTimer = setInterval(() => {
+        if (!document.hidden && activeSubId) {
+          refreshActiveSubstation();
+        }
+      }, AUTO_REFRESH_MS);
+    }
+
+    function toggleAutoRefresh() {
+      autoRefreshEnabled = !autoRefreshEnabled;
+      updateAutoRefreshButton();
+      if (autoRefreshEnabled) {
+        startAutoRefresh();
+      } else {
+        stopAutoRefresh();
+      }
+    }
+
+    function manualRefresh() {
+      refreshActiveSubstation();
+      startAutoRefresh();
+    }
+
     function showSelector() {
+      stopAutoRefresh();
+      activeSubId = null;
       document.getElementById("dashboardView").classList.add("hidden");
       document.getElementById("selectorView").classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -797,7 +857,9 @@
       window.scrollTo({ top: 0 });
 
       updateScenarioButtons();
+      updateAutoRefreshButton();
       await refreshActiveSubstation();
+      startAutoRefresh();
 
       // Ensure Leaflet renders cleanly after container becomes visible
       setTimeout(() => {
@@ -809,6 +871,7 @@
       activeScenario = mode;
       updateScenarioButtons();
       refreshActiveSubstation();
+      startAutoRefresh();
     }
 
     function updateScenarioButtons() {
@@ -1137,10 +1200,13 @@
 
     async function refreshActiveSubstation() {
       const sub = SUBSTATIONS[activeSubId];
-      if (!sub) return;
+      if (!sub || isRefreshing) return;
 
+      isRefreshing = true;
       const icon = document.getElementById("refreshIcon");
       icon.classList.add("animate-spin");
+
+      try {
 
       let backendData = null;
       try {
@@ -1248,7 +1314,10 @@
       renderHouseTable();
 
       lucide.createIcons();
-      setTimeout(() => icon.classList.remove("animate-spin"), 350);
+      } finally {
+        isRefreshing = false;
+        setTimeout(() => icon.classList.remove("animate-spin"), 350);
+      }
     }
 
     // -----------------------------------------------------------------------
@@ -1535,9 +1604,10 @@
           maxZoom: 18
         });
         L.control.layers({ "Street Map": osm, "Satellite": sat }, null, { position: "topright" }).addTo(mapInstance);
-      } else {
+      } else if (lastMapSubId !== sub.id) {
         mapInstance.setView([sub.lat, sub.lon], 13);
       }
+      lastMapSubId = sub.id;
 
       if (heatLayer) mapInstance.removeLayer(heatLayer);
       if (markersLayer) mapInstance.removeLayer(markersLayer);
@@ -1712,6 +1782,14 @@
     // -----------------------------------------------------------------------
     window.addEventListener("DOMContentLoaded", () => {
       renderSelectorCards();
+      updateAutoRefreshButton();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && activeSubId && autoRefreshEnabled) {
+        refreshActiveSubstation();
+        startAutoRefresh();
+      }
     });
   </script>
 </body>

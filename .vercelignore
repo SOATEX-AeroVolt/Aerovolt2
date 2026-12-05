@@ -1,0 +1,9 @@
+.venv
+.git
+__pycache__
+*.pyc
+*.ipynb
+run.bat
+run.ps1
+run.sh
+README.md
