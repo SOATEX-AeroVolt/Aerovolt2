@@ -1,6 +1,8 @@
-.venv
-.git
-__pycache__
+.venv/
+.venv/**
+.vercel/
+.git/
+__pycache__/
 *.pyc
 *.ipynb
 run.bat
